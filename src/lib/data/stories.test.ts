@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { STORIES } from "@/lib/data/stories";
 import { LANGS, StorySchema } from "@/lib/types";
@@ -17,7 +19,9 @@ describe("bundled stories", () => {
   it("slugs and sentence ids are unique", () => {
     const slugs = STORIES.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    const sentenceIds = STORIES.flatMap((s) => s.sentences.map((x) => x.id));
+    const sentenceIds = STORIES.flatMap((s) =>
+      [...(s.pages ?? []), ...(s.sentences ?? [])].map((x) => x.id),
+    );
     expect(new Set(sentenceIds).size).toBe(sentenceIds.length);
   });
 
@@ -25,7 +29,10 @@ describe("bundled stories", () => {
     for (const story of STORIES) {
       for (const lang of LANGS) {
         expect(story.titles[lang].trim().length).toBeGreaterThan(0);
-        for (const sentence of story.sentences) {
+        for (const sentence of [
+          ...(story.pages ?? []),
+          ...(story.sentences ?? []),
+        ]) {
           expect(sentence.text[lang].trim().length).toBeGreaterThan(0);
         }
       }
@@ -34,8 +41,11 @@ describe("bundled stories", () => {
 
   it("every gloss form actually appears in its sentence, in every language", () => {
     for (const story of STORIES) {
-      for (const sentence of story.sentences) {
-        for (const gloss of sentence.glosses) {
+      for (const sentence of [
+        ...(story.pages ?? []),
+        ...(story.sentences ?? []),
+      ]) {
+        for (const gloss of sentence.glosses ?? []) {
           for (const lang of LANGS) {
             expect(
               sentence.text[lang]
@@ -52,14 +62,42 @@ describe("bundled stories", () => {
 
   it("every story has comprehension questions with a valid answer", () => {
     for (const story of STORIES) {
-      expect(story.questions.length).toBeGreaterThanOrEqual(3);
-      for (const question of story.questions) {
+      expect((story.questions ?? []).length).toBeGreaterThanOrEqual(3);
+      for (const question of story.questions ?? []) {
         for (const lang of LANGS) {
           expect(question.prompt[lang].trim().length).toBeGreaterThan(0);
           expect(question.options[lang].length).toBeGreaterThanOrEqual(2);
           expect(question.correctIndex).toBeLessThan(
             question.options[lang].length,
           );
+        }
+      }
+    }
+  });
+
+  it("picture-book pages are aligned and their images exist", () => {
+    const pictureBooks = STORIES.filter((s) => (s.pages ?? []).length > 0);
+    expect(pictureBooks.length).toBeGreaterThanOrEqual(3);
+    for (const story of pictureBooks) {
+      expect(story.coverImage).toBeTruthy();
+      expect(
+        existsSync(join(process.cwd(), "public", story.coverImage!)),
+        `${story.slug} cover`,
+      ).toBe(true);
+      for (const page of story.pages!) {
+        for (const lang of LANGS) {
+          expect(page.text[lang].trim().length).toBeGreaterThan(0);
+        }
+        expect(
+          existsSync(join(process.cwd(), "public", page.image)),
+          `${story.slug}/${page.id} image`,
+        ).toBe(true);
+        if (page.textNikud) {
+          // Nikud is the same Hebrew text with vowel points added
+          // (defective spelling: some vav/yod letters are dropped).
+          const consonants = (text: string) =>
+            text.replace(/[\u0591-\u05c7]/g, "").replace(/[וי]/g, "");
+          expect(consonants(page.textNikud)).toBe(consonants(page.text.he));
         }
       }
     }
