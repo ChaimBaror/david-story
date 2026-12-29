@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
-import { sentenceSegments } from "@/components/reader/segments";
 import {
+  LANG_LABELS,
   SPEECH_LANG,
   isRtl,
   type Lang,
+  type Page,
   type Story,
-  type WordGloss,
 } from "@/lib/types";
 
 interface ReaderProps {
@@ -17,35 +18,39 @@ interface ReaderProps {
   target: Lang;
 }
 
-export function Reader({ story, native, target }: ReaderProps) {
-  const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
-  const [openGloss, setOpenGloss] = useState<WordGloss | null>(null);
+/** Switcher order: Hebrew first, then the learning languages. */
+const SWITCHER_LANGS: Lang[] = ["he", "en", "es", "fr"];
+
+export function Reader({ story, target }: ReaderProps) {
+  const [lang, setLang] = useState<Lang>(target);
+  // -1 is the cover; 0..pages.length-1 are the illustrated pages.
+  const [pageIndex, setPageIndex] = useState(-1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [speaking, setSpeaking] = useState(false);
+  const touchX = useRef<number | null>(null);
   const isRead = useReadStatus(story.slug);
 
-  function toggleReveal(sentenceId: string) {
-    setRevealed((prev) => {
-      const next = new Set(prev);
-      if (next.has(sentenceId)) {
-        next.delete(sentenceId);
-      } else {
-        next.add(sentenceId);
-      }
-      return next;
-    });
-  }
+  const isPictureBook = story.pages.length > 0;
+  const page: Page | undefined =
+    pageIndex >= 0 ? story.pages[pageIndex] : undefined;
+  const isLastPage = pageIndex === story.pages.length - 1;
 
-  function speak(sentenceId: string, text: string) {
+  function speak(text: string) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = SPEECH_LANG[target];
+    utterance.lang = SPEECH_LANG[lang];
     utterance.rate = 0.9;
-    utterance.onend = () => setSpeakingId(null);
-    utterance.onerror = () => setSpeakingId(null);
-    setSpeakingId(sentenceId);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    setSpeaking(true);
     window.speechSynthesis.speak(utterance);
+  }
+
+  function goTo(index: number) {
+    setPageIndex(Math.max(-1, Math.min(story.pages.length - 1, index)));
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSpeaking(false);
   }
 
   const answeredCount = Object.keys(answers).length;
@@ -53,191 +58,271 @@ export function Reader({ story, native, target }: ReaderProps) {
     (q) => answers[q.id] === q.correctIndex,
   ).length;
 
-  return (
-    <div className="space-y-10">
-      <section aria-label="הסיפור" className="space-y-4">
-        {story.sentences.map((sentence) => (
+  const languageSwitcher = (
+    <div
+      role="group"
+      aria-label="שפת הסיפור"
+      className="flex flex-wrap justify-center gap-2"
+    >
+      {SWITCHER_LANGS.map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={lang === option}
+          onClick={() => setLang(option)}
+          className={`rounded-full px-4 py-2 text-base font-semibold ring-1 transition ${
+            lang === option
+              ? "bg-amber-500 text-white ring-amber-500"
+              : "bg-white text-amber-900 ring-amber-200 hover:bg-amber-100"
+          }`}
+        >
+          {LANG_LABELS[option]}
+        </button>
+      ))}
+    </div>
+  );
+
+  const questions = story.questions.length > 0 && (
+    <section aria-label="שאלות הבנה" className="space-y-4">
+      <h2 className="text-2xl font-bold text-stone-800">שאלות הבנה</h2>
+      {story.questions.map((question) => {
+        const chosen = answers[question.id];
+        return (
           <div
-            key={sentence.id}
+            key={question.id}
             className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-amber-100"
           >
-            <div className="flex items-start gap-3">
+            <p
+              dir={isRtl(lang) ? "rtl" : "ltr"}
+              lang={SPEECH_LANG[lang]}
+              className={`text-lg font-semibold text-stone-800 ${
+                isRtl(lang) ? "text-right" : "text-left"
+              }`}
+            >
+              {question.prompt[lang]}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {question.options[lang].map((option, index) => {
+                const isChosen = chosen === index;
+                const isCorrect = index === question.correctIndex;
+                const style =
+                  chosen === undefined
+                    ? "bg-amber-50 text-stone-800 ring-amber-200 hover:bg-amber-100"
+                    : isCorrect
+                      ? "bg-green-100 text-green-900 ring-green-400"
+                      : isChosen
+                        ? "bg-red-100 text-red-900 ring-red-400"
+                        : "bg-stone-50 text-stone-500 ring-stone-200";
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    dir={isRtl(lang) ? "rtl" : "ltr"}
+                    onClick={() =>
+                      setAnswers((prev) => ({ ...prev, [question.id]: index }))
+                    }
+                    className={`rounded-full px-4 py-2 ring-1 transition ${style}`}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+            {chosen !== undefined && (
+              <p className="mt-2 text-sm font-medium">
+                {chosen === question.correctIndex
+                  ? "✅ נכון!"
+                  : "❌ לא בדיוק — התשובה הנכונה מסומנת בירוק."}
+              </p>
+            )}
+          </div>
+        );
+      })}
+      {answeredCount === story.questions.length && (
+        <p className="text-base font-semibold text-stone-700">
+          סיימת: {correctCount} מתוך {story.questions.length} תשובות נכונות
+          🎉
+        </p>
+      )}
+    </section>
+  );
+
+  const markReadButton = (
+    <button
+      type="button"
+      onClick={() => setReadStatus(story.slug, !isRead)}
+      className={`rounded-full px-5 py-2 font-semibold transition ${
+        isRead
+          ? "bg-green-600 text-white hover:bg-green-700"
+          : "bg-amber-500 text-white hover:bg-amber-600"
+      }`}
+    >
+      {isRead ? "✓ נקרא — לחץ לביטול" : "סמן כנקרא"}
+    </button>
+  );
+
+  if (!isPictureBook) {
+    // Text-only story (e.g. the original adult story): clean reading,
+    // language switcher + narration, no translation UI.
+    return (
+      <div className="space-y-10">
+        {languageSwitcher}
+        <section aria-label="הסיפור" className="space-y-4">
+          {story.sentences.map((sentence) => (
+            <div
+              key={sentence.id}
+              className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-amber-100"
+            >
+              <div className="flex items-start gap-3">
+                <button
+                  type="button"
+                  onClick={() => speak(sentence.text[lang])}
+                  aria-label="השמע את המשפט"
+                  className="mt-1 shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 transition hover:bg-amber-200"
+                >
+                  🔊 האזנה
+                </button>
+                <p
+                  dir={isRtl(lang) ? "rtl" : "ltr"}
+                  lang={SPEECH_LANG[lang]}
+                  className={`flex-1 text-xl leading-relaxed text-stone-800 ${
+                    isRtl(lang) ? "text-right" : "text-left"
+                  }`}
+                >
+                  {sentence.text[lang]}
+                </p>
+              </div>
+            </div>
+          ))}
+        </section>
+        {questions}
+        {markReadButton}
+      </div>
+    );
+  }
+
+  const pageText =
+    page === undefined
+      ? undefined
+      : lang === "he" && page.textNikud
+        ? page.textNikud
+        : page.text[lang];
+
+  return (
+    <div className="space-y-8">
+      {languageSwitcher}
+
+      <section
+        aria-label="ספר תמונות"
+        className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-amber-100"
+        onTouchStart={(event) => {
+          touchX.current = event.touches[0].clientX;
+        }}
+        onTouchEnd={(event) => {
+          if (touchX.current === null) return;
+          const delta = event.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(delta) < 48) return;
+          // Swipe left = next page in LTR reading; in RTL it is reversed.
+          const forward = isRtl(lang) ? delta > 0 : delta < 0;
+          goTo(pageIndex + (forward ? 1 : -1));
+        }}
+      >
+        <div className="relative aspect-[3/4] w-full bg-amber-50 sm:aspect-[4/3]">
+          <Image
+            key={page?.image ?? story.coverImage}
+            src={page?.image ?? story.coverImage ?? ""}
+            alt={
+              page === undefined
+                ? `כריכת הספר ${story.titles.he}`
+                : `איור מעמוד ${pageIndex + 1} של ${story.titles.he}`
+            }
+            fill
+            priority={pageIndex <= 0}
+            sizes="(max-width: 640px) 100vw, 768px"
+            className="object-contain"
+          />
+        </div>
+
+        <div className="space-y-4 p-5 sm:p-7">
+          {page === undefined ? (
+            <div className="space-y-2 text-center">
+              <h2
+                dir={isRtl(lang) ? "rtl" : "ltr"}
+                lang={SPEECH_LANG[lang]}
+                className="text-3xl font-extrabold text-stone-800"
+              >
+                {story.titles[lang]}
+              </h2>
+              {story.credits.author && (
+                <p className="text-base text-stone-500">
+                  מאת {story.credits.author}
+                  {story.credits.illustrator &&
+                    ` · איורים: ${story.credits.illustrator}`}
+                </p>
+              )}
+            </div>
+          ) : (
+            <>
+              <p
+                dir={isRtl(lang) ? "rtl" : "ltr"}
+                lang={SPEECH_LANG[lang]}
+                className={`min-h-20 text-2xl leading-relaxed font-medium text-stone-800 ${
+                  isRtl(lang) ? "text-right" : "text-left"
+                }`}
+              >
+                {pageText}
+              </p>
               <button
                 type="button"
-                onClick={() => speak(sentence.id, sentence.text[target])}
-                aria-label="השמע את המשפט"
-                className={`mt-1 shrink-0 rounded-full px-3 py-1 text-sm font-medium transition ${
-                  speakingId === sentence.id
+                onClick={() => speak(page.text[lang])}
+                aria-label="השמע את העמוד"
+                className={`rounded-full px-4 py-2 font-medium transition ${
+                  speaking
                     ? "bg-amber-500 text-white"
                     : "bg-amber-100 text-amber-900 hover:bg-amber-200"
                 }`}
               >
                 🔊 האזנה
               </button>
-              <p
-                dir={isRtl(target) ? "rtl" : "ltr"}
-                lang={SPEECH_LANG[target]}
-                className={`flex-1 text-xl leading-relaxed text-stone-800 ${
-                  isRtl(target) ? "text-right" : "text-left"
-                }`}
-              >
-                {sentenceSegments(sentence, target).map((segment, i) =>
-                  segment.kind === "text" ? (
-                    <span key={i}>{segment.text}</span>
-                  ) : (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setOpenGloss(segment.gloss)}
-                      className="rounded bg-amber-100 px-0.5 font-semibold text-amber-900 underline decoration-amber-400 decoration-dotted underline-offset-4 hover:bg-amber-200"
-                    >
-                      {segment.text}
-                    </button>
-                  ),
-                )}
-              </p>
-            </div>
+            </>
+          )}
 
-            {native !== target && (
-              <div className="mt-2">
-                <button
-                  type="button"
-                  onClick={() => toggleReveal(sentence.id)}
-                  className="text-sm font-medium text-amber-700 hover:underline"
-                >
-                  {revealed.has(sentence.id)
-                    ? "הסתר תרגום"
-                    : "הצג תרגום"}
-                </button>
-                {revealed.has(sentence.id) && (
-                  <p
-                    dir={isRtl(native) ? "rtl" : "ltr"}
-                    lang={SPEECH_LANG[native]}
-                    className={`mt-1 text-base text-stone-500 ${
-                      isRtl(native) ? "text-right" : "text-left"
-                    }`}
-                  >
-                    {sentence.text[native]}
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
-      </section>
-
-      {openGloss && (
-        <div
-          role="dialog"
-          aria-label="תרגום מילה"
-          className="fixed inset-x-4 bottom-4 z-10 mx-auto max-w-md rounded-2xl bg-stone-900 p-4 text-white shadow-xl"
-        >
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p
-                dir={isRtl(target) ? "rtl" : "ltr"}
-                className="text-lg font-bold"
-              >
-                {openGloss.forms[target]}
-              </p>
-              <p
-                dir={isRtl(native) ? "rtl" : "ltr"}
-                className="text-amber-200"
-              >
-                {openGloss.meaning[native]}
-              </p>
-            </div>
+          <nav
+            aria-label="מעבר בין עמודים"
+            className="flex items-center justify-between gap-3 pt-2"
+          >
             <button
               type="button"
-              onClick={() => setOpenGloss(null)}
-              aria-label="סגור"
-              className="rounded-full bg-white/10 px-2 py-1 text-sm hover:bg-white/20"
+              onClick={() => goTo(pageIndex - 1)}
+              disabled={pageIndex === -1}
+              className="rounded-full bg-amber-100 px-5 py-2.5 font-semibold text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              ✕
+              → הקודם
             </button>
-          </div>
+            <span className="text-sm font-medium text-stone-500" aria-live="polite">
+              {page === undefined
+                ? "כריכה"
+                : `עמוד ${pageIndex + 1} מתוך ${story.pages.length}`}
+            </span>
+            <button
+              type="button"
+              onClick={() => goTo(pageIndex + 1)}
+              disabled={isLastPage}
+              className="rounded-full bg-amber-500 px-5 py-2.5 font-semibold text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {page === undefined ? "התחל לקרוא" : "הבא"} ←
+            </button>
+          </nav>
         </div>
-      )}
+      </section>
 
-      {story.questions.length > 0 && (
-        <section aria-label="שאלות הבנה" className="space-y-4">
-          <h2 className="text-2xl font-bold text-stone-800">שאלות הבנה</h2>
-          {story.questions.map((question) => {
-            const chosen = answers[question.id];
-            return (
-              <div
-                key={question.id}
-                className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-amber-100"
-              >
-                <p
-                  dir={isRtl(target) ? "rtl" : "ltr"}
-                  lang={SPEECH_LANG[target]}
-                  className={`text-lg font-semibold text-stone-800 ${
-                    isRtl(target) ? "text-right" : "text-left"
-                  }`}
-                >
-                  {question.prompt[target]}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {question.options[target].map((option, index) => {
-                    const isChosen = chosen === index;
-                    const isCorrect = index === question.correctIndex;
-                    const style =
-                      chosen === undefined
-                        ? "bg-amber-50 text-stone-800 ring-amber-200 hover:bg-amber-100"
-                        : isCorrect
-                          ? "bg-green-100 text-green-900 ring-green-400"
-                          : isChosen
-                            ? "bg-red-100 text-red-900 ring-red-400"
-                            : "bg-stone-50 text-stone-500 ring-stone-200";
-                    return (
-                      <button
-                        key={index}
-                        type="button"
-                        dir={isRtl(target) ? "rtl" : "ltr"}
-                        onClick={() =>
-                          setAnswers((prev) => ({
-                            ...prev,
-                            [question.id]: index,
-                          }))
-                        }
-                        className={`rounded-full px-4 py-2 ring-1 transition ${style}`}
-                      >
-                        {option}
-                      </button>
-                    );
-                  })}
-                </div>
-                {chosen !== undefined && (
-                  <p className="mt-2 text-sm font-medium">
-                    {chosen === question.correctIndex
-                      ? "✅ נכון!"
-                      : "❌ לא בדיוק — התשובה הנכונה מסומנת בירוק."}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-          {answeredCount === story.questions.length && (
-            <p className="text-base font-semibold text-stone-700">
-              סיימת: {correctCount} מתוך {story.questions.length} תשובות
-              נכונות 🎉
-            </p>
-          )}
-        </section>
+      {isLastPage && (
+        <>
+          {questions}
+          {markReadButton}
+        </>
       )}
-
-      <button
-        type="button"
-        onClick={() => setReadStatus(story.slug, !isRead)}
-        className={`rounded-full px-5 py-2 font-semibold transition ${
-          isRead
-            ? "bg-green-600 text-white hover:bg-green-700"
-            : "bg-amber-500 text-white hover:bg-amber-600"
-        }`}
-      >
-        {isRead ? "✓ נקרא — לחץ לביטול" : "סמן כנקרא"}
-      </button>
     </div>
   );
 }
