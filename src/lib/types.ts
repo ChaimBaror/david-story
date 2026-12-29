@@ -60,6 +60,17 @@ export const SentenceSchema = z.object({
 });
 export type Sentence = z.infer<typeof SentenceSchema>;
 
+/**
+ * One illustrated picture-book page: the same content in every language,
+ * with the original illustration. `text.he` is the plain Hebrew text and
+ * `textNikud` is the same text with vowel points, shown for Hebrew.
+ */
+export const PageSchema = SentenceSchema.extend({
+  image: z.string().regex(/^\/stories\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/),
+  textNikud: z.string().min(1).optional(),
+});
+export type Page = z.infer<typeof PageSchema>;
+
 export const QuestionSchema = z
   .object({
     id: z.string().min(1),
@@ -94,7 +105,15 @@ export const StorySchema = z.object({
   /** Values / themes to talk about after the story. */
   values: z.array(z.string().min(1)).default([]),
   titles: LocalizedText,
-  sentences: z.array(SentenceSchema).min(1),
+  /** Cover illustration under public/, for picture-book stories. */
+  coverImage: z
+    .string()
+    .regex(/^\/stories\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/)
+    .optional(),
+  /** Illustrated pages; when present the reader is a picture book. */
+  pages: z.array(PageSchema).default([]),
+  /** Text-only sentences, for stories without illustrations. */
+  sentences: z.array(SentenceSchema).default([]),
   questions: z.array(QuestionSchema).default([]),
   credits: z
     .object({
@@ -105,5 +124,9 @@ export const StorySchema = z.object({
       source: z.string().optional(),
     })
     .default({}),
+}).refine((story) => story.pages.length > 0 || story.sentences.length > 0, {
+  message: "a story needs illustrated pages or text sentences",
 });
 export type Story = z.infer<typeof StorySchema>;
+/** Story as authored in data files, before schema defaults are applied. */
+export type StoryInput = z.input<typeof StorySchema>;
