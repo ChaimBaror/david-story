@@ -1,7 +1,7 @@
-import type { Story } from "@/lib/types";
+import type { StoryInput } from "@/lib/types";
 
 /** Original story written for Sipurei Dod (adults, B1). */
-export const ORIGINAL_STORIES: Story[] = [
+export const ORIGINAL_STORIES: StoryInput[] = [
   {
     id: "night-baker",
     slug: "the-night-baker",
