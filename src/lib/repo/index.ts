@@ -5,6 +5,7 @@ import {
   type Audience,
   type Level,
   type Story,
+  type StoryInput,
 } from "@/lib/types";
 
 export interface StoryFilter {
@@ -48,7 +49,7 @@ function matches(story: Story, filter: StoryFilter): boolean {
 class LocalStoryRepository implements StoryRepository {
   private readonly stories: Story[];
 
-  constructor(stories: Story[]) {
+  constructor(stories: StoryInput[]) {
     // Fail fast at startup if the bundled data ever breaks the schema.
     this.stories = stories.map((story) => StorySchema.parse(story));
   }
