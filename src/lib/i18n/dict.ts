@@ -1,0 +1,494 @@
+import type { AgeGroup, Audience, Lang } from "@/lib/types";
+
+/**
+ * UI chrome strings, in every interface language. Story content itself
+ * lives in the story data; this dictionary is only the interface around it.
+ * `Record<Lang, Dict>` makes TypeScript enforce that every locale is
+ * complete. Templates use {placeholders}, filled by `fill()`.
+ */
+export interface Dict {
+  siteName: string;
+  tagline: string;
+  metaDescription: string;
+  uiLanguage: string;
+  welcome: string;
+  heroText: string;
+  nativeLanguage: string;
+  learning: string;
+  level: string;
+  allLevels: string;
+  audience: string;
+  everyone: string;
+  age: string;
+  allAges: string;
+  readingTime: string;
+  anyTime: string;
+  upToMinutes: string;
+  searchStories: string;
+  clearFilters: string;
+  featuredStory: string;
+  byAge: string;
+  howMuchTime: string;
+  topicsAndTalk: string;
+  library: string;
+  storiesCount: string;
+  noStories: string;
+  readBadge: string;
+  levelBadge: string;
+  minutes: string;
+  talkAfter: string;
+  audienceLabels: Record<Audience, string>;
+  ageGroups: Record<AgeGroup, string>;
+  backToLibrary: string;
+  learningMeta: string;
+  switchHint: string;
+  creditsAuthor: string;
+  creditsIllustrator: string;
+  creditsTranslator: string;
+  creditsSource: string;
+  storyLanguage: string;
+  questions: string;
+  correct: string;
+  notQuite: string;
+  finishedScore: string;
+  markRead: string;
+  readUndo: string;
+  listen: string;
+  listenSentence: string;
+  listenPage: string;
+  storyAria: string;
+  pictureBookAria: string;
+  coverAlt: string;
+  pageAlt: string;
+  byAuthor: string;
+  illustratorInline: string;
+  prev: string;
+  next: string;
+  startReading: string;
+  cover: string;
+  pageOf: string;
+  pageNav: string;
+  /** Topic/value chips: keyed by the Hebrew term stored in story data. */
+  terms: Record<string, string>;
+}
+
+const he: Dict = {
+  siteName: "סיפורי דוד",
+  tagline: "לומדים שפות דרך סיפורים",
+  metaDescription:
+    "סיפורים באנגלית, ספרדית, צרפתית ועברית — אותו סיפור מאויר בכל שפה, לילדים ולמבוגרים לפי רמה.",
+  uiLanguage: "שפת הממשק",
+  welcome: "שלום וברוכים הבאים 👋",
+  heroText:
+    "לומדים אנגלית, ספרדית, צרפתית ועברית דרך סיפורים מאוירים — קוראים, שומעים, ומחליפים שפה מתי שרוצים. לילדים ולמבוגרים, לפי רמה.",
+  nativeLanguage: "שפת האם שלי",
+  learning: "אני לומד",
+  level: "רמה",
+  allLevels: "כל הרמות",
+  audience: "קהל",
+  everyone: "כולם",
+  age: "גיל",
+  allAges: "כל הגילים",
+  readingTime: "זמן קריאה",
+  anyTime: "כמה שיש",
+  upToMinutes: "עד {minutes} דקות",
+  searchStories: "חפש סיפורים",
+  clearFilters: "נקה סינון",
+  featuredStory: "⭐ סיפור השבוע",
+  byAge: "לפי גיל",
+  howMuchTime: "כמה זמן יש לכם?",
+  topicsAndTalk: "נושאים, ועל מה נדבר אחרי הסיפור",
+  library: "הספרייה",
+  storiesCount: "({count} סיפורים)",
+  noStories: "לא נמצאו סיפורים בסינון הזה. נסו להרחיב את הרמה או את הזמן.",
+  readBadge: "✓ נקרא",
+  levelBadge: "רמה {level}",
+  minutes: "⏱ {minutes} דקות",
+  talkAfter: "💬 לדבר אחרי הסיפור: {values}",
+  audienceLabels: {
+    kids: "ילדים",
+    adults: "מבוגרים",
+    both: "ילדים ומבוגרים",
+  },
+  ageGroups: {
+    "0-2": "גיל 0–2 · משפטים קצרים וחזרות",
+    "3-5": "גיל 3–5 · סיפורים פשוטים",
+    "6-10": "גיל 6–10 · עלילות עשירות יותר",
+    "11-17": "גיל 11–17 · נוער",
+    "18+": "מבוגרים",
+  },
+  backToLibrary: "חזרה לספרייה",
+  learningMeta: "לומדים {language} · רמה {level} · {age} · ⏱ {minutes} דקות",
+  switchHint: "אפשר להחליף את שפת הסיפור בכל רגע — אותו עמוד, שפה אחרת.",
+  creditsAuthor: "מאת: {name}",
+  creditsIllustrator: "איורים: {name}",
+  creditsTranslator: "תרגום: {name}",
+  creditsSource: "מקור: {name}",
+  storyLanguage: "שפת הסיפור",
+  questions: "שאלות הבנה",
+  correct: "✅ נכון!",
+  notQuite: "❌ לא בדיוק — התשובה הנכונה מסומנת בירוק.",
+  finishedScore: "סיימת: {correct} מתוך {total} תשובות נכונות 🎉",
+  markRead: "סמן כנקרא",
+  readUndo: "✓ נקרא — לחץ לביטול",
+  listen: "🔊 האזנה",
+  listenSentence: "השמע את המשפט",
+  listenPage: "השמע את העמוד",
+  storyAria: "הסיפור",
+  pictureBookAria: "ספר תמונות",
+  coverAlt: "כריכת הספר {title}",
+  pageAlt: "איור מעמוד {page} של {title}",
+  byAuthor: "מאת {name}",
+  illustratorInline: "איורים: {name}",
+  prev: "הקודם",
+  next: "הבא",
+  startReading: "התחל לקרוא",
+  cover: "כריכה",
+  pageOf: "עמוד {page} מתוך {total}",
+  pageNav: "מעבר בין עמודים",
+  terms: {
+    שינה: "שינה",
+    לילה: "לילה",
+    טבע: "טבע",
+    רוגע: "רוגע",
+    "סוף יום": "סוף יום",
+    חיות: "חיות",
+    "יום הולדת": "יום הולדת",
+    מסיבה: "מסיבה",
+    "טוב לב": "טוב לב",
+    חברות: "חברות",
+    "עזרה לזולת": "עזרה לזולת",
+    גשם: "גשם",
+    חורף: "חורף",
+    משפחה: "משפחה",
+    אומץ: "אומץ",
+    רגשות: "רגשות",
+    "התגברות על פחד": "התגברות על פחד",
+    עבודה: "עבודה",
+    עיר: "עיר",
+    אוכל: "אוכל",
+    סבלנות: "סבלנות",
+    קהילה: "קהילה",
+    זיכרון: "זיכרון",
+  },
+};
+
+const en: Dict = {
+  siteName: "Uncle David's Stories",
+  tagline: "Learn languages through stories",
+  metaDescription:
+    "Stories in English, Spanish, French and Hebrew — the same illustrated story in every language, for children and adults, by level.",
+  uiLanguage: "Interface language",
+  welcome: "Hello and welcome 👋",
+  heroText:
+    "Learn English, Spanish, French and Hebrew through illustrated stories — read, listen, and switch language whenever you like. For children and adults, by level.",
+  nativeLanguage: "My native language",
+  learning: "I'm learning",
+  level: "Level",
+  allLevels: "All levels",
+  audience: "Audience",
+  everyone: "Everyone",
+  age: "Age",
+  allAges: "All ages",
+  readingTime: "Reading time",
+  anyTime: "Any length",
+  upToMinutes: "Up to {minutes} minutes",
+  searchStories: "Find stories",
+  clearFilters: "Clear filters",
+  featuredStory: "⭐ Story of the week",
+  byAge: "By age",
+  howMuchTime: "How much time do you have?",
+  topicsAndTalk: "Topics, and what to talk about after the story",
+  library: "The library",
+  storiesCount: "({count} stories)",
+  noStories: "No stories match these filters. Try a wider level or time.",
+  readBadge: "✓ Read",
+  levelBadge: "Level {level}",
+  minutes: "⏱ {minutes} min",
+  talkAfter: "💬 Talk about after the story: {values}",
+  audienceLabels: {
+    kids: "Children",
+    adults: "Adults",
+    both: "Children & adults",
+  },
+  ageGroups: {
+    "0-2": "Ages 0–2 · short sentences & repetition",
+    "3-5": "Ages 3–5 · simple stories",
+    "6-10": "Ages 6–10 · richer plots",
+    "11-17": "Ages 11–17 · teens",
+    "18+": "Adults",
+  },
+  backToLibrary: "Back to the library",
+  learningMeta: "Learning {language} · Level {level} · {age} · ⏱ {minutes} min",
+  switchHint: "Switch the story language any time — same page, another language.",
+  creditsAuthor: "By: {name}",
+  creditsIllustrator: "Illustrations: {name}",
+  creditsTranslator: "Translation: {name}",
+  creditsSource: "Source: {name}",
+  storyLanguage: "Story language",
+  questions: "Comprehension questions",
+  correct: "✅ Correct!",
+  notQuite: "❌ Not quite — the correct answer is marked in green.",
+  finishedScore: "Done: {correct} of {total} correct 🎉",
+  markRead: "Mark as read",
+  readUndo: "✓ Read — tap to undo",
+  listen: "🔊 Listen",
+  listenSentence: "Play the sentence",
+  listenPage: "Play the page",
+  storyAria: "The story",
+  pictureBookAria: "Picture book",
+  coverAlt: "Cover of {title}",
+  pageAlt: "Illustration from page {page} of {title}",
+  byAuthor: "by {name}",
+  illustratorInline: "illustrations: {name}",
+  prev: "Previous",
+  next: "Next",
+  startReading: "Start reading",
+  cover: "Cover",
+  pageOf: "Page {page} of {total}",
+  pageNav: "Page navigation",
+  terms: {
+    שינה: "Sleep",
+    לילה: "Night",
+    טבע: "Nature",
+    רוגע: "Calm",
+    "סוף יום": "End of day",
+    חיות: "Animals",
+    "יום הולדת": "Birthday",
+    מסיבה: "Party",
+    "טוב לב": "Kindness",
+    חברות: "Friendship",
+    "עזרה לזולת": "Helping others",
+    גשם: "Rain",
+    חורף: "Winter",
+    משפחה: "Family",
+    אומץ: "Courage",
+    רגשות: "Feelings",
+    "התגברות על פחד": "Overcoming fear",
+    עבודה: "Work",
+    עיר: "City",
+    אוכל: "Food",
+    סבלנות: "Patience",
+    קהילה: "Community",
+    זיכרון: "Memory",
+  },
+};
+
+const es: Dict = {
+  siteName: "Los cuentos del tío David",
+  tagline: "Aprende idiomas con cuentos",
+  metaDescription:
+    "Cuentos en inglés, español, francés y hebreo — el mismo cuento ilustrado en cada idioma, para niños y adultos, por nivel.",
+  uiLanguage: "Idioma de la interfaz",
+  welcome: "Hola y bienvenidos 👋",
+  heroText:
+    "Aprende inglés, español, francés y hebreo con cuentos ilustrados: lee, escucha y cambia de idioma cuando quieras. Para niños y adultos, por nivel.",
+  nativeLanguage: "Mi idioma nativo",
+  learning: "Estoy aprendiendo",
+  level: "Nivel",
+  allLevels: "Todos los niveles",
+  audience: "Público",
+  everyone: "Todos",
+  age: "Edad",
+  allAges: "Todas las edades",
+  readingTime: "Tiempo de lectura",
+  anyTime: "Sin límite",
+  upToMinutes: "Hasta {minutes} minutos",
+  searchStories: "Buscar cuentos",
+  clearFilters: "Borrar filtros",
+  featuredStory: "⭐ Cuento de la semana",
+  byAge: "Por edad",
+  howMuchTime: "¿Cuánto tiempo tienes?",
+  topicsAndTalk: "Temas, y de qué hablar después del cuento",
+  library: "La biblioteca",
+  storiesCount: "({count} cuentos)",
+  noStories: "Ningún cuento coincide con estos filtros. Prueba con otro nivel o tiempo.",
+  readBadge: "✓ Leído",
+  levelBadge: "Nivel {level}",
+  minutes: "⏱ {minutes} min",
+  talkAfter: "💬 Para hablar después del cuento: {values}",
+  audienceLabels: {
+    kids: "Niños",
+    adults: "Adultos",
+    both: "Niños y adultos",
+  },
+  ageGroups: {
+    "0-2": "0–2 años · frases cortas y repeticiones",
+    "3-5": "3–5 años · cuentos sencillos",
+    "6-10": "6–10 años · tramas más ricas",
+    "11-17": "11–17 años · adolescentes",
+    "18+": "Adultos",
+  },
+  backToLibrary: "Volver a la biblioteca",
+  learningMeta: "Aprendiendo {language} · Nivel {level} · {age} · ⏱ {minutes} min",
+  switchHint: "Cambia el idioma del cuento cuando quieras: misma página, otro idioma.",
+  creditsAuthor: "Autor: {name}",
+  creditsIllustrator: "Ilustraciones: {name}",
+  creditsTranslator: "Traducción: {name}",
+  creditsSource: "Fuente: {name}",
+  storyLanguage: "Idioma del cuento",
+  questions: "Preguntas de comprensión",
+  correct: "✅ ¡Correcto!",
+  notQuite: "❌ No del todo: la respuesta correcta está marcada en verde.",
+  finishedScore: "Terminado: {correct} de {total} correctas 🎉",
+  markRead: "Marcar como leído",
+  readUndo: "✓ Leído — toca para deshacer",
+  listen: "🔊 Escuchar",
+  listenSentence: "Escuchar la frase",
+  listenPage: "Escuchar la página",
+  storyAria: "El cuento",
+  pictureBookAria: "Libro ilustrado",
+  coverAlt: "Portada de {title}",
+  pageAlt: "Ilustración de la página {page} de {title}",
+  byAuthor: "de {name}",
+  illustratorInline: "ilustraciones: {name}",
+  prev: "Anterior",
+  next: "Siguiente",
+  startReading: "Empezar a leer",
+  cover: "Portada",
+  pageOf: "Página {page} de {total}",
+  pageNav: "Navegación de páginas",
+  terms: {
+    שינה: "Sueño",
+    לילה: "Noche",
+    טבע: "Naturaleza",
+    רוגע: "Calma",
+    "סוף יום": "Fin del día",
+    חיות: "Animales",
+    "יום הולדת": "Cumpleaños",
+    מסיבה: "Fiesta",
+    "טוב לב": "Bondad",
+    חברות: "Amistad",
+    "עזרה לזולת": "Ayudar a otros",
+    גשם: "Lluvia",
+    חורף: "Invierno",
+    משפחה: "Familia",
+    אומץ: "Valentía",
+    רגשות: "Sentimientos",
+    "התגברות על פחד": "Superar el miedo",
+    עבודה: "Trabajo",
+    עיר: "Ciudad",
+    אוכל: "Comida",
+    סבלנות: "Paciencia",
+    קהילה: "Comunidad",
+    זיכרון: "Memoria",
+  },
+};
+
+const fr: Dict = {
+  siteName: "Les histoires de l'oncle David",
+  tagline: "Apprends les langues avec des histoires",
+  metaDescription:
+    "Des histoires en anglais, espagnol, français et hébreu — la même histoire illustrée dans chaque langue, pour enfants et adultes, par niveau.",
+  uiLanguage: "Langue de l'interface",
+  welcome: "Bonjour et bienvenue 👋",
+  heroText:
+    "Apprends l'anglais, l'espagnol, le français et l'hébreu avec des histoires illustrées : lis, écoute et change de langue quand tu veux. Pour enfants et adultes, par niveau.",
+  nativeLanguage: "Ma langue maternelle",
+  learning: "J'apprends",
+  level: "Niveau",
+  allLevels: "Tous les niveaux",
+  audience: "Public",
+  everyone: "Tout le monde",
+  age: "Âge",
+  allAges: "Tous les âges",
+  readingTime: "Temps de lecture",
+  anyTime: "Sans limite",
+  upToMinutes: "Jusqu'à {minutes} minutes",
+  searchStories: "Chercher des histoires",
+  clearFilters: "Effacer les filtres",
+  featuredStory: "⭐ Histoire de la semaine",
+  byAge: "Par âge",
+  howMuchTime: "Combien de temps as-tu ?",
+  topicsAndTalk: "Thèmes, et de quoi parler après l'histoire",
+  library: "La bibliothèque",
+  storiesCount: "({count} histoires)",
+  noStories: "Aucune histoire ne correspond à ces filtres. Essaie un autre niveau ou une autre durée.",
+  readBadge: "✓ Lu",
+  levelBadge: "Niveau {level}",
+  minutes: "⏱ {minutes} min",
+  talkAfter: "💬 À discuter après l'histoire : {values}",
+  audienceLabels: {
+    kids: "Enfants",
+    adults: "Adultes",
+    both: "Enfants et adultes",
+  },
+  ageGroups: {
+    "0-2": "0–2 ans · phrases courtes et répétitions",
+    "3-5": "3–5 ans · histoires simples",
+    "6-10": "6–10 ans · intrigues plus riches",
+    "11-17": "11–17 ans · adolescents",
+    "18+": "Adultes",
+  },
+  backToLibrary: "Retour à la bibliothèque",
+  learningMeta: "J'apprends {language} · Niveau {level} · {age} · ⏱ {minutes} min",
+  switchHint: "Change la langue de l'histoire à tout moment — même page, autre langue.",
+  creditsAuthor: "Par : {name}",
+  creditsIllustrator: "Illustrations : {name}",
+  creditsTranslator: "Traduction : {name}",
+  creditsSource: "Source : {name}",
+  storyLanguage: "Langue de l'histoire",
+  questions: "Questions de compréhension",
+  correct: "✅ Correct !",
+  notQuite: "❌ Pas tout à fait — la bonne réponse est marquée en vert.",
+  finishedScore: "Terminé : {correct} bonnes réponses sur {total} 🎉",
+  markRead: "Marquer comme lu",
+  readUndo: "✓ Lu — toucher pour annuler",
+  listen: "🔊 Écouter",
+  listenSentence: "Écouter la phrase",
+  listenPage: "Écouter la page",
+  storyAria: "L'histoire",
+  pictureBookAria: "Livre illustré",
+  coverAlt: "Couverture de {title}",
+  pageAlt: "Illustration de la page {page} de {title}",
+  byAuthor: "par {name}",
+  illustratorInline: "illustrations : {name}",
+  prev: "Précédent",
+  next: "Suivant",
+  startReading: "Commencer à lire",
+  cover: "Couverture",
+  pageOf: "Page {page} sur {total}",
+  pageNav: "Navigation entre les pages",
+  terms: {
+    שינה: "Sommeil",
+    לילה: "Nuit",
+    טבע: "Nature",
+    רוגע: "Calme",
+    "סוף יום": "Fin de journée",
+    חיות: "Animaux",
+    "יום הולדת": "Anniversaire",
+    מסיבה: "Fête",
+    "טוב לב": "Gentillesse",
+    חברות: "Amitié",
+    "עזרה לזולת": "Aider les autres",
+    גשם: "Pluie",
+    חורף: "Hiver",
+    משפחה: "Famille",
+    אומץ: "Courage",
+    רגשות: "Sentiments",
+    "התגברות על פחד": "Surmonter la peur",
+    עבודה: "Travail",
+    עיר: "Ville",
+    אוכל: "Nourriture",
+    סבלנות: "Patience",
+    קהילה: "Communauté",
+    זיכרון: "Mémoire",
+  },
+};
+
+export const DICT: Record<Lang, Dict> = { he, en, es, fr };
+
+/** Fill {placeholders} in a dictionary template. */
+export function fill(
+  template: string,
+  vars: Record<string, string | number>,
+): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in vars ? String(vars[key]) : match,
+  );
+}
+
+/** Translate a topic/value term stored in story data; unknown terms pass through. */
+export function term(dict: Dict, value: string): string {
+  return dict.terms[value] ?? value;
+}
