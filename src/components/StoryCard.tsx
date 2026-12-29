@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useReadStatus } from "@/components/useReadStatus";
 import { langQuery } from "@/lib/lang-params";
@@ -28,8 +29,19 @@ export function StoryCard({ story, native, target }: StoryCardProps) {
   return (
     <Link
       href={`/story/${story.slug}?${langQuery(native, target)}`}
-      className="block rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
+      className="flex gap-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
     >
+      {story.coverImage && (
+        <Image
+          src={story.coverImage}
+          alt={`כריכת הספר ${story.titles.he}`}
+          width={600}
+          height={800}
+          sizes="112px"
+          className="aspect-[3/4] w-24 shrink-0 self-start rounded-2xl object-cover ring-1 ring-amber-100 sm:w-28"
+        />
+      )}
+      <div className="min-w-0 flex-1">
       <div className="flex items-start justify-between gap-2">
         <h3
           dir={isRtl(target) ? "rtl" : "ltr"}
@@ -80,6 +92,7 @@ export function StoryCard({ story, native, target }: StoryCardProps) {
           💬 לדבר אחרי הסיפור: {story.values.join(" · ")}
         </p>
       )}
+      </div>
     </Link>
   );
 }
