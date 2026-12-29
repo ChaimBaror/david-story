@@ -1,0 +1,109 @@
+import { z } from "zod";
+
+export const LANGS = ["en", "es", "fr", "he"] as const;
+export const LangSchema = z.enum(LANGS);
+export type Lang = z.infer<typeof LangSchema>;
+
+export const LANG_LABELS: Record<Lang, string> = {
+  en: "English",
+  es: "Español",
+  fr: "Français",
+  he: "עברית",
+};
+
+/** BCP 47 tags for speech synthesis and the `lang` attribute. */
+export const SPEECH_LANG: Record<Lang, string> = {
+  en: "en-US",
+  es: "es-ES",
+  fr: "fr-FR",
+  he: "he-IL",
+};
+
+export function isRtl(lang: Lang): boolean {
+  return lang === "he";
+}
+
+export const LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
+export const LevelSchema = z.enum(LEVELS);
+export type Level = z.infer<typeof LevelSchema>;
+
+export const AudienceSchema = z.enum(["kids", "adults", "both"]);
+export type Audience = z.infer<typeof AudienceSchema>;
+
+export const AGE_GROUPS = ["0-2", "3-5", "6-10", "11-17", "18+"] as const;
+export const AgeGroupSchema = z.enum(AGE_GROUPS);
+export type AgeGroup = z.infer<typeof AgeGroupSchema>;
+
+export const AGE_GROUP_LABELS: Record<AgeGroup, string> = {
+  "0-2": "גיל 0–2 · משפטים קצרים וחזרות",
+  "3-5": "גיל 3–5 · סיפורים פשוטים",
+  "6-10": "גיל 6–10 · עלילות עשירות יותר",
+  "11-17": "גיל 11–17 · נוער",
+  "18+": "מבוגרים",
+};
+
+const LocalizedText = z.record(LangSchema, z.string().min(1));
+
+export const WordGlossSchema = z.object({
+  /** Surface form of the word as it appears in the sentence, per language. */
+  forms: LocalizedText,
+  /** Translation / explanation of the word, per language. */
+  meaning: LocalizedText,
+});
+export type WordGloss = z.infer<typeof WordGlossSchema>;
+
+export const SentenceSchema = z.object({
+  id: z.string().min(1),
+  text: LocalizedText,
+  audio: z.partialRecord(LangSchema, z.string().min(1)).optional(),
+  glosses: z.array(WordGlossSchema).default([]),
+});
+export type Sentence = z.infer<typeof SentenceSchema>;
+
+export const QuestionSchema = z
+  .object({
+    id: z.string().min(1),
+    prompt: LocalizedText,
+    options: z.record(LangSchema, z.array(z.string().min(1)).min(2)),
+    correctIndex: z.number().int().min(0),
+  })
+  .refine(
+    (q) => LANGS.every((lang) => q.correctIndex < q.options[lang].length),
+    { message: "correctIndex must point at an option in every language" },
+  )
+  .refine(
+    (q) =>
+      LANGS.every(
+        (lang) => q.options[lang].length === q.options.en.length,
+      ),
+    { message: "every language must have the same number of options" },
+  );
+export type Question = z.infer<typeof QuestionSchema>;
+
+export const StorySchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  level: LevelSchema,
+  audience: AudienceSchema,
+  ageGroup: AgeGroupSchema,
+  /** Estimated reading time in minutes. */
+  minutes: z.number().int().positive(),
+  /** Story of the week. */
+  featured: z.boolean().default(false),
+  topics: z.array(z.string().min(1)).default([]),
+  /** Values / themes to talk about after the story. */
+  values: z.array(z.string().min(1)).default([]),
+  titles: LocalizedText,
+  sentences: z.array(SentenceSchema).min(1),
+  questions: z.array(QuestionSchema).default([]),
+  credits: z
+    .object({
+      author: z.string().optional(),
+      illustrator: z.string().optional(),
+      translator: z.string().optional(),
+      license: z.string().optional(),
+      source: z.string().optional(),
+    })
+    .default({}),
+});
+export type Story = z.infer<typeof StorySchema>;
