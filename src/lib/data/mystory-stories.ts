@@ -1,9 +1,10 @@
-import type { Story } from "@/lib/types";
+import type { StoryInput } from "@/lib/types";
 
 /**
  * Stories from mystory / my1story.top, used with the owner's permission
  * (per the project owner, 2026-12-30). Hebrew text is the source; the
  * English, Spanish and French translations were made for Sipurei Dod.
+ * Pages, illustrations and nikud match the original books page for page.
  * Author/illustrator/license credits are preserved from the source.
  */
 const SOURCE_CREDITS = {
@@ -14,10 +15,11 @@ const SOURCE_CREDITS = {
     "mystory / my1story.top — סיפור מקורי שנוצר במיוחד לאתר על ידי דב בר; בשימוש באישור הבעלים",
 };
 
-export const MYSTORY_STORIES: Story[] = [
+export const MYSTORY_STORIES: StoryInput[] = [
   {
     id: "little-star-goes-to-sleep",
     slug: "little-star-goes-to-sleep",
+    coverImage: "/stories/little-star-goes-to-sleep/cover.svg",
     level: "A1",
     audience: "kids",
     ageGroup: "0-2",
@@ -31,9 +33,11 @@ export const MYSTORY_STORIES: Story[] = [
       fr: "La petite étoile va dormir",
       he: "הכוכב הקטן הולך לישון",
     },
-    sentences: [
+    pages: [
       {
         id: "star-1",
+        image: "/stories/little-star-goes-to-sleep/page-01.svg",
+        textNikud: "הַכּוֹכָב הַקָּטָן מְפַהֵק. הִגִּיעַ הַזְּמַן לִישֹׁן.",
         text: {
           en: "The little star yawns. It is time to sleep.",
           es: "La estrellita bosteza. Es hora de dormir.",
@@ -49,6 +53,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "star-2",
+        image: "/stories/little-star-goes-to-sleep/page-02.svg",
+        textNikud: "לַיְלָה טוֹב, עָנָן רַךְ.",
         text: {
           en: "Good night, soft cloud.",
           es: "Buenas noches, nube suave.",
@@ -59,6 +65,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "star-3",
+        image: "/stories/little-star-goes-to-sleep/page-03.svg",
+        textNikud: "לַיְלָה טוֹב, יָרֵחַ עָגֹל.",
         text: {
           en: "Good night, round moon.",
           es: "Buenas noches, luna redonda.",
@@ -74,6 +82,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "star-4",
+        image: "/stories/little-star-goes-to-sleep/page-04.svg",
+        textNikud: "לַיְלָה טוֹב, יַנְשׁוּף עֵר.",
         text: {
           en: "Good night, awake owl.",
           es: "Buenas noches, búho despierto.",
@@ -89,6 +99,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "star-5",
+        image: "/stories/little-star-goes-to-sleep/page-05.svg",
+        textNikud: "לַיְלָה טוֹב, יָם שָׁקֵט.",
         text: {
           en: "Good night, quiet sea.",
           es: "Buenas noches, mar tranquilo.",
@@ -104,6 +116,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "star-6",
+        image: "/stories/little-star-goes-to-sleep/page-06.svg",
+        textNikud: "לַיְלָה טוֹב, בַּיִת קָטָן עִם חַלּוֹן מוּאָר.",
         text: {
           en: "Good night, little house with a lit window.",
           es: "Buenas noches, casita con una ventana iluminada.",
@@ -114,6 +128,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "star-7",
+        image: "/stories/little-star-goes-to-sleep/page-07.svg",
+        textNikud: "הַכּוֹכָב עוֹצֵם עֵינַיִם. שְׁשְׁשְׁ... לַיְלָה טוֹב.",
         text: {
           en: "The star closes its eyes. Shhh... good night.",
           es: "La estrella cierra los ojos. Shhh... buenas noches.",
@@ -178,6 +194,7 @@ export const MYSTORY_STORIES: Story[] = [
   {
     id: "the-snail-who-was-late",
     slug: "the-snail-who-was-late",
+    coverImage: "/stories/the-snail-who-was-late/cover.svg",
     level: "A2",
     audience: "both",
     ageGroup: "3-5",
@@ -191,9 +208,11 @@ export const MYSTORY_STORIES: Story[] = [
       fr: "L'escargot en retard à la fête",
       he: "השבלול שאיחר למסיבה",
     },
-    sentences: [
+    pages: [
       {
         id: "snail-1",
+        image: "/stories/the-snail-who-was-late/page-01.svg",
+        textNikud: "בַּבּוֹקֶר מָצָא שׁוּקִי הַשַּׁבְּלוּל הַזְמָנָה עַל עָלֶה: ״מְסִיבַּת יוֹם הוּלֶּדֶת לְחִיפּוּשִׁית! הַיּוֹם, לְיַד הַפִּטְרִיָּיה הַגְּדוֹלָה.״",
         text: {
           en: "In the morning, Shuki the snail found an invitation on a leaf: \"A birthday party for the beetle! Today, by the big mushroom.\"",
           es: "Por la mañana, Shuki el caracol encontró una invitación en una hoja: «¡Una fiesta de cumpleaños para la mariquita! Hoy, junto al hongo grande».",
@@ -209,6 +228,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "snail-2",
+        image: "/stories/the-snail-who-was-late/page-02.svg",
+        textNikud: "״אֲנִי אִיטִּי,״ אָמַר שׁוּקִי, ״אָז אֵצֵא כְּבָר עַכְשָׁיו.״ הוּא שָׂם מַתָּנָה קְטַנָּה עַל הַגַּב וְהִתְחִיל לִזְחוֹל.",
         text: {
           en: "\"I am slow,\" said Shuki, \"so I will leave right now.\" He put a small present on his back and began to crawl.",
           es: "«Soy lento», dijo Shuki, «así que saldré ahora mismo». Puso un regalo pequeño en su espalda y empezó a arrastrarse.",
@@ -219,6 +240,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "snail-3",
+        image: "/stories/the-snail-who-was-late/page-03.svg",
+        textNikud: "בַּדֶּרֶךְ פָּגַשׁ נְמָלָה. הִיא מָשְׁכָה פֵּירוּר עֲנָק וְלֹא הִצְלִיחָה לְהָזִיז אוֹתוֹ. ״חַכִּי, אֲנִי אֶעֱזוֹר,״ אָמַר שׁוּקִי, וְדָחַף יַחַד אִיתָּהּ עַד הַקֵּן.",
         text: {
           en: "On the way he met an ant. She was pulling a huge crumb and could not move it. \"Wait, I will help,\" said Shuki, and he pushed with her all the way to the nest.",
           es: "En el camino se encontró con una hormiga. Arrastraba una miga enorme y no podía moverla. «Espera, yo te ayudo», dijo Shuki, y empujó con ella hasta el nido.",
@@ -234,6 +257,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "snail-4",
+        image: "/stories/the-snail-who-was-late/page-04.svg",
+        textNikud: "אַחַר כָּךְ הִתְחִיל לָרֶדֶת גֶּשֶׁם. פַּרְפַּר רָטוֹב רָעַד עַל גִּבְעוֹל. ״בּוֹא, תִּתְחַבֵּא לְיַד הַקּוֹנְכִיָּיה שֶׁלִּי,״ אָמַר שׁוּקִי. הֵם חִיכּוּ יַחַד עַד שֶׁהַגֶּשֶׁם נִגְמַר.",
         text: {
           en: "Then rain began to fall. A wet butterfly trembled on a stem. \"Come, hide next to my shell,\" said Shuki. They waited together until the rain ended.",
           es: "Después empezó a llover. Una mariposa mojada temblaba en un tallo. «Ven, escóndete junto a mi caparazón», dijo Shuki. Esperaron juntos hasta que terminó la lluvia.",
@@ -253,6 +278,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "snail-5",
+        image: "/stories/the-snail-who-was-late/page-05.svg",
+        textNikud: "הַשֶּׁמֶשׁ כְּבָר יָרְדָה. שׁוּקִי זָחַל וְזָחַל. ״מַהֵר, מַהֵר,״ אָמַר לְעַצְמוֹ, אֲבָל הָרַגְלַיִים... רֶגַע, לַשַּׁבְּלוּל אֵין רַגְלַיִים בִּכְלָל!",
         text: {
           en: "The sun had already gone down. Shuki crawled and crawled. \"Quick, quick,\" he said to himself, but his legs... wait, a snail has no legs at all!",
           es: "El sol ya se había puesto. Shuki se arrastró y se arrastró. «Rápido, rápido», se dijo, pero sus piernas... ¡espera, un caracol no tiene piernas!",
@@ -263,6 +290,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "snail-6",
+        image: "/stories/the-snail-who-was-late/page-06.svg",
+        textNikud: "כְּשֶׁהִגִּיעַ לַפִּטְרִיָּיה הַגְּדוֹלָה, כְּבָר הָיָה חוֹשֶׁךְ. הַבָּלוֹנִים נָחוּ עַל הַדֶּשֶׁא. הַמְּסִיבָּה נִגְמְרָה. שׁוּקִי הוֹרִיד אֶת הָרֹאשׁ.",
         text: {
           en: "When he reached the big mushroom, it was already dark. The balloons rested on the grass. The party was over. Shuki lowered his head.",
           es: "Cuando llegó al hongo grande, ya era de noche. Los globos descansaban en la hierba. La fiesta había terminado. Shuki bajó la cabeza.",
@@ -273,6 +302,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "snail-7",
+        image: "/stories/the-snail-who-was-late/page-07.svg",
+        textNikud: "״שׁוּקִי!״ קָרְאָה הַחִיפּוּשִׁית. ״הַנְּמָלָה וְהַפַּרְפַּר סִיפְּרוּ לָנוּ לָמָּה אִיחַרְתָּ. שָׁמַרְנוּ לְךָ אֶת הַפְּרוּסָה הֲכִי גְּדוֹלָה!״",
         text: {
           en: "\"Shuki!\" called the beetle. \"The ant and the butterfly told us why you were late. We saved you the biggest slice!\"",
           es: "«¡Shuki!», gritó la mariquita. «La hormiga y la mariposa nos contaron por qué llegaste tarde. ¡Te guardamos la porción más grande!»",
@@ -283,6 +314,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "snail-8",
+        image: "/stories/the-snail-who-was-late/page-08.svg",
+        textNikud: "הַגַּחְלִילִיּוֹת הִדְלִיקוּ אוֹרוֹת קְטַנִּים, וְכוּלָּם רָקְדוּ שׁוּב. זֹאת הָיְיתָה הַמְּסִיבָּה הַשְּׁנִיָּיה שֶׁל אוֹתוֹ יוֹם, וְשׁוּקִי הִגִּיעַ אֵלֶיהָ בְּדִיּוּק בַּזְּמַן.",
         text: {
           en: "The fireflies lit small lights, and everyone danced again. It was the second party of that day, and Shuki arrived exactly on time.",
           es: "Las luciérnagas encendieron lucecitas y todos bailaron otra vez. Era la segunda fiesta de ese día, y Shuki llegó justo a tiempo.",
@@ -378,6 +411,7 @@ export const MYSTORY_STORIES: Story[] = [
   {
     id: "tamars-yellow-boots",
     slug: "tamars-yellow-boots",
+    coverImage: "/stories/tamars-yellow-boots/cover.svg",
     level: "A2",
     audience: "kids",
     ageGroup: "3-5",
@@ -391,9 +425,11 @@ export const MYSTORY_STORIES: Story[] = [
       fr: "Les bottes jaunes de Tamar",
       he: "המגפיים הצהובים של תמר",
     },
-    sentences: [
+    pages: [
       {
         id: "boots-1",
+        image: "/stories/tamars-yellow-boots/page-01.svg",
+        textNikud: "תָּמָר קִיבְּלָה מַגָּפַיִים צְהוּבִּים חֲדָשִׁים. הֵם הִבְרִיקוּ כְּמוֹ שְׁנֵי לִימוֹנִים.",
         text: {
           en: "Tamar got new yellow boots. They shone like two lemons.",
           es: "Tamar recibió unas botas amarillas nuevas. Brillaban como dos limones.",
@@ -409,6 +445,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "boots-2",
+        image: "/stories/tamars-yellow-boots/page-02.svg",
+        textNikud: "״מָתַי יֵרֵד גֶּשֶׁם?״ שָׁאֲלָה תָּמָר כָּל בּוֹקֶר. אֲבָל הַשָּׁמַיִים הָיוּ כְּחוּלִּים, וְהַמַּגָּפַיִים חִיכּוּ לְיַד הַדֶּלֶת.",
         text: {
           en: "\"When will it rain?\" Tamar asked every morning. But the sky was blue, and the boots waited by the door.",
           es: "«¿Cuándo lloverá?», preguntaba Tamar cada mañana. Pero el cielo estaba azul y las botas esperaban junto a la puerta.",
@@ -419,6 +457,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "boots-3",
+        image: "/stories/tamars-yellow-boots/page-03.svg",
+        textNikud: "יוֹם אֶחָד הַשָּׁמַיִים הֶאֱפִירוּ. טִיפָּה נָחֲתָה עַל הַחַלּוֹן. וְעוֹד טִיפָּה. ״גֶּשֶׁם!״ צָעֲקָה תָּמָר וְרָצָה אֶל הַמַּגָּפַיִים.",
         text: {
           en: "One day the sky turned gray. A drop landed on the window. And another drop. \"Rain!\" shouted Tamar, and she ran to the boots.",
           es: "Un día el cielo se volvió gris. Una gota cayó en la ventana. Y otra gota. «¡Lluvia!», gritó Tamar, y corrió hacia las botas.",
@@ -434,6 +474,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "boots-4",
+        image: "/stories/tamars-yellow-boots/page-04.svg",
+        textNikud: "וְאָז נִשְׁמַע רַעַם גָּדוֹל. בּוּם! תָּמָר קָפְצָה אֶל מִתַּחַת לַשְּׂמִיכָה. ״אֲנִי לֹא יוֹצֵאת,״ לָחֲשָׁה.",
         text: {
           en: "Then a big thunderclap sounded. Boom! Tamar jumped under the blanket. \"I am not going out,\" she whispered.",
           es: "Entonces sonó un trueno grande. ¡Bum! Tamar saltó debajo de la manta. «No voy a salir», susurró.",
@@ -449,6 +491,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "boots-5",
+        image: "/stories/tamars-yellow-boots/page-05.svg",
+        textNikud: "אַבָּא הִתְיַישֵּׁב לְיָדָהּ. ״הָרַעַם הוּא רַק קוֹל,״ אָמַר. ״כְּשֶׁאֲנִי שׁוֹמֵעַ אוֹתוֹ, אֲנִי סוֹפֵר עַד שָׁלוֹשׁ וְנוֹשֵׁם עָמוֹק. רוֹצָה לְנַסּוֹת?״",
         text: {
           en: "Dad sat beside her. \"Thunder is only a sound,\" he said. \"When I hear it, I count to three and breathe deeply. Do you want to try?\"",
           es: "Papá se sentó a su lado. «El trueno es solo un sonido», dijo. «Cuando lo escucho, cuento hasta tres y respiro profundo. ¿Quieres intentarlo?»",
@@ -459,6 +503,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "boots-6",
+        image: "/stories/tamars-yellow-boots/page-06.svg",
+        textNikud: "בּוּם! ״אַחַת, שְׁתַּיִים, שָׁלוֹשׁ,״ סָפְרָה תָּמָר וְנָשְׁמָה עָמוֹק. הַלֵּב שֶׁלָּהּ עוֹד דָּפַק, אֲבָל קְצָת פָּחוֹת.",
         text: {
           en: "Boom! \"One, two, three,\" Tamar counted and breathed deeply. Her heart still beat fast, but a little less.",
           es: "¡Bum! «Uno, dos, tres», contó Tamar y respiró profundo. Su corazón todavía latía rápido, pero un poco menos.",
@@ -469,6 +515,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "boots-7",
+        image: "/stories/tamars-yellow-boots/page-07.svg",
+        textNikud: "הִיא נָעֲלָה אֶת הַמַּגָּפַיִים הַצְּהוּבִּים וְיָצְאָה לֶחָצֵר. שְׁלוּלִית רִאשׁוֹנָה: שְׁפְּרִיץ! שְׁלוּלִית שְׁנִיָּיה: שְׁפְּרִיץ גָּדוֹל עוֹד יוֹתֵר!",
         text: {
           en: "She put on the yellow boots and went out to the yard. First puddle: splash! Second puddle: an even bigger splash!",
           es: "Se puso las botas amarillas y salió al patio. Primer charco: ¡splash! Segundo charco: ¡un splash aún más grande!",
@@ -484,6 +532,8 @@ export const MYSTORY_STORIES: Story[] = [
       },
       {
         id: "boots-8",
+        image: "/stories/tamars-yellow-boots/page-08.svg",
+        textNikud: "הָרַעַם נִשְׁמַע שׁוּב, רָחוֹק רָחוֹק. תָּמָר סָפְרָה עַד שָׁלוֹשׁ וְחִיְּיכָה. ״שָׁמַעְתָּ, רַעַם? אֲנִי כָּאן, עִם הַמַּגָּפַיִים שֶׁלִּי.״",
         text: {
           en: "The thunder sounded again, far, far away. Tamar counted to three and smiled. \"Did you hear, thunder? I am here, with my boots.\"",
           es: "El trueno sonó otra vez, muy lejos. Tamar contó hasta tres y sonrió. «¿Escuchaste, trueno? Estoy aquí, con mis botas».",
