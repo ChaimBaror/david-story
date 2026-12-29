@@ -66,8 +66,7 @@ export default async function StoryPage({
             ` · 💬 ${story.values.join(" · ")}`}
         </p>
         <p className="text-sm text-stone-500">
-          לחצו על מילה מסומנת כדי לראות תרגום, ועל ״האזנה״ כדי לשמוע את
-          המשפט.
+          אפשר להחליף את שפת הסיפור בכל רגע — אותו עמוד, שפה אחרת.
         </p>
       </header>
 
