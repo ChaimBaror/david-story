@@ -34,13 +34,6 @@ export const AGE_GROUPS = ["0-2", "3-5", "6-10", "11-17", "18+"] as const;
 export const AgeGroupSchema = z.enum(AGE_GROUPS);
 export type AgeGroup = z.infer<typeof AgeGroupSchema>;
 
-export const AGE_GROUP_LABELS: Record<AgeGroup, string> = {
-  "0-2": "גיל 0–2 · משפטים קצרים וחזרות",
-  "3-5": "גיל 3–5 · סיפורים פשוטים",
-  "6-10": "גיל 6–10 · עלילות עשירות יותר",
-  "11-17": "גיל 11–17 · נוער",
-  "18+": "מבוגרים",
-};
 
 const LocalizedText = z.record(LangSchema, z.string().min(1));
 
