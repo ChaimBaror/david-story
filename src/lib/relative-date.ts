@@ -18,16 +18,44 @@ function calendarDaysBetween(from: number, to: number): number {
  * Returns undefined for missing/invalid dates (card shows nothing).
  * Future dates read as "today" (scheduled/clock skew, never negative).
  */
-export function formatRelativeDate(
+export interface PublishDateInfo {
+  /** Relative label, e.g. "לפני 3 ימים". */
+  label: string;
+  /** Exact date in the UI language, for hover/title. */
+  exact: string;
+  /** Whole calendar days since publication (0 = today). */
+  days: number;
+  /** Published within the last week — cards emphasize these. */
+  isNew: boolean;
+}
+
+/** Full publish-date info for card chips; undefined if missing/invalid. */
+export function publishDateInfo(
   publishedAt: string | undefined,
   lang: Lang,
   now: number = Date.now(),
-): string | undefined {
+): PublishDateInfo | undefined {
   if (!publishedAt) return undefined;
   const t = Date.parse(publishedAt);
   if (Number.isNaN(t)) return undefined;
 
   const days = Math.max(0, calendarDaysBetween(t, now));
+  const label = relativeLabel(days, lang);
+  const exact = new Intl.DateTimeFormat(SPEECH_LANG[lang], {
+    dateStyle: "medium",
+  }).format(t);
+  return { label, exact, days, isNew: days <= 7 };
+}
+
+export function formatRelativeDate(
+  publishedAt: string | undefined,
+  lang: Lang,
+  now: number = Date.now(),
+): string | undefined {
+  return publishDateInfo(publishedAt, lang, now)?.label;
+}
+
+function relativeLabel(days: number, lang: Lang): string {
   const auto = new Intl.RelativeTimeFormat(SPEECH_LANG[lang], {
     numeric: "auto",
   });

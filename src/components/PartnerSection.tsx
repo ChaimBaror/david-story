@@ -12,7 +12,8 @@ import {
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
 import { fill } from "@/lib/i18n/dict";
-import { formatRelativeDate } from "@/lib/relative-date";
+import { PublishDateChip } from "@/components/PublishDateChip";
+import { publishDateInfo } from "@/lib/relative-date";
 import { isVisible, partnerKey } from "@/lib/moderation";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import {
@@ -55,13 +56,13 @@ function PartnerCover({ book }: { book: PartnerBook }) {
   const art = artFor(book);
   return (
     <div
-      className={`relative flex aspect-[3/4] w-20 shrink-0 items-center justify-center self-start overflow-hidden rounded-2xl bg-gradient-to-br text-4xl ring-1 ring-amber-100 sm:w-24 ${art.gradient}`}
+      className={`relative flex aspect-[3/4] w-24 shrink-0 items-center justify-center self-start overflow-hidden rounded-2xl bg-gradient-to-br text-4xl ring-1 ring-amber-100 sm:w-28 ${art.gradient}`}
     >
       {book.coverUrl ? (
         <PartnerImage
           src={book.coverUrl}
           alt={book.title}
-          sizes="(max-width: 640px) 80px, 96px"
+          sizes="(max-width: 640px) 96px, 112px"
           className="object-cover"
           fallback={<span aria-hidden="true">{art.emoji}</span>}
         />
@@ -133,38 +134,97 @@ export function PartnerSection() {
   function card({ book, reasons }: RankedBook) {
     const isFavorite = feedback.favorites.includes(book.slug);
     const isRead = feedback.read.includes(book.slug);
-    const publishedLabel = formatRelativeDate(book.publishedAt, uiLang, now);
+    const hasDate = publishDateInfo(book.publishedAt, uiLang, now) !== undefined;
     return (
       <article
         key={book.slug}
-        className="flex gap-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
+        className="relative flex h-full gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300 focus-within:ring-2 focus-within:ring-amber-400 sm:gap-4"
       >
+        {/* Favorite + dismiss live in the card's top corners
+            (favorite top-start over the cover, ✕ top-end),
+            RTL-aware via logical inset utilities. */}
+        <button
+          type="button"
+          aria-label={t.partnerFavorite}
+          title={t.partnerFavorite}
+          aria-pressed={isFavorite}
+          onClick={() => {
+            setFeedback(applyFeedback(feedback, book, "favorite"));
+            track(book, "favorite");
+          }}
+          className={`absolute start-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full text-base shadow-sm ring-1 backdrop-blur transition ${
+            isFavorite
+              ? "bg-rose-100/90 ring-rose-300"
+              : "bg-white/85 ring-amber-200 hover:bg-rose-50"
+          }`}
+        >
+          {isFavorite ? "❤️" : "🤍"}
+        </button>
+        <button
+          type="button"
+          aria-label={t.partnerNotInterested}
+          title={t.partnerNotInterested}
+          onClick={() => {
+            setFeedback(applyFeedback(feedback, book, "notInterested"));
+            track(book, "notInterested");
+          }}
+          className="absolute end-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-sm text-stone-500 shadow-sm ring-1 ring-amber-200 backdrop-blur transition hover:bg-amber-100 hover:text-stone-700"
+        >
+          ✕
+        </button>
         <PartnerCover book={book} />
-        <div className="min-w-0 flex-1">
-          <h4 dir="rtl" lang="he-IL" className="text-lg font-bold text-stone-800">
-            {book.title}
+        <div className="flex min-w-0 flex-1 flex-col">
+          {/* Reserve room at the inline-end for the ✕ corner button;
+              wrapper keeps UI direction so padding lands on its side
+              even though the Hebrew title itself is RTL. */}
+          <div className="pe-11">
+          <h4 dir="rtl" lang="he-IL" className="text-lg leading-snug font-bold text-stone-800">
+            {/* Stretched link: the whole card opens the story.
+                Favorite/✕/source link sit above it (z-10). */}
+            <Link
+              href={`/partner/${book.slug}`}
+              onClick={() => {
+                setFeedback(applyFeedback(feedback, book, "read"));
+                track(book, "open");
+              }}
+              className="after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus:outline-none"
+            >
+              {book.title}
+            </Link>
           </h4>
           {book.author && (
-            <p className="mt-0.5 text-xs text-stone-500">
+            <p
+              className="mt-0.5 truncate text-xs text-stone-500"
+              title={`${fill(t.creditsAuthor, { name: book.author })}${
+                book.illustrator && book.illustrator !== book.author
+                  ? ` · ${fill(t.creditsIllustrator, { name: book.illustrator })}`
+                  : ""
+              }`}
+            >
               {fill(t.creditsAuthor, { name: book.author })}
               {book.illustrator && book.illustrator !== book.author
                 ? ` · ${fill(t.creditsIllustrator, { name: book.illustrator })}`
                 : ""}
             </p>
           )}
-          <p className="mt-1 text-xs text-stone-500">
-            {[
-              book.ages.length > 0 ? book.ages.join(" · ") : undefined,
-              book.minutes
-                ? fill(t.minutes, { minutes: book.minutes })
-                : undefined,
-              publishedLabel ? `📅 ${publishedLabel}` : undefined,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
+            <span>
+              {[
+                book.ages.length > 0 ? book.ages.join(" · ") : undefined,
+                book.minutes
+                  ? fill(t.minutes, { minutes: book.minutes })
+                  : undefined,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+            <PublishDateChip publishedAt={book.publishedAt} now={now} />
           </p>
+          </div>
           <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-medium">
-            {reasons.map((reason, i) => (
+            {reasons
+              .filter((reason) => !(hasDate && reason.kind === "new"))
+              .map((reason, i) => (
               <span
                 key={i}
                 className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900"
@@ -178,54 +238,15 @@ export function PartnerSection() {
               </span>
             )}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Link
-              href={`/partner/${book.slug}`}
-              onClick={() => {
-                setFeedback(applyFeedback(feedback, book, "read"));
-                track(book, "open");
-              }}
-              className="rounded-full bg-amber-500 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-amber-600"
-            >
-              {t.partnerReadHere}
-            </Link>
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
             <a
               href={book.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-medium text-amber-700 hover:underline"
+              className="relative z-10 text-xs font-medium text-amber-700 hover:underline"
             >
               {t.sourceRead}
             </a>
-            <button
-              type="button"
-              aria-label={t.partnerFavorite}
-              title={t.partnerFavorite}
-              aria-pressed={isFavorite}
-              onClick={() => {
-                setFeedback(applyFeedback(feedback, book, "favorite"));
-                track(book, "favorite");
-              }}
-              className={`rounded-full px-2.5 py-1.5 text-sm ring-1 transition ${
-                isFavorite
-                  ? "bg-rose-100 ring-rose-300"
-                  : "bg-white ring-amber-200 hover:bg-amber-100"
-              }`}
-            >
-              {isFavorite ? "❤️" : "🤍"}
-            </button>
-            <button
-              type="button"
-              aria-label={t.partnerNotInterested}
-              title={t.partnerNotInterested}
-              onClick={() => {
-                setFeedback(applyFeedback(feedback, book, "notInterested"));
-                track(book, "notInterested");
-              }}
-              className="rounded-full bg-white px-2.5 py-1.5 text-sm text-stone-500 ring-1 ring-amber-200 transition hover:bg-amber-100"
-            >
-              ✕
-            </button>
           </div>
         </div>
       </article>

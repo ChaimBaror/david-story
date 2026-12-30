@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useReadStatus } from "@/components/useReadStatus";
 import { fill, term } from "@/lib/i18n/dict";
-import { formatRelativeDate } from "@/lib/relative-date";
+import { PublishDateChip } from "@/components/PublishDateChip";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
 import { SPEECH_LANG, isRtl, type Lang, type Story } from "@/lib/types";
@@ -19,12 +19,11 @@ interface StoryCardProps {
 
 export function StoryCard({ story, native, target, learnedReason }: StoryCardProps) {
   const isRead = useReadStatus(story.slug);
-  const { t, uiLang } = useUiLang();
-  const publishedLabel = formatRelativeDate(story.publishedAt, uiLang);
+  const { t } = useUiLang();
   return (
     <Link
       href={`/story/${story.slug}?${langQuery(native, target)}`}
-      className="flex gap-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
+      className="relative flex h-full gap-3 rounded-3xl bg-white p-4 sm:gap-4 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
     >
       {story.coverImage && (
         <Image
@@ -36,7 +35,7 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
           className="aspect-[3/4] w-24 shrink-0 self-start rounded-2xl object-cover ring-1 ring-amber-100 sm:w-28"
         />
       )}
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col">
       <div className="flex items-start justify-between gap-2">
         <h3
           dir={isRtl(target) ? "rtl" : "ltr"}
@@ -60,7 +59,7 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
           {story.titles[native]}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium">
+      <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-medium">
         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900">
           {fill(t.levelBadge, { level: story.level })}
         </span>
@@ -73,11 +72,7 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
           {fill(t.minutes, { minutes: story.minutes })}
         </span>
-        {publishedLabel && (
-          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
-            📅 {publishedLabel}
-          </span>
-        )}
+        <PublishDateChip publishedAt={story.publishedAt} />
         {learnedReason && (
           <span className="rounded-full bg-rose-50 px-2 py-0.5 text-rose-800">
             {learnedReason}
@@ -93,7 +88,7 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
         ))}
       </div>
       {story.values.length > 0 && (
-        <p className="mt-3 text-sm text-stone-500">
+        <p className="mt-auto pt-2 text-sm text-stone-500">
           {fill(t.talkAfter, {
             values: story.values.map((v) => term(t, v)).join(" · "),
           })}

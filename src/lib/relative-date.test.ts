@@ -47,3 +47,18 @@ describe("formatRelativeDate", () => {
     expect(formatRelativeDate("not-a-date", "he", NOW)).toBeUndefined();
   });
 });
+
+import { publishDateInfo } from "./relative-date";
+
+describe("publishDateInfo", () => {
+  it("isNew within a week, exact date localized", () => {
+    const info = publishDateInfo(daysAgo(3), "he", NOW);
+    expect(info?.label).toBe("לפני 3 ימים");
+    expect(info?.isNew).toBe(true);
+    expect(info?.days).toBe(3);
+    expect(info?.exact).toContain("2026");
+    expect(publishDateInfo(daysAgo(7), "en", NOW)?.isNew).toBe(true);
+    expect(publishDateInfo(daysAgo(8), "en", NOW)?.isNew).toBe(false);
+    expect(publishDateInfo(undefined, "en", NOW)).toBeUndefined();
+  });
+});
