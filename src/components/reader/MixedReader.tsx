@@ -657,7 +657,7 @@ export function MixedReader({
         className="rounded-full bg-teal-600 px-4 py-2 font-semibold text-white transition hover:bg-teal-700"
       >
         🌙 {STORY_LANG_LABELS[base]} ← {STORY_LANG_LABELS[target]} ·{" "}
-        {t.dosageLabels[dosage - 1]} · ⚙️ {t.settings}
+        {t.dosageLabels[dosage - 1]}
       </button>
       <button
         type="button"
@@ -689,7 +689,7 @@ export function MixedReader({
           goTo(pageIndex + (forward ? 1 : -1));
         }}
       >
-        <div className="relative aspect-[3/4] w-full bg-amber-50 sm:aspect-[4/3]">
+        <div className="relative aspect-[4/3] w-full bg-amber-50">
           <Image
             key={page?.image ?? story.coverImage}
             src={page?.image ?? story.coverImage ?? ""}
@@ -732,7 +732,7 @@ export function MixedReader({
                 type="button"
                 onClick={playPage}
                 aria-label={t.listenPage}
-                className={`rounded-full px-4 py-2 font-medium transition ${
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
                   speaking
                     ? "bg-teal-600 text-white"
                     : "bg-teal-100 text-teal-900 hover:bg-teal-200"
@@ -745,17 +745,17 @@ export function MixedReader({
 
           <nav
             aria-label={t.pageNav}
-            className="flex items-center justify-between gap-3 pt-2"
+            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"
           >
             <button
               type="button"
               onClick={() => goTo(pageIndex - 1)}
               disabled={pageIndex === -1}
-              className="rounded-full bg-amber-100 px-5 py-2.5 font-semibold text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {uiLang === "he" ? "→" : "←"} {t.prev}
             </button>
-            <span className="text-sm font-medium text-stone-500" aria-live="polite">
+            <span className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm" aria-live="polite">
               {page === undefined
                 ? t.cover
                 : fill(t.pageOf, {
@@ -767,7 +767,7 @@ export function MixedReader({
               type="button"
               onClick={() => goTo(pageIndex + 1)}
               disabled={isLastPage}
-              className="rounded-full bg-amber-500 px-5 py-2.5 font-semibold text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {page === undefined ? t.startReading : t.next}{" "}
               {uiLang === "he" ? "←" : "→"}

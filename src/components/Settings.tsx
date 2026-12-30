@@ -146,7 +146,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           {/* Bottom sheet on mobile, centered panel on larger screens. */}
           <div className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:inset-x-auto sm:top-1/2 sm:right-1/2 sm:bottom-auto sm:w-[min(34rem,92vw)] sm:translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:p-7">
             <div
-              className="pb-[env(safe-area-inset-bottom)]"
+              className="safe-bottom"
             >
               <div className="mb-5 flex items-center justify-between gap-3">
                 <h2 className="text-xl font-extrabold text-stone-800">

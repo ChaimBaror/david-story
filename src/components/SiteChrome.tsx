@@ -19,7 +19,8 @@ export function SiteHeader() {
           <span className="hidden text-sm text-stone-500 sm:inline">
             {t.tagline}
           </span>
-          <SettingsButton />
+          {/* Mobile reaches settings via the bottom navbar — one gear only. */}
+          <SettingsButton className="hidden md:inline-block" />
         </div>
       </div>
     </header>
@@ -63,8 +64,12 @@ function useLastStory(): string | null {
 
 /**
  * Mobile bottom navigation bar (hidden from md up, where the header is
- * enough). Fixed, safe-area aware; page content gets bottom padding in
- * the layout/footer so nothing hides underneath it.
+ * enough). Fixed flush to the bottom edge; safe-area padding applies
+ * only in standalone display mode (see .safe-bottom in globals.css —
+ * in a Chrome tab the inset double-counts and left a white gap).
+ * Solid background + own compositor layer so it doesn't lag/jump when
+ * the Android browser chrome shows/hides during scroll. Page content
+ * gets constant bottom padding in the layout/footer.
  */
 export function MobileNav() {
   const { t } = useUiLang();
@@ -81,8 +86,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label={t.siteName}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-amber-100 bg-white/95 backdrop-blur md:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="safe-bottom fixed inset-x-0 bottom-0 z-40 [transform:translateZ(0)] border-t border-amber-100 bg-white will-change-transform md:hidden"
     >
       <div className="mx-auto flex max-w-md items-stretch">
         <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={itemClass(pathname === "/")}>

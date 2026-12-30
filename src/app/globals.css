@@ -4,3 +4,28 @@ body {
   font-family:
     "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Hebrew", sans-serif;
 }
+
+/*
+ * Safe-area bottom padding, standalone only.
+ *
+ * In a regular Android Chrome tab the browser/system bars already reserve
+ * their space outside the viewport, yet env(safe-area-inset-bottom) can
+ * still report the system navigation bar height — applying it as padding
+ * double-counts it and leaves a tall white gap under the bottom navbar
+ * (user report, 2026-12-30). Only in standalone (installed PWA, edge to
+ * edge with viewport-fit=cover) is the inset real space we must clear.
+ */
+.safe-bottom {
+  padding-bottom: 0;
+}
+
+@media (display-mode: standalone) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* No pull-to-refresh / rubber-band shifting fixed bars while scrolling. */
+html {
+  overscroll-behavior-y: none;
+}

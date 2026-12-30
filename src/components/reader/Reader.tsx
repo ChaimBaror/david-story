@@ -282,7 +282,7 @@ export function Reader({ story, native, target }: ReaderProps) {
         aria-label={t.settings}
         className="rounded-full bg-white px-4 py-2 font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
       >
-        🌐 {LANG_LABELS[lang]} · ⚙️ {t.settings}
+        🌐 {LANG_LABELS[lang]}
       </button>
     </div>
   );
@@ -467,7 +467,7 @@ export function Reader({ story, native, target }: ReaderProps) {
           goTo(pageIndex + (forward ? 1 : -1));
         }}
       >
-        <div className="relative aspect-[3/4] w-full bg-amber-50 sm:aspect-[4/3]">
+        <div className="relative aspect-[4/3] w-full bg-amber-50">
           <Image
             key={page?.image ?? story.coverImage}
             src={page?.image ?? story.coverImage ?? ""}
@@ -496,15 +496,6 @@ export function Reader({ story, native, target }: ReaderProps) {
               >
                 {story.titles[lang]}
               </h2>
-              {story.credits.author && (
-                <p className="text-base text-stone-500">
-                  {fill(t.byAuthor, { name: story.credits.author })}
-                  {story.credits.illustrator &&
-                    ` · ${fill(t.illustratorInline, {
-                      name: story.credits.illustrator,
-                    })}`}
-                </p>
-              )}
             </div>
           ) : (
             <>
@@ -521,7 +512,7 @@ export function Reader({ story, native, target }: ReaderProps) {
                 type="button"
                 onClick={() => speak(pageIndex, page.text[lang])}
                 aria-label={t.listenPage}
-                className={`rounded-full px-4 py-2 font-medium transition ${
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
                   speaking
                     ? "bg-amber-500 text-white"
                     : "bg-amber-100 text-amber-900 hover:bg-amber-200"
@@ -534,17 +525,17 @@ export function Reader({ story, native, target }: ReaderProps) {
 
           <nav
             aria-label={t.pageNav}
-            className="flex items-center justify-between gap-3 pt-2"
+            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"
           >
             <button
               type="button"
               onClick={() => goTo(pageIndex - 1)}
               disabled={pageIndex === -1}
-              className="rounded-full bg-amber-100 px-5 py-2.5 font-semibold text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isRtl(uiLang) ? "→" : "←"} {t.prev}
             </button>
-            <span className="text-sm font-medium text-stone-500" aria-live="polite">
+            <span className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm" aria-live="polite">
               {page === undefined
                 ? t.cover
                 : fill(t.pageOf, {
@@ -556,7 +547,7 @@ export function Reader({ story, native, target }: ReaderProps) {
               type="button"
               onClick={() => goTo(pageIndex + 1)}
               disabled={isLastPage}
-              className="rounded-full bg-amber-500 px-5 py-2.5 font-semibold text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {page === undefined ? t.startReading : t.next}{" "}
               {isRtl(uiLang) ? "←" : "→"}
