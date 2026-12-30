@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ModerationGuard } from "@/components/ModerationGuard";
+import { ComicReader } from "@/components/reader/ComicReader";
 import { Reader } from "@/components/reader/Reader";
 import { useStoryLang } from "@/components/useStoryLang";
 import { fill, term } from "@/lib/i18n/dict";
@@ -70,7 +71,11 @@ export function StoryClient({ story, native, target }: StoryClientProps) {
         <p className="text-sm text-stone-500">{t.switchHint}</p>
       </header>
 
-      <Reader story={story} native={native} target={target} />
+      {story.format === "comic" && story.panels.length > 0 ? (
+        <ComicReader story={story} native={native} target={target} />
+      ) : (
+        <Reader story={story} native={native} target={target} />
+      )}
 
       {(credits.author || credits.source) && (
         <footer className="rounded-2xl bg-white p-4 text-sm text-stone-500 ring-1 ring-amber-100">

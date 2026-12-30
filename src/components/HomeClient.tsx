@@ -5,6 +5,7 @@ import { LoadMore } from "@/components/LoadMore";
 import { StoryCard } from "@/components/StoryCard";
 import { StorySearch } from "@/components/StorySearch";
 import { PartnerSection } from "@/components/PartnerSection";
+import { ComicShelf } from "@/components/ComicShelf";
 import { SeriesShelf } from "@/components/SeriesShelf";
 import { useHomePrefs, type HomePrefs } from "@/components/useHomePrefs";
 import { useLearnedPrefs } from "@/components/useLearnedPrefs";
@@ -100,6 +101,12 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
         <h2 className="mb-1 text-2xl font-bold">{t.seriesTitle}</h2>
         <p className="mb-3 text-sm text-stone-500">{t.seriesHint}</p>
         <SeriesShelf stories={approvedStories} native={prefs.native} target={prefs.target} />
+      </section>
+
+      <section aria-label={t.comicsTitle}>
+        <h2 className="mb-1 text-2xl font-bold">{t.comicsTitle}</h2>
+        <p className="mb-3 text-sm text-stone-500">{t.comicsHint}</p>
+        <ComicShelf stories={approvedStories} native={prefs.native} target={prefs.target} />
       </section>
 
       <section id="library" aria-label={t.library} className="scroll-mt-6">

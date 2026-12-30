@@ -64,6 +64,35 @@ export const PageSchema = SentenceSchema.extend({
 });
 export type Page = z.infer<typeof PageSchema>;
 
+/**
+ * One speech/thought bubble inside a comic panel. The text is the same
+ * line in every language; `textNikud` is the Hebrew with vowel points.
+ * `side` is where the bubble sits in the panel (reading-start/end), so
+ * it stays over its speaker in both RTL and LTR.
+ */
+export const ComicBubbleSchema = z.object({
+  speaker: z.string().min(1),
+  text: LocalizedText,
+  textNikud: z.string().min(1).optional(),
+  side: z.enum(["start", "end"]).default("start"),
+  kind: z.enum(["speech", "thought", "shout"]).default("speech"),
+});
+export type ComicBubble = z.infer<typeof ComicBubbleSchema>;
+
+/**
+ * One comic panel: an original illustration with speech bubbles and an
+ * optional narrator caption bar. Bubbles/caption are HTML overlays in
+ * the comic reader, so they switch language with the story.
+ */
+export const ComicPanelSchema = z.object({
+  id: z.string().min(1),
+  image: z.string().regex(/^\/stories\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/),
+  caption: LocalizedText.optional(),
+  captionNikud: z.string().min(1).optional(),
+  bubbles: z.array(ComicBubbleSchema).default([]),
+});
+export type ComicPanel = z.infer<typeof ComicPanelSchema>;
+
 export const QuestionSchema = z
   .object({
     id: z.string().min(1),
@@ -112,8 +141,12 @@ export const StorySchema = z.object({
     .string()
     .regex(/^\/stories\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/)
     .optional(),
+  /** Story format: picture book (pages), text story, or kids' comic. */
+  format: z.enum(["book", "comic"]).default("book"),
   /** Illustrated pages; when present the reader is a picture book. */
   pages: z.array(PageSchema).default([]),
+  /** Comic panels; when present the reader is the comic reader. */
+  panels: z.array(ComicPanelSchema).default([]),
   /** Text-only sentences, for stories without illustrations. */
   sentences: z.array(SentenceSchema).default([]),
   questions: z.array(QuestionSchema).default([]),
@@ -126,9 +159,15 @@ export const StorySchema = z.object({
       source: z.string().optional(),
     })
     .default({}),
-}).refine((story) => story.pages.length > 0 || story.sentences.length > 0, {
-  message: "a story needs illustrated pages or text sentences",
-});
+}).refine(
+  (story) =>
+    story.pages.length > 0 ||
+    story.sentences.length > 0 ||
+    story.panels.length > 0,
+  {
+    message: "a story needs illustrated pages, text sentences or comic panels",
+  },
+);
 export type Story = z.infer<typeof StorySchema>;
 /** Story as authored in data files, before schema defaults are applied. */
 export type StoryInput = z.input<typeof StorySchema>;

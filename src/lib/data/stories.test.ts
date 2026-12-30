@@ -20,7 +20,9 @@ describe("bundled stories", () => {
     const slugs = STORIES.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     const sentenceIds = STORIES.flatMap((s) =>
-      [...(s.pages ?? []), ...(s.sentences ?? [])].map((x) => x.id),
+      [...(s.pages ?? []), ...(s.sentences ?? []), ...(s.panels ?? [])].map(
+        (x) => x.id,
+      ),
     );
     expect(new Set(sentenceIds).size).toBe(sentenceIds.length);
   });
@@ -98,6 +100,49 @@ describe("bundled stories", () => {
           const consonants = (text: string) =>
             text.replace(/[\u0591-\u05c7]/g, "").replace(/[וי]/g, "");
           expect(consonants(page.textNikud)).toBe(consonants(page.text.he));
+        }
+      }
+    }
+  });
+
+  it("comic panels are aligned, illustrated and nikud matches", () => {
+    const comics = STORIES.filter((s) => s.format === "comic");
+    expect(comics.length).toBeGreaterThanOrEqual(1);
+    const consonants = (text: string) =>
+      text.replace(/[\u0591-\u05c7]/g, "").replace(/[וי]/g, "");
+    for (const story of comics) {
+      expect(story.coverImage).toBeTruthy();
+      expect(
+        existsSync(join(process.cwd(), "public", story.coverImage!)),
+        `${story.slug} cover`,
+      ).toBe(true);
+      expect((story.panels ?? []).length).toBeGreaterThanOrEqual(8);
+      for (const panel of story.panels!) {
+        expect(
+          existsSync(join(process.cwd(), "public", panel.image)),
+          `${story.slug}/${panel.id} image`,
+        ).toBe(true);
+        expect((panel.bubbles ?? []).length).toBeGreaterThanOrEqual(1);
+        if (panel.caption) {
+          for (const lang of LANGS) {
+            expect(panel.caption[lang].trim().length).toBeGreaterThan(0);
+          }
+          if (panel.captionNikud) {
+            expect(consonants(panel.captionNikud)).toBe(
+              consonants(panel.caption.he),
+            );
+          }
+        }
+        for (const bubble of panel.bubbles!) {
+          for (const lang of LANGS) {
+            expect(bubble.text[lang].trim().length).toBeGreaterThan(0);
+          }
+          if (bubble.textNikud) {
+            expect(
+              consonants(bubble.textNikud),
+              `${story.slug}/${panel.id} bubble nikud`,
+            ).toBe(consonants(bubble.text.he));
+          }
         }
       }
     }

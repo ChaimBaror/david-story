@@ -101,6 +101,12 @@ export interface Dict {
   seriesHint: string;
   episodeLabel: string;
   comingSoon: string;
+  comicsTitle: string;
+  comicsHint: string;
+  comicLabel: string;
+  panelOf: string;
+  tapPanelHint: string;
+  whatWeLearned: string;
   sourceTitle: string;
   sourceHint: string;
   sourceRead: string;
@@ -283,6 +289,13 @@ const he: Dict = {
     "דוד מארח חברים שמדברים שפה אחרת — לומדים מילים חדשות בתוך הסיפור, במצב מעורב.",
   episodeLabel: "פרק {number}",
   comingSoon: "בקרוב",
+  comicsTitle: "💬 קומיקס לילדים",
+  comicsHint:
+    "סיפורי קומיקס קצרים עם בועות דיבור — על הקשבה, מילה טובה ולב פתוח.",
+  comicLabel: "קומיקס {number}",
+  panelOf: "משבצת {current} מתוך {total}",
+  tapPanelHint: "לחצו על משבצת כדי לשמוע אותה",
+  whatWeLearned: "מה למדנו? 💛",
   sourceTitle: "🤝 בשיתוף עם הסיפור שלי",
   sourceHint:
     "סיפורים מהאתר המקורי \"הסיפור שלי\" של דב בר — קוראים אותם כאן, והתוכן נטען חי מהמקור, בלי עותק אצלנו.",
@@ -393,6 +406,7 @@ const he: Dict = {
     עיר: "עיר",
     אוכל: "אוכל",
     סבלנות: "סבלנות",
+    הקשבה: "הקשבה",
     קהילה: "קהילה",
     זיכרון: "זיכרון",
     משחק: "משחק",
@@ -508,6 +522,13 @@ const en: Dict = {
     "David hosts friends who speak another language — learn new words inside the story, in mixed mode.",
   episodeLabel: "Episode {number}",
   comingSoon: "Coming soon",
+  comicsTitle: "💬 Comics for Kids",
+  comicsHint:
+    "Short comic stories with speech bubbles — about listening, kind words and an open heart.",
+  comicLabel: "Comic {number}",
+  panelOf: "Panel {current} of {total}",
+  tapPanelHint: "Tap a panel to hear it",
+  whatWeLearned: "What did we learn? 💛",
   sourceTitle: "🤝 In partnership with My Story",
   sourceHint:
     "Stories from Dov Bar's original site, \"My Story\" — read them right here; content loads live from the source, with no copy kept here.",
@@ -618,6 +639,7 @@ const en: Dict = {
     עיר: "City",
     אוכל: "Food",
     סבלנות: "Patience",
+    הקשבה: "Listening",
     קהילה: "Community",
     זיכרון: "Memory",
     משחק: "Play",
@@ -733,6 +755,13 @@ const es: Dict = {
     "David recibe a amigos que hablan otro idioma: aprende palabras nuevas dentro del cuento, en modo mixto.",
   episodeLabel: "Episodio {number}",
   comingSoon: "Próximamente",
+  comicsTitle: "💬 Cómics para niños",
+  comicsHint:
+    "Cuentos cortos en cómic con bocadillos: sobre escuchar, palabras amables y un corazón abierto.",
+  comicLabel: "Cómic {number}",
+  panelOf: "Viñeta {current} de {total}",
+  tapPanelHint: "Toca una viñeta para escucharla",
+  whatWeLearned: "¿Qué aprendimos? 💛",
   sourceTitle: "🤝 En colaboración con Mi cuento",
   sourceHint:
     "Cuentos del sitio original de Dov Bar, \"Mi cuento\": se leen aquí mismo; el contenido se carga en vivo desde la fuente, sin copia.",
@@ -843,6 +872,7 @@ const es: Dict = {
     עיר: "Ciudad",
     אוכל: "Comida",
     סבלנות: "Paciencia",
+    הקשבה: "Escuchar",
     קהילה: "Comunidad",
     זיכרון: "Memoria",
     משחק: "Juego",
@@ -958,6 +988,13 @@ const fr: Dict = {
     "David accueille des amis qui parlent une autre langue : apprends de nouveaux mots dans l'histoire, en mode mixte.",
   episodeLabel: "Épisode {number}",
   comingSoon: "Bientôt",
+  comicsTitle: "💬 Bandes dessinées pour enfants",
+  comicsHint:
+    "De courtes histoires en bande dessinée avec des bulles — sur l'écoute, les mots gentils et le cœur ouvert.",
+  comicLabel: "BD {number}",
+  panelOf: "Case {current} sur {total}",
+  tapPanelHint: "Touche une case pour l'entendre",
+  whatWeLearned: "Qu'avons-nous appris ? 💛",
   sourceTitle: "🤝 En partenariat avec Mon histoire",
   sourceHint:
     "Des histoires du site d'origine de Dov Bar, \"Mon histoire\" — à lire ici même ; le contenu est chargé en direct depuis la source, sans copie.",
@@ -1069,6 +1106,7 @@ const fr: Dict = {
     עיר: "Ville",
     אוכל: "Nourriture",
     סבלנות: "Patience",
+    הקשבה: "Écoute",
     קהילה: "Communauté",
     זיכרון: "Mémoire",
     משחק: "Jeu",

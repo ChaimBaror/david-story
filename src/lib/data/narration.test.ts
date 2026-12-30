@@ -15,6 +15,9 @@ function isMp3(bytes: Buffer): boolean {
 describe("narration", () => {
   it("has base64 audio + word timings for every page/sentence in every language", () => {
     for (const story of STORIES) {
+      // Comics narrate with browser TTS per speech bubble (ComicReader),
+      // so they ship no recorded audio files.
+      if (story.format === "comic") continue;
       const units = (story.pages?.length ?? 0) > 0 ? story.pages! : story.sentences!;
       for (const lang of LANGS) {
         const narration = NARRATION[story.slug]?.[lang];
