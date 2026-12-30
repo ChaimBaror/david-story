@@ -1,53 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "assets": {
-    "binding": "ASSETS",
-    "directory": ".open-next/assets"
-  },
-  "compatibility_date": "2026-12-30",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "global_fetch_strictly_public"
-  ],
-  "durable_objects": {
-    "bindings": [
-      {
-        "class_name": "DOQueueHandler",
-        "name": "NEXT_CACHE_DO_QUEUE"
-      },
-      {
-        "class_name": "DOShardedTagCache",
-        "name": "NEXT_TAG_CACHE_DO_SHARDED"
-      }
-    ]
-  },
-  "images": {
-    "binding": "IMAGES"
-  },
-  "main": ".open-next/worker.js",
-  "migrations": [
-    {
-      "new_sqlite_classes": [
-        "DOQueueHandler",
-        "DOShardedTagCache"
-      ],
-      "tag": "v1"
-    }
-  ],
   "name": "david-story",
-  "observability": {
-    "enabled": true
-  },
-  "r2_buckets": [
-    {
-      "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "sipurei-dod-cache"
-    }
-  ],
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "david-story"
-    }
-  ]
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "binding": "ASSETS", "directory": ".open-next/assets" },
+  "images": { "binding": "IMAGES" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "david-story" }],
+  "observability": { "enabled": true }
 }
