@@ -84,6 +84,61 @@ export interface Dict {
   wordsLearned: string;
   tapWordHint: string;
   narrator: string;
+  settings: string;
+  close: string;
+  generalSettings: string;
+  thisStorySettings: string;
+  autoAdvance: string;
+  autoAdvanceHint: string;
+  navHome: string;
+  navLibrary: string;
+  continueReading: string;
+  sourceTitle: string;
+  sourceHint: string;
+  sourceRead: string;
+  sourceCredit: string;
+  sourceHome: string;
+  partnerNewest: string;
+  partnerRecommended: string;
+  partnerAgeQ: string;
+  partnerTopicsQ: string;
+  partnerTimeQ: string;
+  partnerBedtime: string;
+  partnerAdult: string;
+  partnerPrefsTitle: string;
+  partnerReset: string;
+  partnerFavorite: string;
+  partnerNotInterested: string;
+  partnerReadHere: string;
+  partnerLoadError: string;
+  partnerDiscussion: string;
+  partnerCredits: string;
+  partnerCategoriesQ: string;
+  partnerThemesQ: string;
+  partnerOnlyAudio: string;
+  partnerOnlyNew: string;
+  partnerHideRead: string;
+  partnerLanguageQ: string;
+  partnerLangAny: string;
+  partnerLangAr: string;
+  partnerLangEn: string;
+  partnerSortQ: string;
+  partnerSortNew: string;
+  partnerSortPopular: string;
+  partnerSortTitle: string;
+  partnerNoResults: string;
+  searchPlaceholder: string;
+  searchNoResults: string;
+  reasonNew: string;
+  reasonAge: string;
+  storyFiltersTitle: string;
+  learnedTitle: string;
+  learnedHint: string;
+  learnedPause: string;
+  learnedReset: string;
+  learnedTop: string;
+  reasonLearned: string;
+  partnerCats: Record<string, string>;
   /** Topic/value chips: keyed by the Hebrew term stored in story data. */
   terms: Record<string, string>;
 }
@@ -178,6 +233,72 @@ const he: Dict = {
   wordsLearned: "המילים שלמדנו 🌟",
   tapWordHint: "לחצו על מילה בשפה החדשה כדי לשמוע אותה שוב, לאט.",
   narrator: "המספר",
+  settings: "הגדרות",
+  close: "סגירה",
+  generalSettings: "כללי",
+  thisStorySettings: "הסיפור הזה",
+  autoAdvance: "דפדוף אוטומטי בהקראה",
+  autoAdvanceHint: "כשההקראה מסתיימת, הסיפור עובר לעמוד הבא וממשיך. כבו כדי להישאר באותו עמוד.",
+  navHome: "בית",
+  navLibrary: "ספרייה",
+  continueReading: "המשך קריאה",
+  sourceTitle: "🤝 בשיתוף עם הסיפור שלי",
+  sourceHint:
+    "סיפורים מהאתר המקורי \"הסיפור שלי\" של דב בר — קוראים אותם כאן, והתוכן נטען חי מהמקור, בלי עותק אצלנו.",
+  sourceRead: "לקריאה באתר המקורי ↗",
+  sourceCredit: "כתיבה ואיור: דב בר · הסיפור שלי (my1story.top)",
+  sourceHome: "לאתר הסיפור שלי ↗",
+  partnerNewest: "✨ הכי חדש בשבילך",
+  partnerRecommended: "💛 מומלץ בשבילך",
+  partnerAgeQ: "בן כמה הילד?",
+  partnerTopicsQ: "מה אוהבים?",
+  partnerTimeQ: "כמה זמן יש?",
+  partnerBedtime: "🌙 לפני שינה",
+  partnerAdult: "מבוגר לומד",
+  partnerPrefsTitle: "העדפות סיפורי שותף",
+  partnerReset: "איפוס העדפות ומשוב",
+  partnerFavorite: "מועדף",
+  partnerNotInterested: "לא מעניין",
+  partnerReadHere: "לקריאה כאן 📖",
+  partnerLoadError:
+    "לא הצלחנו לטעון את הסיפור מהמקור כרגע. אפשר לקרוא אותו באתר המקורי:",
+  partnerDiscussion: "שאלות לשיחה",
+  partnerCredits: "קרדיטים",
+  partnerCategoriesQ: "קטגוריות",
+  partnerThemesQ: "ערכים ונושאים",
+  partnerOnlyAudio: "🎧 רק עם הקראה",
+  partnerOnlyNew: "✨ רק חדשים",
+  partnerHideRead: "הסתר סיפורים שכבר קראתי",
+  partnerLanguageQ: "גרסת שפה נוספת",
+  partnerLangAny: "לא משנה",
+  partnerLangAr: "יש גם בערבית",
+  partnerLangEn: "יש גם באנגלית",
+  partnerSortQ: "מיון",
+  partnerSortNew: "הכי חדש",
+  partnerSortPopular: "הכי נקרא",
+  partnerSortTitle: "לפי שם",
+  partnerNoResults: "אין סיפורים שמתאימים לפילטרים — נסו לרכך אותם בהגדרות ⚙️",
+  searchPlaceholder: "🔎 חיפוש סיפור…",
+  searchNoResults: "לא נמצא סיפור כזה",  reasonNew: "✨ חדש",
+  reasonAge: "מתאים לגיל {age}",
+  storyFiltersTitle: "סינון סיפורים",
+  learnedTitle: "העדפות שנלמדו מהקריאה",
+  learnedHint: "האפליקציה לומדת מהסיפורים שאתם פותחים ומסיימים כדי להמליץ טוב יותר. הכול נשמר רק במכשיר הזה.",
+  learnedPause: "השהה למידה מהקריאה",
+  learnedReset: "אפס העדפות שנלמדו",
+  learnedTop: "למדנו שאתם אוהבים:",
+  reasonLearned: "💛 כי קראתם {topic}",
+  partnerCats: {
+    animals: "🐰 חיות", bedtime: "🌙 לפני שינה", humor: "😄 מצחיק",
+    adventures: "🧭 הרפתקאות", friendship: "🤝 חברות", nature: "🌿 טבע",
+    values: "💛 ערכים", fables: "🦊 משלים", fantasy: "✨ פנטזיה",
+    educational: "🎓 למידה", judaism: "🕯️ יהדות", family: "👨‍👩‍👧 משפחה",
+    courage: "🦁 אומץ", kindness: "💗 טוב לב", patience: "🐢 סבלנות",
+    "home-education": "🏠 חינוך ביתי", parasha: "📜 פרשת השבוע", transitions: "🌱 מעברים",
+    overcoming: "💪 התגברות", sharing: "🤲 שיתוף", gratitude: "🙏 הכרת תודה",
+    perseverance: "🐜 התמדה", imagination: "💭 דמיון", honesty: "🪞 כנות",
+    empathy: "🫂 אמפתיה", responsibility: "🎒 אחריות", curiosity: "🔍 סקרנות",
+  },
   terms: {
     שינה: "שינה",
     לילה: "לילה",
@@ -202,6 +323,8 @@ const he: Dict = {
     סבלנות: "סבלנות",
     קהילה: "קהילה",
     זיכרון: "זיכרון",
+    משחק: "משחק",
+    שמחה: "שמחה",
   },
 };
 
@@ -295,6 +418,72 @@ const en: Dict = {
   wordsLearned: "Words we learned 🌟",
   tapWordHint: "Tap a word in the new language to hear it again, slowly.",
   narrator: "Narrator",
+  settings: "Settings",
+  close: "Close",
+  generalSettings: "General",
+  thisStorySettings: "This story",
+  autoAdvance: "Auto-advance while listening",
+  autoAdvanceHint: "When narration ends, the story moves to the next page and keeps playing. Turn off to stay on the same page.",
+  navHome: "Home",
+  navLibrary: "Library",
+  continueReading: "Continue",
+  sourceTitle: "🤝 In partnership with My Story",
+  sourceHint:
+    "Stories from Dov Bar's original site, \"My Story\" — read them right here; content loads live from the source, with no copy kept here.",
+  sourceRead: "Read on the original site ↗",
+  sourceCredit: "Written and illustrated by Dov Bar · My Story (my1story.top)",
+  sourceHome: "Visit My Story ↗",
+  partnerNewest: "✨ Newest for you",
+  partnerRecommended: "💛 Recommended for you",
+  partnerAgeQ: "How old is your child?",
+  partnerTopicsQ: "What do you like?",
+  partnerTimeQ: "How much time?",
+  partnerBedtime: "🌙 Bedtime",
+  partnerAdult: "Adult learner",
+  partnerPrefsTitle: "Partner story preferences",
+  partnerReset: "Reset preferences & feedback",
+  partnerFavorite: "Favorite",
+  partnerNotInterested: "Not interested",
+  partnerReadHere: "Read here 📖",
+  partnerLoadError:
+    "We could not load this story from the source right now. You can read it on the original site:",
+  partnerDiscussion: "Discussion questions",
+  partnerCredits: "Credits",
+  partnerCategoriesQ: "Categories",
+  partnerThemesQ: "Values & themes",
+  partnerOnlyAudio: "🎧 Only with narration",
+  partnerOnlyNew: "✨ Only new",
+  partnerHideRead: "Hide stories I already read",
+  partnerLanguageQ: "Extra language version",
+  partnerLangAny: "Any",
+  partnerLangAr: "Also in Arabic",
+  partnerLangEn: "Also in English",
+  partnerSortQ: "Sort by",
+  partnerSortNew: "Newest",
+  partnerSortPopular: "Most read",
+  partnerSortTitle: "Title",
+  partnerNoResults: "No stories match the filters — try relaxing them in Settings ⚙️",
+  searchPlaceholder: "🔎 Search a story…",
+  searchNoResults: "No such story found",  reasonNew: "✨ New",
+  reasonAge: "Fits age {age}",
+  storyFiltersTitle: "Story filters",
+  learnedTitle: "Preferences learned from reading",
+  learnedHint: "The app learns from the stories you open and finish to recommend better. Everything stays on this device only.",
+  learnedPause: "Pause learning from reading",
+  learnedReset: "Reset learned preferences",
+  learnedTop: "We learned you like:",
+  reasonLearned: "💛 Because you read {topic}",
+  partnerCats: {
+    animals: "🐰 Animals", bedtime: "🌙 Bedtime", humor: "😄 Funny",
+    adventures: "🧭 Adventures", friendship: "🤝 Friendship", nature: "🌿 Nature",
+    values: "💛 Values", fables: "🦊 Fables", fantasy: "✨ Fantasy",
+    educational: "🎓 Learning", judaism: "🕯️ Judaism", family: "👨‍👩‍👧 Family",
+    courage: "🦁 Courage", kindness: "💗 Kindness", patience: "🐢 Patience",
+    "home-education": "🏠 Home & routine", parasha: "📜 Weekly portion", transitions: "🌱 Transitions",
+    overcoming: "💪 Overcoming", sharing: "🤲 Sharing", gratitude: "🙏 Gratitude",
+    perseverance: "🐜 Perseverance", imagination: "💭 Imagination", honesty: "🪞 Honesty",
+    empathy: "🫂 Empathy", responsibility: "🎒 Responsibility", curiosity: "🔍 Curiosity",
+  },
   terms: {
     שינה: "Sleep",
     לילה: "Night",
@@ -319,6 +508,8 @@ const en: Dict = {
     סבלנות: "Patience",
     קהילה: "Community",
     זיכרון: "Memory",
+    משחק: "Play",
+    שמחה: "Joy",
   },
 };
 
@@ -412,6 +603,72 @@ const es: Dict = {
   wordsLearned: "Palabras que aprendimos 🌟",
   tapWordHint: "Toca una palabra en el idioma nuevo para escucharla otra vez, despacio.",
   narrator: "Narrador",
+  settings: "Ajustes",
+  close: "Cerrar",
+  generalSettings: "General",
+  thisStorySettings: "Este cuento",
+  autoAdvance: "Avance automático al escuchar",
+  autoAdvanceHint: "Cuando termina la narración, el cuento pasa a la página siguiente y sigue. Desactívalo para quedarte en la misma página.",
+  navHome: "Inicio",
+  navLibrary: "Biblioteca",
+  continueReading: "Seguir leyendo",
+  sourceTitle: "🤝 En colaboración con Mi cuento",
+  sourceHint:
+    "Cuentos del sitio original de Dov Bar, \"Mi cuento\": se leen aquí mismo; el contenido se carga en vivo desde la fuente, sin copia.",
+  sourceRead: "Leer en el sitio original ↗",
+  sourceCredit: "Texto e ilustraciones: Dov Bar · Mi cuento (my1story.top)",
+  sourceHome: "Visitar Mi cuento ↗",
+  partnerNewest: "✨ Lo más nuevo para ti",
+  partnerRecommended: "💛 Recomendado para ti",
+  partnerAgeQ: "¿Cuántos años tiene tu hijo/a?",
+  partnerTopicsQ: "¿Qué les gusta?",
+  partnerTimeQ: "¿Cuánto tiempo?",
+  partnerBedtime: "🌙 Antes de dormir",
+  partnerAdult: "Adulto que aprende",
+  partnerPrefsTitle: "Preferencias de cuentos asociados",
+  partnerReset: "Restablecer preferencias",
+  partnerFavorite: "Favorito",
+  partnerNotInterested: "No me interesa",
+  partnerReadHere: "Leer aquí 📖",
+  partnerLoadError:
+    "No pudimos cargar este cuento desde la fuente ahora. Puedes leerlo en el sitio original:",
+  partnerDiscussion: "Preguntas para conversar",
+  partnerCredits: "Créditos",
+  partnerCategoriesQ: "Categorías",
+  partnerThemesQ: "Valores y temas",
+  partnerOnlyAudio: "🎧 Solo con narración",
+  partnerOnlyNew: "✨ Solo nuevos",
+  partnerHideRead: "Ocultar cuentos ya leídos",
+  partnerLanguageQ: "Versión en otro idioma",
+  partnerLangAny: "Cualquiera",
+  partnerLangAr: "También en árabe",
+  partnerLangEn: "También en inglés",
+  partnerSortQ: "Ordenar por",
+  partnerSortNew: "Más nuevos",
+  partnerSortPopular: "Más leídos",
+  partnerSortTitle: "Título",
+  partnerNoResults: "Ningún cuento coincide con los filtros: prueba a relajarlos en Ajustes ⚙️",
+  searchPlaceholder: "🔎 Buscar un cuento…",
+  searchNoResults: "No se encontró ese cuento",  reasonNew: "✨ Nuevo",
+  reasonAge: "Para {age} años",
+  storyFiltersTitle: "Filtros de cuentos",
+  learnedTitle: "Preferencias aprendidas de la lectura",
+  learnedHint: "La app aprende de los cuentos que abres y terminas para recomendar mejor. Todo se guarda solo en este dispositivo.",
+  learnedPause: "Pausar el aprendizaje de la lectura",
+  learnedReset: "Restablecer preferencias aprendidas",
+  learnedTop: "Aprendimos que te gusta:",
+  reasonLearned: "💛 Porque leíste {topic}",
+  partnerCats: {
+    animals: "🐰 Animales", bedtime: "🌙 Antes de dormir", humor: "😄 Divertido",
+    adventures: "🧭 Aventuras", friendship: "🤝 Amistad", nature: "🌿 Naturaleza",
+    values: "💛 Valores", fables: "🦊 Fábulas", fantasy: "✨ Fantasía",
+    educational: "🎓 Aprendizaje", judaism: "🕯️ Judaísmo", family: "👨‍👩‍👧 Familia",
+    courage: "🦁 Valentía", kindness: "💗 Bondad", patience: "🐢 Paciencia",
+    "home-education": "🏠 Hogar y rutina", parasha: "📜 Porción semanal", transitions: "🌱 Transiciones",
+    overcoming: "💪 Superación", sharing: "🤲 Compartir", gratitude: "🙏 Gratitud",
+    perseverance: "🐜 Perseverancia", imagination: "💭 Imaginación", honesty: "🪞 Honestidad",
+    empathy: "🫂 Empatía", responsibility: "🎒 Responsabilidad", curiosity: "🔍 Curiosidad",
+  },
   terms: {
     שינה: "Sueño",
     לילה: "Noche",
@@ -436,6 +693,8 @@ const es: Dict = {
     סבלנות: "Paciencia",
     קהילה: "Comunidad",
     זיכרון: "Memoria",
+    משחק: "Juego",
+    שמחה: "Alegría",
   },
 };
 
@@ -529,6 +788,73 @@ const fr: Dict = {
   wordsLearned: "Les mots appris 🌟",
   tapWordHint: "Touche un mot dans la nouvelle langue pour l'entendre encore, lentement.",
   narrator: "Narrateur",
+  settings: "Réglages",
+  close: "Fermer",
+  generalSettings: "Général",
+  thisStorySettings: "Cette histoire",
+  autoAdvance: "Avance automatique à l'écoute",
+  autoAdvanceHint: "Quand la narration se termine, l'histoire passe à la page suivante et continue. Désactive pour rester sur la même page.",
+  navHome: "Accueil",
+  navLibrary: "Bibliothèque",
+  continueReading: "Continuer",
+  sourceTitle: "🤝 En partenariat avec Mon histoire",
+  sourceHint:
+    "Des histoires du site d'origine de Dov Bar, \"Mon histoire\" — à lire ici même ; le contenu est chargé en direct depuis la source, sans copie.",
+  sourceRead: "Lire sur le site d'origine ↗",
+  sourceCredit: "Texte et illustrations : Dov Bar · Mon histoire (my1story.top)",
+  sourceHome: "Visiter Mon histoire ↗",
+  partnerNewest: "✨ Les nouveautés pour toi",
+  partnerRecommended: "💛 Recommandé pour toi",
+  partnerAgeQ: "Quel âge a ton enfant ?",
+  partnerTopicsQ: "Qu'est-ce que vous aimez ?",
+  partnerTimeQ: "Combien de temps ?",
+  partnerBedtime: "🌙 Avant de dormir",
+  partnerAdult: "Adulte qui apprend",
+  partnerPrefsTitle: "Préférences des histoires partenaires",
+  partnerReset: "Réinitialiser les préférences",
+  partnerFavorite: "Favori",
+  partnerNotInterested: "Pas intéressé",
+  partnerReadHere: "Lire ici 📖",
+  partnerLoadError:
+    "Impossible de charger cette histoire depuis la source pour le moment. Vous pouvez la lire sur le site d'origine :",
+  partnerDiscussion: "Questions pour discuter",
+  partnerCredits: "Crédits",
+  partnerCategoriesQ: "Catégories",
+  partnerThemesQ: "Valeurs et thèmes",
+  partnerOnlyAudio: "🎧 Avec narration seulement",
+  partnerOnlyNew: "✨ Nouveautés seulement",
+  partnerHideRead: "Masquer les histoires déjà lues",
+  partnerLanguageQ: "Version dans une autre langue",
+  partnerLangAny: "Peu importe",
+  partnerLangAr: "Aussi en arabe",
+  partnerLangEn: "Aussi en anglais",
+  partnerSortQ: "Trier par",
+  partnerSortNew: "Plus récentes",
+  partnerSortPopular: "Plus lues",
+  partnerSortTitle: "Titre",
+  partnerNoResults: "Aucune histoire ne correspond aux filtres — essayez de les assouplir dans les Réglages ⚙️",
+  searchPlaceholder: "🔎 Rechercher une histoire…",
+  searchNoResults: "Histoire introuvable",
+  reasonNew: "✨ Nouveau",
+  reasonAge: "Pour les {age} ans",
+  storyFiltersTitle: "Filtres d'histoires",
+  learnedTitle: "Préférences apprises de la lecture",
+  learnedHint: "L'app apprend des histoires que vous ouvrez et terminez pour mieux recommander. Tout reste sur cet appareil uniquement.",
+  learnedPause: "Mettre l'apprentissage en pause",
+  learnedReset: "Réinitialiser les préférences apprises",
+  learnedTop: "Nous avons appris que vous aimez :",
+  reasonLearned: "💛 Parce que vous avez lu {topic}",
+  partnerCats: {
+    animals: "🐰 Animaux", bedtime: "🌙 Avant de dormir", humor: "😄 Drôle",
+    adventures: "🧭 Aventures", friendship: "🤝 Amitié", nature: "🌿 Nature",
+    values: "💛 Valeurs", fables: "🦊 Fables", fantasy: "✨ Fantaisie",
+    educational: "🎓 Apprentissage", judaism: "🕯️ Judaïsme", family: "👨‍👩‍👧 Famille",
+    courage: "🦁 Courage", kindness: "💗 Gentillesse", patience: "🐢 Patience",
+    "home-education": "🏠 Maison et routine", parasha: "📜 Paracha", transitions: "🌱 Transitions",
+    overcoming: "💪 Dépassement", sharing: "🤲 Partage", gratitude: "🙏 Gratitude",
+    perseverance: "🐜 Persévérance", imagination: "💭 Imagination", honesty: "🪞 Honnêteté",
+    empathy: "🫂 Empathie", responsibility: "🎒 Responsabilité", curiosity: "🔍 Curiosité",
+  },
   terms: {
     שינה: "Sommeil",
     לילה: "Nuit",
@@ -553,6 +879,8 @@ const fr: Dict = {
     סבלנות: "Patience",
     קהילה: "Communauté",
     זיכרון: "Mémoire",
+    משחק: "Jeu",
+    שמחה: "Joie",
   },
 };
 

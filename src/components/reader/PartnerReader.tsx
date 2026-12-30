@@ -1,0 +1,404 @@
+"use client";
+
+import Link from "next/link";
+import { PartnerImage } from "@/components/PartnerImage";
+import { useEffect, useRef, useState } from "react";
+import { useAutoAdvance } from "@/components/Settings";
+import { usePartnerFeedback } from "@/components/usePartnerPrefs";
+import { rememberLastRead } from "@/components/useLastRead";
+import { trackActivity } from "@/components/useLearnedPrefs";
+import { fill } from "@/lib/i18n/dict";
+import { useUiLang } from "@/lib/i18n/UiLang";
+import type { PartnerBookContent } from "@/lib/partner-book";
+import { applyFeedback, type PartnerBook } from "@/lib/partner-ranking";
+import { isRtl } from "@/lib/types";
+
+/**
+ * In-site reader for a partner story. Content was fetched live from the
+ * partner (see src/lib/partner-book.ts) and illustrations are served
+ * from the source through the Next image optimizer (runtime cache only,
+ * caching explicitly allowed — no files copied into this repo). Credits
+ * and a link to the original book page are always visible.
+ */
+export function PartnerReader({ book }: { book: PartnerBookContent }) {
+  const { uiLang, t } = useUiLang();
+  const [autoAdvance] = useAutoAdvance();
+  const [feedback, setFeedback] = usePartnerFeedback();
+  // -1 is the cover; 0..pages.length-1 are the story pages.
+  const [pageIndex, setPageIndex] = useState(-1);
+  const [speaking, setSpeaking] = useState(false);
+  const [currentWord, setCurrentWord] = useState(-1);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const touchX = useRef<number | null>(null);
+  const autoAdvanceRef = useRef(autoAdvance);
+  useEffect(() => {
+    autoAdvanceRef.current = autoAdvance;
+  }, [autoAdvance]);
+
+  const page = pageIndex >= 0 ? book.pages[pageIndex] : undefined;
+  const isLastPage = pageIndex === book.pages.length - 1;
+  const isFavorite = feedback.favorites.includes(book.slug);
+
+  const feedbackBook: PartnerBook = {
+    slug: book.slug,
+    title: book.title,
+    url: book.sourceUrl,
+    author: book.author,
+    illustrator: book.illustrator,
+    ages: book.ages,
+    minutes: book.minutes,
+    categories: book.categories,
+    themes: book.themes,
+    collections: [],
+    isNew: false,
+    hasAudio: book.hasAudio,
+  };
+
+  function stopAudio() {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = null;
+    audioRef.current?.pause();
+    audioRef.current = null;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSpeaking(false);
+    setCurrentWord(-1);
+  }
+
+  useEffect(() => stopAudio, []);
+
+  useEffect(() => {
+    rememberLastRead("partner", book.slug);
+    trackActivity({
+      kind: "open",
+      source: "partner",
+      slug: book.slug,
+      topics: [...book.categories, ...book.themes],
+      ageGroup: book.ages[0],
+      minutes: book.minutes,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [book.slug]);
+
+  function playPage(index: number) {
+    const target = book.pages[index];
+    if (!target) return;
+    stopAudio();
+    setPageIndex(index);
+    setSpeaking(true);
+
+    const finish = () => {
+      setSpeaking(false);
+      setCurrentWord(-1);
+      if (autoAdvanceRef.current && index < book.pages.length - 1) {
+        playPage(index + 1);
+      }
+    };
+
+    if (target.audioUrl) {
+      const audio = new Audio(target.audioUrl);
+      audioRef.current = audio;
+      const timings = target.wordTimings;
+      const tick = () => {
+        if (audioRef.current !== audio) return;
+        if (timings) {
+          const now = audio.currentTime;
+          const word = timings.findIndex(
+            (timing) => now >= timing.start && now < timing.end,
+          );
+          setCurrentWord(word);
+        }
+        rafRef.current = requestAnimationFrame(tick);
+      };
+      audio.onended = finish;
+      audio.onerror = finish;
+      audio
+        .play()
+        .then(() => {
+          rafRef.current = requestAnimationFrame(tick);
+        })
+        .catch(finish);
+      return;
+    }
+
+    // No narration at the source for this page: browser TTS fallback.
+    if ("speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(target.text);
+      utterance.lang = "he-IL";
+      utterance.rate = 0.9;
+      utterance.onend = finish;
+      utterance.onerror = finish;
+      window.speechSynthesis.speak(utterance);
+    } else {
+      setSpeaking(false);
+    }
+  }
+
+  function goTo(index: number) {
+    const clamped = Math.max(-1, Math.min(book.pages.length - 1, index));
+    if (clamped === pageIndex) return;
+    const wasSpeaking = speaking;
+    stopAudio();
+    setPageIndex(clamped);
+    if (clamped === book.pages.length - 1) {
+      setFeedback(applyFeedback(feedback, feedbackBook, "read"));
+      trackActivity({
+        kind: "finish",
+        source: "partner",
+        slug: book.slug,
+        topics: [...book.categories, ...book.themes],
+        ageGroup: book.ages[0],
+        minutes: book.minutes,
+      });
+    }
+    if (wasSpeaking && clamped >= 0) playPage(clamped);
+  }
+
+  function renderText() {
+    if (!page) return null;
+    const text = page.textNikud ?? page.text;
+    const timings = page.wordTimings;
+    if (!speaking || !timings || currentWord < 0) return text;
+    // Highlight by the source's word timings: timings align with the
+    // narrated (nikud) text word-for-word when counts match.
+    const words = text.split(/(\s+)/);
+    const wordIndexes = words
+      .map((part, i) => (part.trim() ? i : -1))
+      .filter((i) => i >= 0);
+    if (wordIndexes.length !== timings.length) return text;
+    return words.map((part, i) =>
+      wordIndexes[currentWord] === i ? (
+        <strong key={i} className="rounded bg-amber-200 px-0.5">
+          {part}
+        </strong>
+      ) : (
+        <span key={i}>{part}</span>
+      ),
+    );
+  }
+
+  const creditParts = [
+    book.author && fill(t.creditsAuthor, { name: book.author }),
+    book.illustrator &&
+      book.illustrator !== book.author &&
+      fill(t.creditsIllustrator, { name: book.illustrator }),
+    book.translator && fill(t.creditsTranslator, { name: book.translator }),
+  ].filter(Boolean);
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link
+          href="/#library"
+          className="text-sm font-semibold text-amber-700 hover:underline"
+        >
+          {isRtl(uiLang) ? "→" : "←"} {t.backToLibrary}
+        </Link>
+        <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+          {t.sourceTitle}
+        </span>
+      </div>
+
+      <section
+        aria-label={book.title}
+        className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-amber-100"
+        onTouchStart={(event) => {
+          touchX.current = event.touches[0].clientX;
+        }}
+        onTouchEnd={(event) => {
+          if (touchX.current === null) return;
+          const delta = event.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(delta) < 48) return;
+          // Story text is Hebrew (RTL): swipe right = next page.
+          goTo(pageIndex + (delta > 0 ? 1 : -1));
+        }}
+      >
+        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50">
+          {(() => {
+            // Cover page shows the cover; story pages show their own
+            // illustration. Books served via the Markdown fallback have
+            // no page illustrations at the source API, so those pages
+            // get a tasteful placeholder instead of repeating the cover.
+            const imageSrc = page === undefined ? book.coverUrl : page.imageUrl;
+            if (imageSrc) {
+              return (
+                <PartnerImage
+                  key={imageSrc}
+                  src={imageSrc}
+                  alt={
+                    page
+                      ? (page.imageAlt ??
+                        fill(t.pageAlt, {
+                          page: pageIndex + 1,
+                          title: book.title,
+                        }))
+                      : fill(t.coverAlt, { title: book.title })
+                  }
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  priority={page === undefined}
+                  className="object-contain"
+                  fallback={
+                    <span aria-hidden="true" className="text-7xl">
+                      📖
+                    </span>
+                  }
+                />
+              );
+            }
+            return (
+              <div
+                aria-hidden="true"
+                className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-amber-100 to-orange-50"
+              >
+                <span className="text-7xl">📖</span>
+                {page !== undefined && (
+                  <span className="text-sm font-medium text-amber-800/70">
+                    {fill(t.pageOf, {
+                      page: pageIndex + 1,
+                      total: book.pages.length,
+                    })}
+                  </span>
+                )}
+              </div>
+            );
+          })()}
+        </div>
+
+        <div className="space-y-4 p-5 sm:p-7">
+          {page === undefined ? (
+            <div className="space-y-2 text-center">
+              <h1
+                dir="rtl"
+                lang="he-IL"
+                className="text-3xl font-extrabold text-stone-800"
+              >
+                {book.title}
+              </h1>
+              {creditParts.length > 0 && (
+                <p className="text-sm text-stone-500">
+                  {creditParts.join(" · ")}
+                </p>
+              )}
+              <p className="text-xs text-stone-400">{t.sourceCredit}</p>
+            </div>
+          ) : (
+            <>
+              <p
+                dir="rtl"
+                lang="he-IL"
+                className="min-h-20 text-right text-2xl leading-relaxed font-medium whitespace-pre-line text-stone-800"
+              >
+                {renderText()}
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  speaking ? stopAudio() : playPage(pageIndex)
+                }
+                aria-label={t.listenPage}
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
+                  speaking
+                    ? "bg-amber-500 text-white"
+                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
+                }`}
+              >
+                {speaking ? t.pause : t.listen}
+              </button>
+            </>
+          )}
+
+          <nav
+            aria-label={t.pageNav}
+            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"
+          >
+            <button
+              type="button"
+              onClick={() => goTo(pageIndex - 1)}
+              disabled={pageIndex === -1}
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {isRtl(uiLang) ? "→" : "←"} {t.prev}
+            </button>
+            <span
+              className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm"
+              aria-live="polite"
+            >
+              {page === undefined
+                ? t.cover
+                : fill(t.pageOf, {
+                    page: pageIndex + 1,
+                    total: book.pages.length,
+                  })}
+            </span>
+            <button
+              type="button"
+              onClick={() => goTo(pageIndex + 1)}
+              disabled={isLastPage}
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {page === undefined ? t.startReading : t.next}{" "}
+              {isRtl(uiLang) ? "←" : "→"}
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      {isLastPage && book.questions.length > 0 && (
+        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 sm:p-7">
+          <h2 className="mb-3 text-xl font-bold">{t.partnerDiscussion}</h2>
+          <ol
+            dir="rtl"
+            lang="he-IL"
+            className="list-decimal space-y-2 ps-5 text-right text-stone-700"
+          >
+            {book.questions.map((question, i) => (
+              <li key={i}>{question}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 sm:p-7">
+        <h2 className="mb-2 text-lg font-bold">{t.partnerCredits}</h2>
+        {creditParts.length > 0 && (
+          <p className="text-sm text-stone-600">{creditParts.join(" · ")}</p>
+        )}
+        {book.attribution && (
+          <p dir="auto" className="mt-1 text-xs text-stone-500">
+            {book.attribution}
+          </p>
+        )}
+        {book.license && (
+          <p className="mt-1 text-xs text-stone-500">{book.license}</p>
+        )}
+        <p className="mt-1 text-sm text-stone-500">{t.sourceCredit}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <a
+            href={book.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-900 transition hover:bg-amber-200"
+          >
+            {t.sourceRead}
+          </a>
+          <button
+            type="button"
+            aria-label={t.partnerFavorite}
+            aria-pressed={isFavorite}
+            onClick={() =>
+              setFeedback(applyFeedback(feedback, feedbackBook, "favorite"))
+            }
+            className={`rounded-full px-3 py-2 text-sm ring-1 transition ${
+              isFavorite
+                ? "bg-rose-100 ring-rose-300"
+                : "bg-white ring-amber-200 hover:bg-amber-100"
+            }`}
+          >
+            {isFavorite ? "❤️" : "🤍"} {t.partnerFavorite}
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}

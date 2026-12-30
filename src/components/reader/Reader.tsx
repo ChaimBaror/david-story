@@ -1,9 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
 import { MixedReader } from "@/components/reader/MixedReader";
+import {
+  SettingsSection,
+  useAutoAdvance,
+  useSettings,
+} from "@/components/Settings";
+import { rememberLastRead } from "@/components/useLastRead";
+import { trackActivity } from "@/components/useLearnedPrefs";
+import { nextUnitIndex } from "@/lib/playback";
 import { NARRATION } from "@/lib/data/narration";
 import { MIXED_STORIES, type StoryLang } from "@/lib/mixed/core";
 import { fill } from "@/lib/i18n/dict";
@@ -69,6 +77,45 @@ export function Reader({ story, native, target }: ReaderProps) {
   const touchX = useRef<number | null>(null);
   const isRead = useReadStatus(story.slug);
   const { uiLang, t } = useUiLang();
+  const [autoAdvance] = useAutoAdvance();
+  const autoAdvanceRef = useRef(autoAdvance);
+  useEffect(() => {
+    autoAdvanceRef.current = autoAdvance;
+  }, [autoAdvance]);
+  const { openSettings } = useSettings();
+
+  useEffect(() => {
+    rememberLastRead("own", story.slug);
+    trackActivity({
+      kind: "open",
+      source: "own",
+      slug: story.slug,
+      topics: [...story.topics, ...story.values],
+      ageGroup: story.ageGroup,
+      minutes: story.minutes,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [story.slug]);
+
+  const finishedRef = useRef(false);
+  useEffect(() => {
+    if (
+      !finishedRef.current &&
+      story.pages.length > 0 &&
+      pageIndex === story.pages.length - 1
+    ) {
+      finishedRef.current = true;
+      trackActivity({
+        kind: "finish",
+        source: "own",
+        slug: story.slug,
+        topics: [...story.topics, ...story.values],
+        ageGroup: story.ageGroup,
+        minutes: story.minutes,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageIndex, story.slug]);
 
   const isPictureBook = story.pages.length > 0;
   const page: Page | undefined =
@@ -88,26 +135,56 @@ export function Reader({ story, native, target }: ReaderProps) {
     setCurrentWord(-1);
   }
 
-  function speakFallback(text: string) {
+  const totalUnits = isPictureBook ? story.pages.length : story.sentences.length;
+
+  function unitText(unitIndex: number): string {
+    return isPictureBook
+      ? story.pages[unitIndex].text[lang]
+      : story.sentences[unitIndex].text[lang];
+  }
+
+  /**
+   * A unit finished naturally: with auto-advance on (default) turn the
+   * page / move to the next sentence and keep narrating; at the last
+   * unit, stop. Pausing or navigating manually never triggers this.
+   */
+  function handleUnitEnded(unitIndex: number) {
+    const next = nextUnitIndex(unitIndex, totalUnits, autoAdvanceRef.current);
+    if (next === null) {
+      stopAudio();
+      return;
+    }
+    if (isPictureBook) {
+      setPageIndex(next);
+    } else {
+      document
+        .getElementById(`sentence-${next}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    startUnit(next);
+  }
+
+  function speakFallback(text: string, unitIndex: number) {
     // Fallback: browser voice, no word highlighting.
     if (!("speechSynthesis" in window)) return;
     stopAudio();
+    const token = speakTokenRef.current;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = SPEECH_LANG[lang];
     utterance.rate = 0.9;
-    utterance.onend = () => setSpeaking(false);
+    utterance.onend = () => {
+      if (speakTokenRef.current === token) handleUnitEnded(unitIndex);
+    };
     utterance.onerror = () => setSpeaking(false);
     setSpeaking(true);
+    setPlayingUnit(unitIndex);
     window.speechSynthesis.speak(utterance);
   }
 
   function speak(unitIndex: number, text: string) {
-    const unit = NARRATION[story.slug]?.[lang]?.[unitIndex];
-    if (!unit) {
-      speakFallback(text);
-      return;
-    }
     if (playingUnit === unitIndex && audioRef.current) {
+      // Pause / resume the current page; resuming still auto-advances
+      // when the page ends naturally.
       if (audioRef.current.paused) {
         void audioRef.current.play();
         setSpeaking(true);
@@ -115,6 +192,15 @@ export function Reader({ story, native, target }: ReaderProps) {
         audioRef.current.pause();
         setSpeaking(false);
       }
+      return;
+    }
+    startUnit(unitIndex, text);
+  }
+
+  function startUnit(unitIndex: number, text = unitText(unitIndex)) {
+    const unit = NARRATION[story.slug]?.[lang]?.[unitIndex];
+    if (!unit) {
+      speakFallback(text, unitIndex);
       return;
     }
     stopAudio();
@@ -140,16 +226,16 @@ export function Reader({ story, native, target }: ReaderProps) {
           if (!audio.paused && !audio.ended) rafRef.current = requestAnimationFrame(tick);
         };
         audio.onplay = () => { rafRef.current = requestAnimationFrame(tick); };
-        audio.onended = () => stopAudio();
+        audio.onended = () => handleUnitEnded(unitIndex);
         audio.onerror = () => {
-          if (speakTokenRef.current === token) speakFallback(text);
+          if (speakTokenRef.current === token) speakFallback(text, unitIndex);
         };
         void audio.play().catch(() => {
-          if (speakTokenRef.current === token) speakFallback(text);
+          if (speakTokenRef.current === token) speakFallback(text, unitIndex);
         });
       })
       .catch(() => {
-        if (speakTokenRef.current === token) speakFallback(text);
+        if (speakTokenRef.current === token) speakFallback(text, unitIndex);
       });
   }
 
@@ -170,8 +256,17 @@ export function Reader({ story, native, target }: ReaderProps) {
   }
 
   function goTo(index: number) {
-    setPageIndex(Math.max(-1, Math.min(story.pages.length - 1, index)));
-    stopAudio();
+    const clamped = Math.max(-1, Math.min(story.pages.length - 1, index));
+    const wasPlaying = speaking || loadingUnit !== null;
+    setPageIndex(clamped);
+    if (wasPlaying && clamped >= 0 && clamped !== pageIndex) {
+      // Manual swipe/button while listening: narration follows to the
+      // new page instead of stopping. Going to the cover, or navigating
+      // while paused, stops playback.
+      startUnit(clamped);
+    } else {
+      stopAudio();
+    }
   }
 
   const answeredCount = Object.keys(answers).length;
@@ -180,11 +275,15 @@ export function Reader({ story, native, target }: ReaderProps) {
   ).length;
 
   const languageSwitcher = (
-    <div
-      role="group"
-      aria-label={t.storyLanguage}
-      className="flex flex-wrap justify-center gap-2"
-    >
+    <div className="space-y-2">
+      <p className="text-base font-semibold text-stone-700">
+        📖 {t.storyLanguage}
+      </p>
+      <div
+        role="group"
+        aria-label={t.storyLanguage}
+        className="flex flex-wrap gap-2"
+      >
       {SWITCHER_LANGS.map((option) => (
         <button
           key={option}
@@ -199,7 +298,22 @@ export function Reader({ story, native, target }: ReaderProps) {
         >
           {LANG_LABELS[option]}
         </button>
-      ))}
+        ))}
+      </div>
+    </div>
+  );
+
+  /** Compact in-flow summary; the settings themselves live in the sheet. */
+  const settingsBar = (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <button
+        type="button"
+        onClick={openSettings}
+        aria-label={t.settings}
+        className="rounded-full bg-white px-4 py-2 font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
+      >
+        🌐 {LANG_LABELS[lang]}
+      </button>
     </div>
   );
 
@@ -317,12 +431,14 @@ export function Reader({ story, native, target }: ReaderProps) {
     // language switcher + narration, no translation UI.
     return (
       <div className="space-y-10">
-        {languageSwitcher}
+        <SettingsSection>{languageSwitcher}</SettingsSection>
+        {settingsBar}
         <section aria-label={t.storyAria} className="space-y-4">
           {story.sentences.map((sentence, sentenceIndex) => (
             <div
               key={sentence.id}
-              className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-amber-100"
+              id={`sentence-${sentenceIndex}`}
+              className="scroll-mt-24 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-amber-100"
             >
               <div className="flex items-start gap-3">
                 <button
@@ -361,7 +477,8 @@ export function Reader({ story, native, target }: ReaderProps) {
 
   return (
     <div className="space-y-8">
-      {languageSwitcher}
+      <SettingsSection>{languageSwitcher}</SettingsSection>
+      {settingsBar}
       {mixedToggle}
 
       <section
@@ -380,7 +497,7 @@ export function Reader({ story, native, target }: ReaderProps) {
           goTo(pageIndex + (forward ? 1 : -1));
         }}
       >
-        <div className="relative aspect-[3/4] w-full bg-amber-50 sm:aspect-[4/3]">
+        <div className="relative aspect-[4/3] w-full bg-amber-50">
           <Image
             key={page?.image ?? story.coverImage}
             src={page?.image ?? story.coverImage ?? ""}
@@ -409,15 +526,6 @@ export function Reader({ story, native, target }: ReaderProps) {
               >
                 {story.titles[lang]}
               </h2>
-              {story.credits.author && (
-                <p className="text-base text-stone-500">
-                  {fill(t.byAuthor, { name: story.credits.author })}
-                  {story.credits.illustrator &&
-                    ` · ${fill(t.illustratorInline, {
-                      name: story.credits.illustrator,
-                    })}`}
-                </p>
-              )}
             </div>
           ) : (
             <>
@@ -434,7 +542,7 @@ export function Reader({ story, native, target }: ReaderProps) {
                 type="button"
                 onClick={() => speak(pageIndex, page.text[lang])}
                 aria-label={t.listenPage}
-                className={`rounded-full px-4 py-2 font-medium transition ${
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
                   speaking
                     ? "bg-amber-500 text-white"
                     : "bg-amber-100 text-amber-900 hover:bg-amber-200"
@@ -447,17 +555,17 @@ export function Reader({ story, native, target }: ReaderProps) {
 
           <nav
             aria-label={t.pageNav}
-            className="flex items-center justify-between gap-3 pt-2"
+            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"
           >
             <button
               type="button"
               onClick={() => goTo(pageIndex - 1)}
               disabled={pageIndex === -1}
-              className="rounded-full bg-amber-100 px-5 py-2.5 font-semibold text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isRtl(uiLang) ? "→" : "←"} {t.prev}
             </button>
-            <span className="text-sm font-medium text-stone-500" aria-live="polite">
+            <span className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm" aria-live="polite">
               {page === undefined
                 ? t.cover
                 : fill(t.pageOf, {
@@ -469,7 +577,7 @@ export function Reader({ story, native, target }: ReaderProps) {
               type="button"
               onClick={() => goTo(pageIndex + 1)}
               disabled={isLastPage}
-              className="rounded-full bg-amber-500 px-5 py-2.5 font-semibold text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {page === undefined ? t.startReading : t.next}{" "}
               {isRtl(uiLang) ? "←" : "→"}
