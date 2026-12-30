@@ -5,12 +5,14 @@ import { PartnerImage } from "@/components/PartnerImage";
 import { useEffect, useRef, useState } from "react";
 import { ModerationGuard } from "@/components/ModerationGuard";
 import { PageFlip } from "@/components/reader/PageFlip";
-import { BookSpread } from "@/components/reader/BookSpread";
+import { BookSpread, type PagePart } from "@/components/reader/BookSpread";
+import { EdgeTurn, ReaderProgress } from "@/components/reader/ReaderNav";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
+import { ListenButton } from "@/components/reader/ListenButton";
+import { useNarrationRate } from "@/components/reader/useNarrationRate";
 import {
   nextPageIndex,
   prevPageIndex,
-  spreadIncludesLast,
   spreadKey,
   spreadPages,
 } from "@/lib/book-view";
@@ -53,6 +55,14 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
   // -1 is the cover; 0..pages.length-1 are the story pages.
   const [pageIndex, setPageIndex] = useState(-1);
   const [speaking, setSpeaking] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [narrationRate] = useNarrationRate();
+  const narrationRateRef = useRef(narrationRate);
+  useEffect(() => {
+    narrationRateRef.current = narrationRate;
+    if (audioRef.current) audioRef.current.playbackRate = narrationRate;
+  }, [narrationRate]);
   const [currentWord, setCurrentWord] = useState(-1);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -87,7 +97,22 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     audioRef.current = null;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setSpeaking(false);
+    setPaused(false);
+    setProgress(0);
     setCurrentWord(-1);
+  }
+
+  /** Pause / resume the current page narration in place. */
+  function togglePause() {
+    if (paused) {
+      void audioRef.current?.play();
+      if ("speechSynthesis" in window) window.speechSynthesis.resume();
+      setPaused(false);
+    } else {
+      audioRef.current?.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.pause();
+      setPaused(true);
+    }
   }
 
   useEffect(() => stopAudio, []);
@@ -114,6 +139,8 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
 
     const finish = () => {
       setSpeaking(false);
+      setPaused(false);
+      setProgress(0);
       setCurrentWord(-1);
       if (autoAdvanceRef.current && index < book.pages.length - 1) {
         playPage(index + 1);
@@ -122,6 +149,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
 
     if (target.audioUrl) {
       const audio = new Audio(target.audioUrl);
+      audio.playbackRate = narrationRateRef.current;
       audioRef.current = audio;
       // Source timings when they align; otherwise estimate from the
       // audio duration (many partner books ship empty wordTimings).
@@ -139,6 +167,9 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       };
       const tick = () => {
         if (audioRef.current !== audio) return;
+        if (audio.duration > 0) {
+          setProgress(audio.currentTime / audio.duration);
+        }
         if (timings) {
           const now = audio.currentTime;
           const word = timings.findIndex(
@@ -167,7 +198,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       const words = text.split(/\s+/).filter(Boolean);
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "he-IL";
-      utterance.rate = 0.9;
+      utterance.rate = 0.9 * narrationRateRef.current;
       let boundarySeen = false;
       const startedAt = performance.now();
       const estimated = resolveWordTimings(
@@ -178,6 +209,9 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       const tick = () => {
         if (boundarySeen) return;
         const now = (performance.now() - startedAt) / 1000;
+        setProgress(
+          Math.min(1, now / Math.max(words.length * 0.45, 1)),
+        );
         const word = estimated.findIndex(
           (timing) => now >= timing.start && now < timing.end,
         );
@@ -205,11 +239,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     const wasSpeaking = speaking;
     stopAudio();
     setPageIndex(clamped);
-    if (
-      bookView
-        ? spreadIncludesLast(clamped, book.pages.length)
-        : clamped === book.pages.length - 1
-    ) {
+    if (clamped === book.pages.length - 1) {
       setFeedback(applyFeedback(feedback, feedbackBook, "read"));
       trackActivity({
         kind: "finish",
@@ -254,17 +284,15 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
   const visiblePages = bookView
     ? spreadPages(pageIndex, totalPages)
     : [pageIndex];
-  const atEnd = bookView
-    ? spreadIncludesLast(pageIndex, totalPages)
-    : isLastPage;
+  const atEnd = isLastPage;
 
   /** One page (cover when index is -1): illustration + text + listen. */
-  function renderPage(index: number, compact: boolean) {
+  function renderPage(index: number, part: PagePart) {
+    const compact = part === "illustration";
     const pg = index >= 0 ? book.pages[index] : undefined;
     const imageSrc = pg === undefined ? book.coverUrl : pg.imageUrl;
     const isPlayingThis = speaking && index === pageIndex;
-    return (
-      <>
+    const illustration = (
         <div
           className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50 ${pg === undefined ? "cursor-pointer" : ""}`}
           {...(pg === undefined
@@ -335,7 +363,8 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
             </span>
           )}
         </div>
-
+    );
+    const textBlock = (
         <div
           className={`space-y-4 pb-2 ${compact ? "p-3 sm:p-5" : "p-5 sm:p-7"}`}
         >
@@ -368,23 +397,27 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
               >
                 {renderText(index)}
               </p>
-              <button
-                type="button"
-                onClick={() =>
-                  isPlayingThis ? stopAudio() : playPage(index)
+              <ListenButton
+                compact={compact}
+                state={
+                  isPlayingThis ? (paused ? "paused" : "playing") : "idle"
                 }
-                aria-label={t.listenPage}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
-                  isPlayingThis
-                    ? "bg-amber-500 text-white"
-                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
-                }`}
-              >
-                {isPlayingThis ? t.pause : t.listen}
-              </button>
+                progress={isPlayingThis ? progress : 0}
+                onToggle={() =>
+                  isPlayingThis ? togglePause() : playPage(index)
+                }
+                onRestart={() => playPage(index)}
+              />
             </>
           )}
         </div>
+    );
+    if (part === "illustration") return illustration;
+    if (part === "text") return textBlock;
+    return (
+      <>
+        {illustration}
+        {textBlock}
       </>
     );
   }
@@ -431,6 +464,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           );
         }}
       >
+        <div className="relative @container">
         <PageFlip
           key={bookView ? "book" : "single"}
           pageKey={bookView ? spreadKey(pageIndex) : pageIndex}
@@ -446,53 +480,27 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
             }
             activeIndex={pageIndex}
             renderPage={renderPage}
+            onSelectPage={(index) => goTo(index)}
+            pageLabel={(index) =>
+              fill(t.pageOf, { page: index + 1, total: totalPages })
+            }
           />
         </PageFlip>
-        <div className="px-5 pb-5 sm:px-7 sm:pb-7">
-          <nav
-            aria-label={t.pageNav}
-            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"
-          >
-            <button
-              type="button"
-              onClick={() =>
-                goTo(prevPageIndex(pageIndex, totalPages, bookView))
-              }
-              disabled={pageIndex === -1}
-              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {isRtl(uiLang) ? "→" : "←"} {t.prev}
-            </button>
-            <span
-              className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm"
-              aria-live="polite"
-            >
-              {pageIndex === -1
-                ? t.cover
-                : visiblePages.length === 2
-                  ? fill(t.pagesOf, {
-                      from: visiblePages[0] + 1,
-                      to: visiblePages[1] + 1,
-                      total: totalPages,
-                    })
-                  : fill(t.pageOf, {
-                      page: pageIndex + 1,
-                      total: totalPages,
-                    })}
-            </span>
-            <button
-              type="button"
-              onClick={() =>
-                goTo(nextPageIndex(pageIndex, totalPages, bookView))
-              }
-              disabled={atEnd}
-              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {pageIndex === -1 ? t.startReading : t.next}{" "}
-              {isRtl(uiLang) ? "←" : "→"}
-            </button>
-          </nav>
+        <EdgeTurn
+          pageIndex={pageIndex}
+          totalPages={totalPages}
+          bookView={bookView}
+          rtl={true}
+          onGo={goTo}
+        />
         </div>
+        <ReaderProgress
+          pageIndex={pageIndex}
+          totalPages={totalPages}
+          visiblePages={visiblePages}
+          thumbnails={[book.coverUrl ?? undefined, ...book.pages.map((pg) => pg.imageUrl ?? undefined)]}
+          onGo={goTo}
+        />
       </section>
 
       {atEnd && book.questions.length > 0 && (

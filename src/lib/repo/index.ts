@@ -30,8 +30,14 @@ export interface StoryRepository {
   values(): string[];
 }
 
-/** Shared by the server list and client-side settings filtering. */
-export function matchesStoryFilter(story: Story, filter: StoryFilter): boolean {
+/** Shared by the server list and client-side settings/search filtering. */
+export function matchesStoryFilter(
+  story: Pick<Story, "level" | "audience" | "ageGroup" | "minutes"> & {
+    topics?: string[];
+    values?: string[];
+  },
+  filter: StoryFilter,
+): boolean {
   if (filter.level && story.level !== filter.level) return false;
   if (
     filter.audience &&
@@ -42,8 +48,8 @@ export function matchesStoryFilter(story: Story, filter: StoryFilter): boolean {
   }
   if (filter.ageGroup && story.ageGroup !== filter.ageGroup) return false;
   if (filter.maxMinutes && story.minutes > filter.maxMinutes) return false;
-  if (filter.topic && !story.topics.includes(filter.topic)) return false;
-  if (filter.value && !story.values.includes(filter.value)) return false;
+  if (filter.topic && !(story.topics ?? []).includes(filter.topic)) return false;
+  if (filter.value && !(story.values ?? []).includes(filter.value)) return false;
   return true;
 }
 
