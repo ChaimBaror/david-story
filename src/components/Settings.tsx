@@ -144,7 +144,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
             className="absolute inset-0 h-full w-full cursor-default bg-stone-900/40"
           />
           {/* Bottom sheet on mobile, centered panel on larger screens. */}
-          <div className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:inset-x-auto sm:top-1/2 sm:right-1/2 sm:bottom-auto sm:w-[min(34rem,92vw)] sm:translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:p-7">
+          <div className="absolute inset-x-0 bottom-0 no-scrollbar max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:inset-x-auto sm:top-1/2 sm:right-1/2 sm:bottom-auto sm:w-[min(34rem,92vw)] sm:translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:p-7">
             <div
               className="safe-bottom"
             >
