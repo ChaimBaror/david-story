@@ -10,6 +10,7 @@ import { EdgeTurn, ReaderProgress } from "@/components/reader/ReaderNav";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
 import { ListenButton } from "@/components/reader/ListenButton";
 import { useNarrationRate } from "@/components/reader/useNarrationRate";
+import { useNarrationGuard } from "@/components/reader/useNarrationGuard";
 import {
   nextPageIndex,
   prevPageIndex,
@@ -65,6 +66,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
   }, [narrationRate]);
   const [currentWord, setCurrentWord] = useState(-1);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const tokenRef = useRef(0);
   const rafRef = useRef<number | null>(null);
   const touchX = useRef<number | null>(null);
   const autoAdvanceRef = useRef(autoAdvance);
@@ -90,7 +92,15 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     hasAudio: book.hasAudio,
   };
 
+  // Single-playback guard + guaranteed silence on unmount/exit.
+  const narrationGuard = useNarrationGuard();
+
   function stopAudio() {
+    narrationGuard.release();
+    // Invalidate pending finish/auto-advance callbacks: cancelling TTS
+    // fires onerror/onend, which must not resurrect narration (and
+    // auto-advance to the next page) after the reader is gone.
+    tokenRef.current += 1;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
     audioRef.current?.pause();
@@ -102,9 +112,14 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     setCurrentWord(-1);
   }
 
+  useEffect(() => {
+    narrationGuard.registerStop(stopAudio);
+  });
+
   /** Pause / resume the current page narration in place. */
   function togglePause() {
     if (paused) {
+      narrationGuard.claim();
       void audioRef.current?.play();
       if ("speechSynthesis" in window) window.speechSynthesis.resume();
       setPaused(false);
@@ -114,8 +129,6 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       setPaused(true);
     }
   }
-
-  useEffect(() => stopAudio, []);
 
   useEffect(() => {
     rememberLastRead("partner", book.slug);
@@ -134,10 +147,13 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     const target = book.pages[index];
     if (!target) return;
     stopAudio();
+    narrationGuard.claim();
+    const token = tokenRef.current;
     setPageIndex(index);
     setSpeaking(true);
 
     const finish = () => {
+      if (tokenRef.current !== token) return;
       setSpeaking(false);
       setPaused(false);
       setProgress(0);
@@ -184,7 +200,9 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       audio
         .play()
         .then(() => {
-          rafRef.current = requestAnimationFrame(tick);
+          if (tokenRef.current === token) {
+            rafRef.current = requestAnimationFrame(tick);
+          }
         })
         .catch(finish);
       return;
@@ -207,7 +225,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
         Math.max(words.length * 0.45, 1),
       );
       const tick = () => {
-        if (boundarySeen) return;
+        if (boundarySeen || tokenRef.current !== token) return;
         const now = (performance.now() - startedAt) / 1000;
         setProgress(
           Math.min(1, now / Math.max(words.length * 0.45, 1)),
@@ -278,7 +296,6 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       ),
     );
   }
-
 
   const totalPages = book.pages.length;
   const visiblePages = bookView

@@ -17,6 +17,7 @@ import {
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
 import { ListenButton } from "@/components/reader/ListenButton";
 import { useNarrationRate } from "@/components/reader/useNarrationRate";
+import { useNarrationGuard } from "@/components/reader/useNarrationGuard";
 import {
   nextPageIndex,
   prevPageIndex,
@@ -192,7 +193,11 @@ export function MixedReader({
   const rafRef = useRef<number | null>(null);
   const touchX = useRef<number | null>(null);
 
+  // Single-playback guard + guaranteed silence on unmount/exit.
+  const narrationGuard = useNarrationGuard();
+
   function stopAudio() {
+    narrationGuard.release();
     tokenRef.current += 1;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
@@ -207,7 +212,9 @@ export function MixedReader({
     setCurrentWord(-1);
   }
 
-  useEffect(() => stopAudio, []);
+  useEffect(() => {
+    narrationGuard.registerStop(stopAudio);
+  });
 
   function segmentFor(line: RenderedLine): MixedSegment | undefined {
     const key = line.isShort ? `${line.lineId}-short` : line.lineId;
@@ -281,6 +288,7 @@ export function MixedReader({
    */
   async function playFromPage(startIndex: number) {
     stopAudio();
+    narrationGuard.claim();
     const token = tokenRef.current;
     setSpeaking(true);
     let index = startIndex;
@@ -313,6 +321,7 @@ export function MixedReader({
     if (speaking && playingPage === index) {
       // Pause / resume the page narration in place.
       if (paused) {
+        narrationGuard.claim();
         void audioRef.current?.play();
         if ("speechSynthesis" in window) window.speechSynthesis.resume();
         setPaused(false);
@@ -332,6 +341,7 @@ export function MixedReader({
   /** Tap a target-language word: hear its line again, slowly. No translation. */
   async function replayLineSlow(lines: RenderedLine[], lineIndex: number) {
     stopAudio();
+    narrationGuard.claim();
     const token = tokenRef.current;
     setSpeaking(true);
     await playSegment(segmentFor(lines[lineIndex]), lines[lineIndex], lineIndex, 0.65, token);
@@ -340,6 +350,7 @@ export function MixedReader({
 
   async function playConcept(conceptId: string) {
     stopAudio();
+    narrationGuard.claim();
     const token = tokenRef.current;
     const segment = CONCEPT_AUDIO[conceptId]?.[target];
     const concept = conceptById(conceptId);
