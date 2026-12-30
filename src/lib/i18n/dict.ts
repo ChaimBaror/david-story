@@ -87,6 +87,9 @@ export interface Dict {
   thisStorySettings: string;
   autoAdvance: string;
   autoAdvanceHint: string;
+  bookView: string;
+  bookViewHint: string;
+  pagesOf: string;
   navHome: string;
   navLibrary: string;
   continueReading: string;
@@ -258,6 +261,9 @@ const he: Dict = {
   thisStorySettings: "הסיפור הזה",
   autoAdvance: "דפדוף אוטומטי בהקראה",
   autoAdvanceHint: "כשההקראה מסתיימת, הסיפור עובר לעמוד הבא וממשיך. כבו כדי להישאר באותו עמוד.",
+  bookView: "תצוגת ספר",
+  bookViewHint: "שני עמודים זה לצד זה, כמו ספר פתוח.",
+  pagesOf: "עמודים {from}–{to} מתוך {total}",
   navHome: "בית",
   navLibrary: "ספרייה",
   continueReading: "המשך קריאה",
@@ -473,6 +479,9 @@ const en: Dict = {
   thisStorySettings: "This story",
   autoAdvance: "Auto-advance while listening",
   autoAdvanceHint: "When narration ends, the story moves to the next page and keeps playing. Turn off to stay on the same page.",
+  bookView: "Book view",
+  bookViewHint: "Two pages side by side, like an open book.",
+  pagesOf: "Pages {from}–{to} of {total}",
   navHome: "Home",
   navLibrary: "Library",
   continueReading: "Continue",
@@ -688,6 +697,9 @@ const es: Dict = {
   thisStorySettings: "Este cuento",
   autoAdvance: "Avance automático al escuchar",
   autoAdvanceHint: "Cuando termina la narración, el cuento pasa a la página siguiente y sigue. Desactívalo para quedarte en la misma página.",
+  bookView: "Vista de libro",
+  bookViewHint: "Dos páginas una al lado de la otra, como un libro abierto.",
+  pagesOf: "Páginas {from}–{to} de {total}",
   navHome: "Inicio",
   navLibrary: "Biblioteca",
   continueReading: "Seguir leyendo",
@@ -903,6 +915,9 @@ const fr: Dict = {
   thisStorySettings: "Cette histoire",
   autoAdvance: "Avance automatique à l'écoute",
   autoAdvanceHint: "Quand la narration se termine, l'histoire passe à la page suivante et continue. Désactive pour rester sur la même page.",
+  bookView: "Vue livre",
+  bookViewHint: "Deux pages côte à côte, comme un livre ouvert.",
+  pagesOf: "Pages {from}–{to} sur {total}",
   navHome: "Accueil",
   navLibrary: "Bibliothèque",
   continueReading: "Continuer",

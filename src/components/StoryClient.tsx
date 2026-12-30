@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ModerationGuard } from "@/components/ModerationGuard";
 import { Reader } from "@/components/reader/Reader";
+import { useStoryLang } from "@/components/useStoryLang";
 import { fill, term } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
@@ -24,13 +25,16 @@ interface StoryClientProps {
 export function StoryClient({ story, native, target }: StoryClientProps) {
   const { uiLang, t } = useUiLang();
   const { credits } = story;
+  // Header follows the reader's (persisted) story language, so the
+  // title never stays in English after switching the story to Hebrew.
+  const [storyLang] = useStoryLang(target);
   const backArrow = isRtl(uiLang) ? "→" : "←";
 
   return (
     <ModerationGuard moderationKey={ownKey(story.slug)}>
     <div className="space-y-8">
       <Link
-        href={`/?${langQuery(native, target)}`}
+        href={`/?${langQuery(native, storyLang)}`}
         className="text-sm font-medium text-amber-700 hover:underline"
       >
         {backArrow} {t.backToLibrary}
@@ -38,13 +42,13 @@ export function StoryClient({ story, native, target }: StoryClientProps) {
 
       <header className="space-y-2">
         <h1
-          dir={isRtl(target) ? "rtl" : "ltr"}
-          lang={SPEECH_LANG[target]}
+          dir={isRtl(storyLang) ? "rtl" : "ltr"}
+          lang={SPEECH_LANG[storyLang]}
           className="text-4xl font-extrabold text-stone-800"
         >
-          {story.titles[target]}
+          {story.titles[storyLang]}
         </h1>
-        {native !== target && (
+        {native !== storyLang && (
           <p
             dir={isRtl(native) ? "rtl" : "ltr"}
             lang={SPEECH_LANG[native]}
@@ -55,7 +59,7 @@ export function StoryClient({ story, native, target }: StoryClientProps) {
         )}
         <p className="text-sm text-stone-500">
           {fill(t.learningMeta, {
-            language: LANG_LABELS[target],
+            language: LANG_LABELS[storyLang],
             level: story.level,
             age: t.ageGroups[story.ageGroup],
             minutes: story.minutes,

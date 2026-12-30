@@ -6,8 +6,19 @@ import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
 import {
   SettingsSection,
   useAutoAdvance,
+  useBookView,
   useSettings,
 } from "@/components/Settings";
+import { BookSpread } from "@/components/reader/BookSpread";
+import { LanguageSelect } from "@/components/reader/LanguageSelect";
+import { usePreloadImages } from "@/components/reader/usePreloadImages";
+import {
+  nextPageIndex,
+  prevPageIndex,
+  spreadIncludesLast,
+  spreadKey,
+  spreadPages,
+} from "@/lib/book-view";
 import { nextUnitIndex } from "@/lib/playback";
 import { PageFlip } from "@/components/reader/PageFlip";
 import { CONCEPT_AUDIO, MIXED_SEGMENTS, type MixedSegment } from "@/lib/mixed/audio";
@@ -147,6 +158,7 @@ export function MixedReader({
   const [pageIndex, setPageIndex] = useState(-1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [playingLine, setPlayingLine] = useState<number | null>(null);
+  const [playingPage, setPlayingPage] = useState<number | null>(null);
   const [currentWord, setCurrentWord] = useState(-1);
   const [speaking, setSpeaking] = useState(false);
   const [autoAdvance] = useAutoAdvance();
@@ -155,6 +167,16 @@ export function MixedReader({
     autoAdvanceRef.current = autoAdvance;
   }, [autoAdvance]);
   const { openSettings } = useSettings();
+  const [bookView] = useBookView();
+  // Load every illustration up front (idle, low priority) so page
+  // turns never wait; sizes match what the reader displays.
+  usePreloadImages([story.coverImage], "(max-width: 640px) 100vw, 768px");
+  usePreloadImages(
+    mixed?.pages.map((pg) => pg.image) ?? [],
+    bookView
+      ? "(max-width: 640px) 50vw, 512px"
+      : "(max-width: 640px) 100vw, 768px",
+  );
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tokenRef = useRef(0);
   const rafRef = useRef<number | null>(null);
@@ -169,6 +191,7 @@ export function MixedReader({
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setSpeaking(false);
     setPlayingLine(null);
+    setPlayingPage(null);
     setCurrentWord(-1);
   }
 
@@ -244,6 +267,7 @@ export function MixedReader({
     setSpeaking(true);
     let index = startIndex;
     for (;;) {
+      setPlayingPage(index);
       const pageLines = composePage(mixed.pages[index], base, target, dosage);
       for (let i = 0; i < pageLines.length; i++) {
         if (tokenRef.current !== token) return;
@@ -259,12 +283,15 @@ export function MixedReader({
     if (tokenRef.current === token) stopAudio();
   }
 
-  function playPage() {
-    if (speaking) {
+  function playPage(index: number = pageIndex) {
+    if (speaking && playingPage === index) {
       stopAudio();
       return;
     }
-    if (pageIndex >= 0) void playFromPage(pageIndex);
+    if (index >= 0) {
+      setPageIndex(index);
+      void playFromPage(index);
+    }
   }
 
   /** Tap a target-language word: hear its line again, slowly. No translation. */
@@ -304,11 +331,7 @@ export function MixedReader({
 
   if (!mixed) return null;
 
-  const page = pageIndex >= 0 ? mixed.pages[pageIndex] : undefined;
   const isLastPage = pageIndex === mixed.pages.length - 1;
-  const lines = page
-    ? composePage(page, base, target, dosage)
-    : [];
   const showTranslit = translit && needsTransliteration(base, target);
   const questionLang: Lang = base === "en" ? "en" : "he";
 
@@ -341,7 +364,13 @@ export function MixedReader({
     }
   }
 
-  function renderLine(line: RenderedLine, lineIndex: number) {
+  function renderLine(
+    line: RenderedLine,
+    lineIndex: number,
+    pageIdx: number,
+    pageLines: RenderedLine[],
+    compact: boolean,
+  ) {
     const tokens = line.text.split(/\s+/).filter(Boolean);
     const speakerName =
       line.speaker === "narrator"
@@ -355,12 +384,15 @@ export function MixedReader({
         <p
           dir={isRtlStory(line.lang) ? "rtl" : "ltr"}
           lang={STORY_SPEECH_LANG[line.lang]}
-          className={`text-2xl leading-relaxed font-medium text-stone-800 ${
+          className={`${compact ? "text-base sm:text-xl" : "text-2xl"} leading-relaxed font-medium text-stone-800 ${
             isRtlStory(line.lang) ? "text-right" : "text-left"
           }`}
         >
           {tokens.map((token, i) => {
-            const isCurrent = playingLine === lineIndex && i === currentWord;
+            const isCurrent =
+              playingPage === pageIdx &&
+              playingLine === lineIndex &&
+              i === currentWord;
             const conceptId = line.isTarget
               ? conceptForToken(token, line.lang, line.concepts)
               : undefined;
@@ -395,7 +427,10 @@ export function MixedReader({
                 {line.isTarget ? (
                   <button
                     type="button"
-                    onClick={() => void replayLineSlow(lines, lineIndex)}
+                    onClick={() => {
+                      setPageIndex(pageIdx);
+                      void replayLineSlow(pageLines, lineIndex);
+                    }}
                     className="cursor-pointer rounded px-0.5 transition hover:bg-teal-50"
                     aria-label={stripPunct(token)}
                   >
@@ -604,52 +639,73 @@ export function MixedReader({
     </section>
   );
 
-  /** Compact in-flow summary; pair/dosage live in the settings sheet. */
+  /**
+   * Known → target pair, always visible above the reader as two
+   * labelled selections (dosage/transliteration stay in the
+   * settings sheet, mirroring this state).
+   */
   const settingsBar = (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <button
-        type="button"
-        onClick={openSettings}
-        aria-label={t.settings}
-        className="rounded-full bg-teal-600 px-4 py-2 font-semibold text-white transition hover:bg-teal-700"
-      >
-        🌙 {STORY_LANG_LABELS[base]} ← {STORY_LANG_LABELS[target]} ·{" "}
-        {t.dosageLabels[dosage - 1]}
-      </button>
-      <button
-        type="button"
-        onClick={() => { stopAudio(); onExit(); }}
-        className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-teal-900 ring-1 ring-teal-200 transition hover:bg-teal-100"
-      >
-        {t.mixedExit}
-      </button>
+    <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <LanguageSelect
+          label={t.iKnow}
+          accent="teal"
+          options={PAIR_LANGS.map((option) => ({
+            value: option,
+            label: STORY_LANG_LABELS[option],
+          }))}
+          value={base}
+          onChange={(option) => changePair("base", option)}
+        />
+        <LanguageSelect
+          label={t.imLearning}
+          accent="teal"
+          options={PAIR_LANGS.map((option) => ({
+            value: option,
+            label: STORY_LANG_LABELS[option],
+          }))}
+          value={target}
+          onChange={(option) => changePair("target", option)}
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={openSettings}
+          aria-label={t.settings}
+          className="min-h-11 rounded-full bg-teal-600 px-4 py-2 font-semibold text-white transition hover:bg-teal-700"
+        >
+          ⚙️ {t.settings} · {t.dosageLabels[dosage - 1]}
+        </button>
+        <button
+          type="button"
+          onClick={() => { stopAudio(); onExit(); }}
+          className="min-h-11 rounded-full bg-white px-4 py-2 text-sm font-semibold text-teal-900 ring-1 ring-teal-200 transition hover:bg-teal-100"
+        >
+          {t.mixedExit}
+        </button>
+      </div>
     </div>
   );
 
-  return (
-    <div className="space-y-8">
-      <SettingsSection>{controls}</SettingsSection>
-      {settingsBar}
+  const totalPages = mixed.pages.length;
+  const visiblePages = bookView
+    ? spreadPages(pageIndex, totalPages)
+    : [pageIndex];
+  const atEnd = bookView
+    ? spreadIncludesLast(pageIndex, totalPages)
+    : isLastPage;
 
-      <section
-        aria-label={t.pictureBookAria}
-        className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-amber-100"
-        onTouchStart={(event) => {
-          touchX.current = event.touches[0].clientX;
-        }}
-        onTouchEnd={(event) => {
-          if (touchX.current === null) return;
-          const delta = event.changedTouches[0].clientX - touchX.current;
-          touchX.current = null;
-          if (Math.abs(delta) < 48) return;
-          const forward = isRtlStory(base) ? delta > 0 : delta < 0;
-          goTo(pageIndex + (forward ? 1 : -1));
-        }}
-      >
-        <PageFlip pageKey={pageIndex} rtl={isRtlStory(base)}>
+  /** One page (cover when index is -1): illustration + lines + listen. */
+  function renderPage(index: number, compact: boolean) {
+    const pg = index >= 0 ? mixed.pages[index] : undefined;
+    const pageLines = pg ? composePage(pg, base, target, dosage) : [];
+    const isPlayingThis = speaking && playingPage === index;
+    return (
+      <>
         <div
-          className={`relative aspect-[4/3] w-full bg-amber-50 ${page === undefined ? "cursor-pointer" : ""}`}
-          {...(page === undefined
+          className={`relative aspect-[4/3] w-full bg-amber-50 ${pg === undefined ? "cursor-pointer" : ""}`}
+          {...(pg === undefined
             ? {
                 role: "button",
                 tabIndex: 0,
@@ -669,22 +725,26 @@ export function MixedReader({
             : {})}
         >
           <Image
-            key={page?.image ?? story.coverImage}
-            src={page?.image ?? story.coverImage ?? ""}
+            key={pg?.image ?? story.coverImage}
+            src={pg?.image ?? story.coverImage ?? ""}
             alt={
-              page === undefined
+              pg === undefined
                 ? fill(t.coverAlt, { title: story.titles[questionLang] })
                 : fill(t.pageAlt, {
-                    page: pageIndex + 1,
+                    page: index + 1,
                     title: story.titles[questionLang],
                   })
             }
             fill
-            priority={pageIndex <= 0}
-            sizes="(max-width: 640px) 100vw, 768px"
+            priority={index <= 0}
+            sizes={
+              compact
+                ? "(max-width: 640px) 50vw, 512px"
+                : "(max-width: 640px) 100vw, 768px"
+            }
             className="object-contain"
           />
-          {page === undefined && (
+          {pg === undefined && (
             <span
               aria-hidden="true"
               className="absolute inset-0 flex items-center justify-center"
@@ -696,8 +756,10 @@ export function MixedReader({
           )}
         </div>
 
-        <div className="space-y-5 p-5 pb-2 sm:p-7 sm:pb-2">
-          {page === undefined ? (
+        <div
+          className={`space-y-5 pb-2 ${compact ? "p-3 sm:p-5" : "p-5 sm:p-7"}`}
+        >
+          {pg === undefined ? (
             <div className="space-y-2 text-center">
               <h2
                 dir={isRtlStory(base) ? "rtl" : "ltr"}
@@ -713,25 +775,66 @@ export function MixedReader({
             </div>
           ) : (
             <>
-              <div className="min-h-32 space-y-4">
-                {lines.map((line, i) => renderLine(line, i))}
+              <div className={`${compact ? "min-h-24" : "min-h-32"} space-y-4`}>
+                {pageLines.map((line, i) =>
+                  renderLine(line, i, index, pageLines, compact),
+                )}
               </div>
               <button
                 type="button"
-                onClick={playPage}
+                onClick={() => playPage(index)}
                 aria-label={t.listenPage}
                 className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
-                  speaking
+                  isPlayingThis
                     ? "bg-teal-600 text-white"
                     : "bg-teal-100 text-teal-900 hover:bg-teal-200"
                 }`}
               >
-                {speaking ? t.pause : t.listen}
+                {isPlayingThis ? t.pause : t.listen}
               </button>
             </>
           )}
-
         </div>
+      </>
+    );
+  }
+
+  return (
+    <div className="space-y-8">
+      <SettingsSection>{controls}</SettingsSection>
+      {settingsBar}
+
+      <section
+        aria-label={t.pictureBookAria}
+        className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-amber-100"
+        onTouchStart={(event) => {
+          touchX.current = event.touches[0].clientX;
+        }}
+        onTouchEnd={(event) => {
+          if (touchX.current === null) return;
+          const delta = event.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(delta) < 48) return;
+          const forward = isRtlStory(base) ? delta > 0 : delta < 0;
+          goTo(
+            forward
+              ? nextPageIndex(pageIndex, totalPages, bookView)
+              : prevPageIndex(pageIndex, totalPages, bookView),
+          );
+        }}
+      >
+        <PageFlip
+          key={bookView ? "book" : "single"}
+          pageKey={bookView ? spreadKey(pageIndex) : pageIndex}
+          rtl={isRtlStory(base)}
+        >
+          <BookSpread
+            bookView={bookView}
+            rtl={isRtlStory(base)}
+            pages={visiblePages}
+            activeIndex={pageIndex}
+            renderPage={renderPage}
+          />
         </PageFlip>
         <div className="px-5 pb-5 sm:px-7 sm:pb-7">
           <nav
@@ -740,34 +843,44 @@ export function MixedReader({
           >
             <button
               type="button"
-              onClick={() => goTo(pageIndex - 1)}
+              onClick={() =>
+                goTo(prevPageIndex(pageIndex, totalPages, bookView))
+              }
               disabled={pageIndex === -1}
               className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {uiLang === "he" ? "→" : "←"} {t.prev}
             </button>
             <span className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm" aria-live="polite">
-              {page === undefined
+              {pageIndex === -1
                 ? t.cover
-                : fill(t.pageOf, {
-                    page: pageIndex + 1,
-                    total: mixed.pages.length,
-                  })}
+                : visiblePages.length === 2
+                  ? fill(t.pagesOf, {
+                      from: visiblePages[0] + 1,
+                      to: visiblePages[1] + 1,
+                      total: totalPages,
+                    })
+                  : fill(t.pageOf, {
+                      page: pageIndex + 1,
+                      total: totalPages,
+                    })}
             </span>
             <button
               type="button"
-              onClick={() => goTo(pageIndex + 1)}
-              disabled={isLastPage}
+              onClick={() =>
+                goTo(nextPageIndex(pageIndex, totalPages, bookView))
+              }
+              disabled={atEnd}
               className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {page === undefined ? t.startReading : t.next}{" "}
+              {pageIndex === -1 ? t.startReading : t.next}{" "}
               {uiLang === "he" ? "←" : "→"}
             </button>
           </nav>
         </div>
       </section>
 
-      {isLastPage && (
+      {atEnd && (
         <>
           {wordsLearned}
           {questions}

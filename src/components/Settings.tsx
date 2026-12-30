@@ -16,6 +16,7 @@ import {
 } from "@/components/usePartnerPrefs";
 import { facetOptions, usePartnerBooks } from "@/components/usePartnerBooks";
 import { useHomePrefs } from "@/components/useHomePrefs";
+import { setStoryLang } from "@/components/useStoryLang";
 import {
   resetLearnedPrefs,
   useLearnedPrefs,
@@ -30,6 +31,7 @@ import type {
   SortPref,
 } from "@/lib/partner-ranking";
 import { parseAutoAdvance } from "@/lib/playback";
+import { parseBookView } from "@/lib/book-view";
 import {
   AGE_GROUPS,
   LANGS,
@@ -76,6 +78,32 @@ export function useAutoAdvance(): [boolean, (value: boolean) => void] {
     window.dispatchEvent(new Event(AUTO_ADVANCE_EVENT));
   }
   return [autoAdvance, setAutoAdvance];
+}
+
+const BOOK_VIEW_KEY = "sipurei-dod:book-view";
+const BOOK_VIEW_EVENT = "sipurei-dod:book-view";
+
+function subscribeBookView(onChange: () => void): () => void {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(BOOK_VIEW_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(BOOK_VIEW_EVENT, onChange);
+  };
+}
+
+/** Book view: two pages side by side like an open book. Default OFF. */
+export function useBookView(): [boolean, (value: boolean) => void] {
+  const bookView = useSyncExternalStore(
+    subscribeBookView,
+    () => parseBookView(window.localStorage.getItem(BOOK_VIEW_KEY)),
+    () => false,
+  );
+  function setBookView(value: boolean) {
+    window.localStorage.setItem(BOOK_VIEW_KEY, value ? "1" : "0");
+    window.dispatchEvent(new Event(BOOK_VIEW_EVENT));
+  }
+  return [bookView, setBookView];
 }
 
 interface SettingsValue {
@@ -139,6 +167,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [sheetEl, setSheetEl] = useState<HTMLElement | null>(null);
   const { uiLang, setUiLang, t } = useUiLang();
   const [autoAdvance, setAutoAdvance] = useAutoAdvance();
+  const [bookView, setBookView] = useBookView();
   const [partnerProfile, setPartnerProfile] = usePartnerProfile();
   const [homePrefs, setHomePrefs] = useHomePrefs();
   const [learned, setLearned] = useLearnedPrefs();
@@ -259,6 +288,19 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                   </label>
                   <p className="text-sm text-stone-500">{t.autoAdvanceHint}</p>
                 </div>
+                <div className="space-y-1">
+                  <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                    <span>📖 {t.bookView}</span>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      checked={bookView}
+                      onChange={(event) => setBookView(event.target.checked)}
+                      className="h-6 w-6 shrink-0 accent-amber-500"
+                    />
+                  </label>
+                  <p className="text-sm text-stone-500">{t.bookViewHint}</p>
+                </div>
               </section>
 
 
@@ -286,9 +328,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                   <select
                     aria-label={t.learning}
                     value={homePrefs.target}
-                    onChange={(event) =>
-                      setHomePrefs({ ...homePrefs, target: event.target.value as Lang })
-                    }
+                    onChange={(event) => {
+                      const next = event.target.value as Lang;
+                      setHomePrefs({ ...homePrefs, target: next });
+                      // The reader's story language follows, so the
+                      // sheet and the reader never disagree.
+                      setStoryLang(next);
+                    }}
                     className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
                   >
                     {LANGS.map((lang) => (

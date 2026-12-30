@@ -5,12 +5,25 @@ import { useEffect, useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
 import { MixedReader } from "@/components/reader/MixedReader";
 import { PageFlip } from "@/components/reader/PageFlip";
+import { BookSpread } from "@/components/reader/BookSpread";
+import { LanguageSelect } from "@/components/reader/LanguageSelect";
+import { usePreloadImages } from "@/components/reader/usePreloadImages";
+import {
+  nextPageIndex,
+  prevPageIndex,
+  spreadIncludesLast,
+  spreadKey,
+  spreadPages,
+} from "@/lib/book-view";
 import {
   SettingsSection,
   useAutoAdvance,
+  useBookView,
   useSettings,
 } from "@/components/Settings";
 import { rememberLastRead } from "@/components/useLastRead";
+import { useStoryLang } from "@/components/useStoryLang";
+import { useHomePrefs } from "@/components/useHomePrefs";
 import { trackActivity } from "@/components/useLearnedPrefs";
 import { nextUnitIndex } from "@/lib/playback";
 import { NARRATION } from "@/lib/data/narration";
@@ -64,7 +77,18 @@ function loadAudioUrl(url: string): Promise<string> {
 
 export function Reader({ story, native, target }: ReaderProps) {
   const [mixedMode, setMixedMode] = useState(false);
-  const [lang, setLang] = useState<Lang>(target);
+  // Persisted story language: an explicit switch sticks across
+  // stories/visits instead of the URL default (English) winning.
+  const [lang, setStoryLang] = useStoryLang(target);
+  const [homePrefs, setHomePrefs] = useHomePrefs();
+  function setLang(next: Lang) {
+    stopAudio();
+    setStoryLang(next);
+    // Keep the settings sheet's learning language in sync.
+    if (homePrefs.target !== next) {
+      setHomePrefs({ ...homePrefs, target: next });
+    }
+  }
   // -1 is the cover; 0..pages.length-1 are the illustrated pages.
   const [pageIndex, setPageIndex] = useState(-1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -84,6 +108,17 @@ export function Reader({ story, native, target }: ReaderProps) {
     autoAdvanceRef.current = autoAdvance;
   }, [autoAdvance]);
   const { openSettings } = useSettings();
+  const [bookView] = useBookView();
+  // Load every illustration up front (idle, low priority) so page
+  // turns never wait; sizes match what the reader displays.
+  usePreloadImages(
+    [story.coverImage],
+    "(max-width: 640px) 100vw, 768px",
+  );
+  usePreloadImages(
+    story.pages.map((pg) => pg.image),
+    bookView ? "(max-width: 640px) 50vw, 512px" : "(max-width: 640px) 100vw, 768px",
+  );
 
   useEffect(() => {
     rememberLastRead("own", story.slug);
@@ -103,7 +138,9 @@ export function Reader({ story, native, target }: ReaderProps) {
     if (
       !finishedRef.current &&
       story.pages.length > 0 &&
-      pageIndex === story.pages.length - 1
+      (bookView
+        ? spreadIncludesLast(pageIndex, story.pages.length)
+        : pageIndex === story.pages.length - 1)
     ) {
       finishedRef.current = true;
       trackActivity({
@@ -116,11 +153,9 @@ export function Reader({ story, native, target }: ReaderProps) {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageIndex, story.slug]);
+  }, [pageIndex, story.slug, bookView]);
 
   const isPictureBook = story.pages.length > 0;
-  const page: Page | undefined =
-    pageIndex >= 0 ? story.pages[pageIndex] : undefined;
   const isLastPage = pageIndex === story.pages.length - 1;
 
   function stopAudio() {
@@ -275,46 +310,45 @@ export function Reader({ story, native, target }: ReaderProps) {
     (q) => answers[q.id] === q.correctIndex,
   ).length;
 
+  /** Settings-sheet mirror of the in-reader language selection. */
   const languageSwitcher = (
-    <div className="space-y-2">
-      <p className="text-base font-semibold text-stone-700">
-        📖 {t.storyLanguage}
-      </p>
-      <div
-        role="group"
-        aria-label={t.storyLanguage}
-        className="flex flex-wrap gap-2"
-      >
-      {SWITCHER_LANGS.map((option) => (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={lang === option}
-          onClick={() => { stopAudio(); setLang(option); }}
-          className={`rounded-full px-4 py-2 text-base font-semibold ring-1 transition ${
-            lang === option
-              ? "bg-amber-500 text-white ring-amber-500"
-              : "bg-white text-amber-900 ring-amber-200 hover:bg-amber-100"
-          }`}
-        >
-          {LANG_LABELS[option]}
-        </button>
-        ))}
-      </div>
-    </div>
+    <LanguageSelect
+      label={t.storyLanguage}
+      options={SWITCHER_LANGS.map((option) => ({
+        value: option,
+        label: LANG_LABELS[option],
+      }))}
+      value={lang}
+      onChange={setLang}
+    />
   );
 
-  /** Compact in-flow summary; the settings themselves live in the sheet. */
+  /**
+   * Story-language selection, always visible above the
+   * reader — switching language must never require hunting through
+   * the settings sheet (which mirrors the same state).
+   */
   const settingsBar = (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <button
-        type="button"
-        onClick={openSettings}
-        aria-label={t.settings}
-        className="rounded-full bg-white px-4 py-2 font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
-      >
-        🌐 {LANG_LABELS[lang]}
-      </button>
+    <div className="space-y-2">
+      <LanguageSelect
+        label={t.storyLanguage}
+        options={SWITCHER_LANGS.map((option) => ({
+          value: option,
+          label: LANG_LABELS[option],
+        }))}
+        value={lang}
+        onChange={setLang}
+      />
+      <div className="text-center">
+        <button
+          type="button"
+          onClick={openSettings}
+          aria-label={t.settings}
+          className="min-h-11 rounded-full bg-white px-4 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
+        >
+          ⚙️ {t.settings}
+        </button>
+      </div>
     </div>
   );
 
@@ -469,12 +503,130 @@ export function Reader({ story, native, target }: ReaderProps) {
     );
   }
 
-  const pageText =
-    page === undefined
-      ? undefined
-      : lang === "he" && page.textNikud
-        ? page.textNikud
-        : page.text[lang];
+  const totalPages = story.pages.length;
+  const visiblePages = bookView
+    ? spreadPages(pageIndex, totalPages)
+    : [pageIndex];
+  const atEnd = bookView
+    ? spreadIncludesLast(pageIndex, totalPages)
+    : isLastPage;
+
+  /** One page (cover when index is -1): illustration + text + listen. */
+  function renderPage(index: number, compact: boolean) {
+    const pg: Page | undefined = index >= 0 ? story.pages[index] : undefined;
+    const text =
+      pg === undefined
+        ? undefined
+        : lang === "he" && pg.textNikud
+          ? pg.textNikud
+          : pg.text[lang];
+    const isPlayingThis = playingUnit === index;
+    return (
+      <>
+        <div
+          className={`relative aspect-[4/3] w-full bg-amber-50 ${pg === undefined ? "cursor-pointer" : ""}`}
+          {...(pg === undefined
+            ? {
+                role: "button",
+                tabIndex: 0,
+                "aria-label": t.listen,
+                onClick: () => {
+                  setPageIndex(0);
+                  startUnit(0);
+                },
+                onKeyDown: (event: React.KeyboardEvent) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setPageIndex(0);
+                    startUnit(0);
+                  }
+                },
+              }
+            : {})}
+        >
+          <Image
+            key={pg?.image ?? story.coverImage}
+            src={pg?.image ?? story.coverImage ?? ""}
+            alt={
+              pg === undefined
+                ? fill(t.coverAlt, { title: story.titles[lang] })
+                : fill(t.pageAlt, {
+                    page: index + 1,
+                    title: story.titles[lang],
+                  })
+            }
+            fill
+            priority={index <= 0}
+            sizes={
+              compact
+                ? "(max-width: 640px) 50vw, 512px"
+                : "(max-width: 640px) 100vw, 768px"
+            }
+            className="object-contain"
+          />
+          {pg === undefined && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/90 text-4xl text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105">
+                ▶
+              </span>
+            </span>
+          )}
+        </div>
+
+        <div
+          className={`space-y-4 pb-2 ${compact ? "p-3 sm:p-5" : "p-5 sm:p-7"}`}
+        >
+          {pg === undefined ? (
+            <div className="space-y-2 text-center">
+              <h2
+                dir={isRtl(lang) ? "rtl" : "ltr"}
+                lang={SPEECH_LANG[lang]}
+                className="text-3xl font-extrabold text-stone-800"
+              >
+                {story.titles[lang]}
+              </h2>
+            </div>
+          ) : (
+            <>
+              <p
+                dir={isRtl(lang) ? "rtl" : "ltr"}
+                lang={SPEECH_LANG[lang]}
+                className={`leading-relaxed font-medium text-stone-800 ${
+                  compact
+                    ? "min-h-14 text-base sm:text-xl"
+                    : "min-h-20 text-2xl"
+                } ${isRtl(lang) ? "text-right" : "text-left"}`}
+              >
+                {text !== undefined && renderWords(index, text)}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  if (index !== pageIndex) setPageIndex(index);
+                  speak(index, pg.text[lang]);
+                }}
+                aria-label={t.listenPage}
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
+                  speaking && isPlayingThis
+                    ? "bg-amber-500 text-white"
+                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
+                }`}
+              >
+                {loadingUnit === index
+                  ? t.loading
+                  : speaking && isPlayingThis
+                    ? t.pause
+                    : t.listen}
+              </button>
+            </>
+          )}
+        </div>
+      </>
+    );
+  }
 
   return (
     <div className="space-y-8">
@@ -495,97 +647,25 @@ export function Reader({ story, native, target }: ReaderProps) {
           if (Math.abs(delta) < 48) return;
           // Swipe left = next page in LTR reading; in RTL it is reversed.
           const forward = isRtl(lang) ? delta > 0 : delta < 0;
-          goTo(pageIndex + (forward ? 1 : -1));
+          goTo(
+            forward
+              ? nextPageIndex(pageIndex, totalPages, bookView)
+              : prevPageIndex(pageIndex, totalPages, bookView),
+          );
         }}
       >
-        <PageFlip pageKey={pageIndex} rtl={isRtl(lang)}>
-        <div
-          className={`relative aspect-[4/3] w-full bg-amber-50 ${page === undefined ? "cursor-pointer" : ""}`}
-          {...(page === undefined
-            ? {
-                role: "button",
-                tabIndex: 0,
-                "aria-label": t.listen,
-                onClick: () => {
-                  setPageIndex(0);
-                  startUnit(0);
-                },
-                onKeyDown: (event: React.KeyboardEvent) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    setPageIndex(0);
-                    startUnit(0);
-                  }
-                },
-              }
-            : {})}
+        <PageFlip
+          key={bookView ? "book" : "single"}
+          pageKey={bookView ? spreadKey(pageIndex) : pageIndex}
+          rtl={isRtl(lang)}
         >
-          <Image
-            key={page?.image ?? story.coverImage}
-            src={page?.image ?? story.coverImage ?? ""}
-            alt={
-              page === undefined
-                ? fill(t.coverAlt, { title: story.titles[lang] })
-                : fill(t.pageAlt, {
-                    page: pageIndex + 1,
-                    title: story.titles[lang],
-                  })
-            }
-            fill
-            priority={pageIndex <= 0}
-            sizes="(max-width: 640px) 100vw, 768px"
-            className="object-contain"
+          <BookSpread
+            bookView={bookView}
+            rtl={isRtl(lang)}
+            pages={visiblePages}
+            activeIndex={pageIndex}
+            renderPage={renderPage}
           />
-          {page === undefined && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/90 text-4xl text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105">
-                ▶
-              </span>
-            </span>
-          )}
-        </div>
-
-        <div className="space-y-4 p-5 pb-2 sm:p-7 sm:pb-2">
-          {page === undefined ? (
-            <div className="space-y-2 text-center">
-              <h2
-                dir={isRtl(lang) ? "rtl" : "ltr"}
-                lang={SPEECH_LANG[lang]}
-                className="text-3xl font-extrabold text-stone-800"
-              >
-                {story.titles[lang]}
-              </h2>
-            </div>
-          ) : (
-            <>
-              <p
-                dir={isRtl(lang) ? "rtl" : "ltr"}
-                lang={SPEECH_LANG[lang]}
-                className={`min-h-20 text-2xl leading-relaxed font-medium text-stone-800 ${
-                  isRtl(lang) ? "text-right" : "text-left"
-                }`}
-              >
-                {pageText !== undefined && renderWords(pageIndex, pageText)}
-              </p>
-              <button
-                type="button"
-                onClick={() => speak(pageIndex, page.text[lang])}
-                aria-label={t.listenPage}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
-                  speaking
-                    ? "bg-amber-500 text-white"
-                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
-                }`}
-              >
-                {loadingUnit === pageIndex ? t.loading : speaking ? t.pause : t.listen}
-              </button>
-            </>
-          )}
-
-        </div>
         </PageFlip>
         <div className="px-5 pb-5 sm:px-7 sm:pb-7">
           <nav
@@ -594,34 +674,44 @@ export function Reader({ story, native, target }: ReaderProps) {
           >
             <button
               type="button"
-              onClick={() => goTo(pageIndex - 1)}
+              onClick={() =>
+                goTo(prevPageIndex(pageIndex, totalPages, bookView))
+              }
               disabled={pageIndex === -1}
               className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isRtl(uiLang) ? "→" : "←"} {t.prev}
             </button>
             <span className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm" aria-live="polite">
-              {page === undefined
+              {pageIndex === -1
                 ? t.cover
-                : fill(t.pageOf, {
-                    page: pageIndex + 1,
-                    total: story.pages.length,
-                  })}
+                : visiblePages.length === 2
+                  ? fill(t.pagesOf, {
+                      from: visiblePages[0] + 1,
+                      to: visiblePages[1] + 1,
+                      total: totalPages,
+                    })
+                  : fill(t.pageOf, {
+                      page: pageIndex + 1,
+                      total: totalPages,
+                    })}
             </span>
             <button
               type="button"
-              onClick={() => goTo(pageIndex + 1)}
-              disabled={isLastPage}
+              onClick={() =>
+                goTo(nextPageIndex(pageIndex, totalPages, bookView))
+              }
+              disabled={atEnd}
               className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {page === undefined ? t.startReading : t.next}{" "}
+              {pageIndex === -1 ? t.startReading : t.next}{" "}
               {isRtl(uiLang) ? "←" : "→"}
             </button>
           </nav>
         </div>
       </section>
 
-      {isLastPage && (
+      {atEnd && (
         <>
           {questions}
           {markReadButton}
