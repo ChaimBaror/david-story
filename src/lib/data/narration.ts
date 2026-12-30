@@ -2861,5 +2861,1026 @@ export const NARRATION: Record<string, Partial<Record<Lang, NarrationUnit[]>>> =
     ]
    }
   ]
+ },
+ "noas-red-ball": {
+  "he": [
+   {
+    "audio": "/stories/noas-red-ball/audio/he/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.67,
+     1.43,
+     2.2,
+     2.97,
+     3.73,
+     4.83
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/he/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.83,
+     1.64,
+     2.05,
+     2.97,
+     3.68,
+     4.49
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/he/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.73,
+     1.44,
+     1.79,
+     2.49,
+     3.01,
+     3.72,
+     4.07
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/he/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.8,
+     1.59,
+     1.98,
+     2.86,
+     3.54,
+     4.33,
+     4.72
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/he/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.85,
+     1.68,
+     2.1,
+     2.93,
+     3.55,
+     4.49,
+     4.9
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/he/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.88,
+     1.75,
+     2.51,
+     2.94
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/he/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.5,
+     1.02,
+     1.33,
+     2,
+     2.38,
+     2.76
+    ]
+   }
+  ],
+  "en": [
+   {
+    "audio": "/stories/noas-red-ball/audio/en/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.45,
+     0.9,
+     1.29,
+     1.49,
+     1.81,
+     2.33,
+     2.66,
+     3.05,
+     3.5,
+     3.83
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/en/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.4,
+     0.74,
+     1.14,
+     1.37,
+     1.65,
+     2.05,
+     2.33,
+     2.62,
+     3.07
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/en/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.41,
+     0.76,
+     1.17,
+     1.4,
+     1.7,
+     2.1,
+     2.4,
+     2.69,
+     3.15,
+     3.5
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/en/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.41,
+     0.76,
+     1.17,
+     1.4,
+     1.69,
+     2.16,
+     2.45,
+     2.8,
+     3.26,
+     3.67
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/en/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.68,
+     1.03,
+     1.23,
+     1.79,
+     2.25,
+     2.75,
+     2.96
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/en/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.44,
+     0.83,
+     1.28,
+     1.66,
+     1.92
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/en/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.46,
+     0.87,
+     1.21,
+     1.76,
+     2.24,
+     2.58
+    ]
+   }
+  ],
+  "es": [
+   {
+    "audio": "/stories/noas-red-ball/audio/es/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.49,
+     1.01,
+     1.39,
+     1.76,
+     2.35,
+     2.95,
+     3.25,
+     3.84,
+     4.37,
+     4.59
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/es/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.38,
+     0.91,
+     1.37,
+     1.83,
+     2.09,
+     2.62,
+     2.88,
+     3.27,
+     3.8
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/es/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.87,
+     1.31,
+     1.75,
+     2,
+     2.57,
+     2.82,
+     3.26,
+     3.76,
+     4.13
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/es/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.38,
+     0.91,
+     1.37,
+     1.83,
+     2.09,
+     2.62,
+     2.88,
+     3.28,
+     3.8,
+     4.13
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/es/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.39,
+     0.93,
+     1.4,
+     1.87,
+     2.14,
+     2.81,
+     3.08,
+     3.62,
+     3.89,
+     4.36,
+     4.63
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/es/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.4,
+     0.97,
+     1.54,
+     2.18,
+     2.67
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/es/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.47,
+     1.03,
+     1.31,
+     2.01,
+     2.43,
+     2.92
+    ]
+   }
+  ],
+  "fr": [
+   {
+    "audio": "/stories/noas-red-ball/audio/fr/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.47,
+     0.89,
+     1.3,
+     1.58,
+     2.14,
+     2.76,
+     3.04,
+     3.6,
+     4.09,
+     4.37
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/fr/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.88,
+     1.33,
+     1.9,
+     2.41,
+     2.67,
+     3.05,
+     3.37,
+     3.62,
+     4.07
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/fr/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.35,
+     0.81,
+     1.21,
+     1.73,
+     2.25,
+     2.48,
+     2.89,
+     3.17,
+     3.4,
+     3.75,
+     4.1
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/fr/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.35,
+     0.81,
+     1.21,
+     1.72,
+     2.3,
+     2.52,
+     2.98,
+     3.27,
+     3.5,
+     3.84,
+     4.19
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/fr/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.86,
+     1.29,
+     1.78,
+     2.34,
+     2.77,
+     3.07,
+     3.32,
+     3.57,
+     3.81
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/fr/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.88,
+     1.45,
+     1.7,
+     2.27,
+     2.77
+    ]
+   },
+   {
+    "audio": "/stories/noas-red-ball/audio/fr/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.72,
+     0.92,
+     1.32,
+     1.62,
+     1.87,
+     2.27,
+     2.37,
+     2.77,
+     2.97,
+     3.07
+    ]
+   }
+  ]
+ },
+ "pip-learns-to-fly": {
+  "he": [
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.49,
+     0.96,
+     1.43,
+     1.8,
+     2.36,
+     2.83,
+     3.29,
+     3.94,
+     4.41,
+     4.88,
+     5.62,
+     6.09,
+     6.56
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.59,
+     1.07,
+     1.54,
+     2.11,
+     2.87,
+     3.43,
+     4.19,
+     4.66,
+     5.14,
+     5.8,
+     6.37
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.9,
+     1.39,
+     1.88,
+     2.37,
+     2.86,
+     3.74,
+     4.23,
+     4.81,
+     5.21,
+     5.99,
+     6.48,
+     7.06,
+     7.45
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.66,
+     1.2,
+     1.73,
+     2.38,
+     3.24,
+     4,
+     4.86,
+     5.39
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.62,
+     1.12,
+     1.51,
+     2.31,
+     3.31
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.88,
+     1.36,
+     1.84,
+     2.51,
+     2.99,
+     3.37,
+     4.13,
+     4.71,
+     5.09,
+     5.85,
+     6.33
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.57,
+     0.93,
+     1.38,
+     2.28,
+     2.74,
+     3.46,
+     4,
+     4.45
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/he/page-08.mp3.b64",
+    "starts": [
+     0.12,
+     0.75,
+     1.28,
+     1.8,
+     2.23,
+     2.96,
+     3.49,
+     4.12,
+     4.75,
+     5.38,
+     5.91
+    ]
+   }
+  ],
+  "en": [
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.56,
+     0.93,
+     1.43,
+     1.86,
+     2.05,
+     2.54,
+     2.98,
+     3.41,
+     3.85,
+     4.16,
+     4.6,
+     4.84,
+     5.34,
+     5.65,
+     5.9,
+     6.21,
+     6.71,
+     6.96
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.56,
+     1.26,
+     1.76,
+     2.14,
+     2.65,
+     3.09,
+     3.4,
+     3.78,
+     4.23,
+     4.54,
+     4.86,
+     5.36,
+     5.74,
+     6.06
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.4,
+     0.9,
+     1.4,
+     1.74,
+     2.07,
+     2.35,
+     2.85,
+     3.18,
+     3.52,
+     3.74,
+     4.07,
+     4.63,
+     4.91,
+     5.36,
+     5.58,
+     5.86
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.41,
+     0.7,
+     0.88,
+     1.35,
+     1.7,
+     2.16,
+     2.45,
+     2.75,
+     3.21,
+     3.68,
+     4.03,
+     4.38,
+     4.61
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.45,
+     0.97,
+     1.3,
+     1.82,
+     2.41,
+     2.74
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.36,
+     0.78,
+     1.02,
+     1.38,
+     1.74,
+     2.22,
+     2.52,
+     2.88,
+     3.18,
+     3.6,
+     4.08,
+     4.38,
+     4.86,
+     5.16,
+     5.46
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.36,
+     0.72,
+     1.08,
+     1.38,
+     2.04,
+     2.4,
+     2.7,
+     3.24,
+     3.54,
+     4.08,
+     4.44
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/en/page-08.mp3.b64",
+    "starts": [
+     0.12,
+     0.36,
+     0.66,
+     1.31,
+     1.61,
+     2.21,
+     2.45,
+     2.75,
+     3.23,
+     3.82,
+     4,
+     4.36,
+     4.66,
+     5.2,
+     5.44,
+     5.92,
+     6.21,
+     6.57
+    ]
+   }
+  ],
+  "es": [
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.42,
+     0.8,
+     1.25,
+     1.7,
+     2.22,
+     2.52,
+     3.28,
+     3.95,
+     4.48,
+     4.7,
+     5.08,
+     5.38,
+     6.21,
+     6.96,
+     7.41,
+     7.93,
+     8.46,
+     8.76
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.56,
+     1.3,
+     1.74,
+     2.33,
+     2.99,
+     3.36,
+     3.65,
+     4.68,
+     5.19,
+     5.56,
+     6.15,
+     6.66,
+     7.18,
+     7.4
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.44,
+     0.96,
+     1.22,
+     1.8,
+     2.25,
+     2.57,
+     3.28,
+     3.6,
+     3.92,
+     4.69,
+     5.47,
+     5.79,
+     6.05,
+     6.63,
+     6.89,
+     7.14
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.39,
+     0.73,
+     1.21,
+     1.48,
+     2.02,
+     2.57,
+     2.77,
+     3.04,
+     3.45,
+     3.72,
+     4.4,
+     4.68,
+     4.95,
+     5.36,
+     5.56
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.48,
+     0.99,
+     1.35,
+     2.08,
+     2.66,
+     2.87
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.39,
+     1.15,
+     1.56,
+     2.25,
+     2.66,
+     3.14,
+     3.48,
+     3.89,
+     4.65,
+     4.92,
+     5.61,
+     5.95
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.53,
+     1,
+     1.34,
+     2.01,
+     2.49,
+     2.76,
+     3.3,
+     3.5,
+     3.77,
+     4.11,
+     4.38
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/es/page-08.mp3.b64",
+    "starts": [
+     0.12,
+     0.4,
+     1.3,
+     1.65,
+     2.21,
+     2.48,
+     3.04,
+     3.6,
+     4.15,
+     4.5,
+     4.99,
+     5.54,
+     5.75,
+     6.03
+    ]
+   }
+  ],
+  "fr": [
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-01.mp3.b64",
+    "starts": [
+     0.12,
+     0.46,
+     0.8,
+     1.42,
+     1.89,
+     2.44,
+     2.71,
+     3.19,
+     3.87,
+     4.35,
+     4.83,
+     5.17,
+     5.78,
+     6.54,
+     6.94,
+     7.22,
+     7.7,
+     8.11,
+     8.38
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-02.mp3.b64",
+    "starts": [
+     0.12,
+     0.59,
+     1.13,
+     1.54,
+     2.02,
+     2.49,
+     2.73,
+     2.85,
+     3.67,
+     3.91,
+     4.68,
+     5.1,
+     5.22,
+     5.51,
+     6.16,
+     6.4,
+     6.7,
+     6.93
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-03.mp3.b64",
+    "starts": [
+     0.12,
+     0.37,
+     0.68,
+     1.18,
+     1.48,
+     1.99,
+     2.24,
+     2.7,
+     2.8,
+     3.15,
+     3.45,
+     3.76,
+     3.96,
+     4.06,
+     4.92,
+     5.17,
+     5.63,
+     5.88,
+     6.08
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-04.mp3.b64",
+    "starts": [
+     0.12,
+     0.38,
+     0.9,
+     1.16,
+     1.56,
+     1.95,
+     2.53,
+     2.8,
+     3.06,
+     3.64,
+     3.91,
+     4.49,
+     4.82,
+     5.21,
+     5.41
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-05.mp3.b64",
+    "starts": [
+     0.12,
+     0.41,
+     0.89,
+     1.18,
+     1.71,
+     2.24,
+     2.48,
+     2.89
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-06.mp3.b64",
+    "starts": [
+     0.12,
+     0.75,
+     1,
+     1.68,
+     2.19,
+     2.56,
+     3.12,
+     3.44,
+     3.87,
+     4.69,
+     4.94,
+     5.44,
+     5.75,
+     6.25
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-07.mp3.b64",
+    "starts": [
+     0.12,
+     0.35,
+     0.69,
+     1.26,
+     1.54,
+     2.11,
+     2.68,
+     2.91,
+     3.14,
+     3.71,
+     3.94,
+     4.22,
+     4.45
+    ]
+   },
+   {
+    "audio": "/stories/pip-learns-to-fly/audio/fr/page-08.mp3.b64",
+    "starts": [
+     0.12,
+     0.39,
+     0.94,
+     1.28,
+     1.82,
+     2.09,
+     2.57,
+     2.7,
+     3.38,
+     3.65,
+     4.27,
+     4.67,
+     5.08,
+     5.35,
+     5.97,
+     6.24,
+     6.51
+    ]
+   }
+  ]
  }
 };

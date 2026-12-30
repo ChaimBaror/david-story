@@ -93,6 +93,25 @@ export interface Dict {
   navHome: string;
   navLibrary: string;
   continueReading: string;
+  sourceTitle: string;
+  sourceHint: string;
+  sourceRead: string;
+  sourceCredit: string;
+  sourceHome: string;
+  partnerNewest: string;
+  partnerRecommended: string;
+  partnerAgeQ: string;
+  partnerTopicsQ: string;
+  partnerTimeQ: string;
+  partnerBedtime: string;
+  partnerAdult: string;
+  partnerPrefsTitle: string;
+  partnerReset: string;
+  partnerFavorite: string;
+  partnerNotInterested: string;
+  reasonNew: string;
+  reasonAge: string;
+  partnerCats: Record<string, string>;
   /** Topic/value chips: keyed by the Hebrew term stored in story data. */
   terms: Record<string, string>;
 }
@@ -196,6 +215,32 @@ const he: Dict = {
   navHome: "בית",
   navLibrary: "ספרייה",
   continueReading: "המשך קריאה",
+  sourceTitle: "🤝 בשיתוף עם הסיפור שלי",
+  sourceHint:
+    "סיפורים של דב בר מהאתר המקורי \"הסיפור שלי\" — קוראים אותם שם, באתר שלו. כאן רק קישור, בלי עותק.",
+  sourceRead: "לקריאה באתר המקורי ↗",
+  sourceCredit: "כתיבה ואיור: דב בר · הסיפור שלי (my1story.top)",
+  sourceHome: "לאתר הסיפור שלי ↗",
+  partnerNewest: "✨ הכי חדש בשבילך",
+  partnerRecommended: "💛 מומלץ בשבילך",
+  partnerAgeQ: "בן כמה הילד?",
+  partnerTopicsQ: "מה אוהבים?",
+  partnerTimeQ: "כמה זמן יש?",
+  partnerBedtime: "🌙 לפני שינה",
+  partnerAdult: "מבוגר לומד",
+  partnerPrefsTitle: "העדפות סיפורי שותף",
+  partnerReset: "איפוס העדפות ומשוב",
+  partnerFavorite: "מועדף",
+  partnerNotInterested: "לא מעניין",
+  reasonNew: "✨ חדש",
+  reasonAge: "מתאים לגיל {age}",
+  partnerCats: {
+    animals: "🐰 חיות", bedtime: "🌙 לפני שינה", humor: "😄 מצחיק",
+    adventures: "🧭 הרפתקאות", friendship: "🤝 חברות", nature: "🌿 טבע",
+    values: "💛 ערכים", fables: "🦊 משלים", fantasy: "✨ פנטזיה",
+    educational: "🎓 למידה", judaism: "🕯️ יהדות", family: "👨‍👩‍👧 משפחה",
+    courage: "🦁 אומץ", kindness: "💗 טוב לב", patience: "🐢 סבלנות",
+  },
   terms: {
     שינה: "שינה",
     לילה: "לילה",
@@ -220,6 +265,8 @@ const he: Dict = {
     סבלנות: "סבלנות",
     קהילה: "קהילה",
     זיכרון: "זיכרון",
+    משחק: "משחק",
+    שמחה: "שמחה",
   },
 };
 
@@ -322,6 +369,32 @@ const en: Dict = {
   navHome: "Home",
   navLibrary: "Library",
   continueReading: "Continue",
+  sourceTitle: "🤝 In partnership with My Story",
+  sourceHint:
+    "Stories by Dov Bar from the original site, \"My Story\" — read them there, on his site. This is just a link, with no copy kept here.",
+  sourceRead: "Read on the original site ↗",
+  sourceCredit: "Written and illustrated by Dov Bar · My Story (my1story.top)",
+  sourceHome: "Visit My Story ↗",
+  partnerNewest: "✨ Newest for you",
+  partnerRecommended: "💛 Recommended for you",
+  partnerAgeQ: "How old is your child?",
+  partnerTopicsQ: "What do you like?",
+  partnerTimeQ: "How much time?",
+  partnerBedtime: "🌙 Bedtime",
+  partnerAdult: "Adult learner",
+  partnerPrefsTitle: "Partner story preferences",
+  partnerReset: "Reset preferences & feedback",
+  partnerFavorite: "Favorite",
+  partnerNotInterested: "Not interested",
+  reasonNew: "✨ New",
+  reasonAge: "Fits age {age}",
+  partnerCats: {
+    animals: "🐰 Animals", bedtime: "🌙 Bedtime", humor: "😄 Funny",
+    adventures: "🧭 Adventures", friendship: "🤝 Friendship", nature: "🌿 Nature",
+    values: "💛 Values", fables: "🦊 Fables", fantasy: "✨ Fantasy",
+    educational: "🎓 Learning", judaism: "🕯️ Judaism", family: "👨‍👩‍👧 Family",
+    courage: "🦁 Courage", kindness: "💗 Kindness", patience: "🐢 Patience",
+  },
   terms: {
     שינה: "Sleep",
     לילה: "Night",
@@ -346,6 +419,8 @@ const en: Dict = {
     סבלנות: "Patience",
     קהילה: "Community",
     זיכרון: "Memory",
+    משחק: "Play",
+    שמחה: "Joy",
   },
 };
 
@@ -448,6 +523,32 @@ const es: Dict = {
   navHome: "Inicio",
   navLibrary: "Biblioteca",
   continueReading: "Seguir leyendo",
+  sourceTitle: "🤝 En colaboración con Mi cuento",
+  sourceHint:
+    "Cuentos de Dov Bar del sitio original, \"Mi cuento\": se leen allí, en su sitio. Aquí solo hay un enlace, sin copia.",
+  sourceRead: "Leer en el sitio original ↗",
+  sourceCredit: "Texto e ilustraciones: Dov Bar · Mi cuento (my1story.top)",
+  sourceHome: "Visitar Mi cuento ↗",
+  partnerNewest: "✨ Lo más nuevo para ti",
+  partnerRecommended: "💛 Recomendado para ti",
+  partnerAgeQ: "¿Cuántos años tiene tu hijo/a?",
+  partnerTopicsQ: "¿Qué les gusta?",
+  partnerTimeQ: "¿Cuánto tiempo?",
+  partnerBedtime: "🌙 Antes de dormir",
+  partnerAdult: "Adulto que aprende",
+  partnerPrefsTitle: "Preferencias de cuentos asociados",
+  partnerReset: "Restablecer preferencias",
+  partnerFavorite: "Favorito",
+  partnerNotInterested: "No me interesa",
+  reasonNew: "✨ Nuevo",
+  reasonAge: "Para {age} años",
+  partnerCats: {
+    animals: "🐰 Animales", bedtime: "🌙 Antes de dormir", humor: "😄 Divertido",
+    adventures: "🧭 Aventuras", friendship: "🤝 Amistad", nature: "🌿 Naturaleza",
+    values: "💛 Valores", fables: "🦊 Fábulas", fantasy: "✨ Fantasía",
+    educational: "🎓 Aprendizaje", judaism: "🕯️ Judaísmo", family: "👨‍👩‍👧 Familia",
+    courage: "🦁 Valentía", kindness: "💗 Bondad", patience: "🐢 Paciencia",
+  },
   terms: {
     שינה: "Sueño",
     לילה: "Noche",
@@ -472,6 +573,8 @@ const es: Dict = {
     סבלנות: "Paciencia",
     קהילה: "Comunidad",
     זיכרון: "Memoria",
+    משחק: "Juego",
+    שמחה: "Alegría",
   },
 };
 
@@ -574,6 +677,32 @@ const fr: Dict = {
   navHome: "Accueil",
   navLibrary: "Bibliothèque",
   continueReading: "Continuer",
+  sourceTitle: "🤝 En partenariat avec Mon histoire",
+  sourceHint:
+    "Des histoires de Dov Bar, du site d'origine \"Mon histoire\" — à lire là-bas, sur son site. Ici, juste un lien, sans copie.",
+  sourceRead: "Lire sur le site d'origine ↗",
+  sourceCredit: "Texte et illustrations : Dov Bar · Mon histoire (my1story.top)",
+  sourceHome: "Visiter Mon histoire ↗",
+  partnerNewest: "✨ Les nouveautés pour toi",
+  partnerRecommended: "💛 Recommandé pour toi",
+  partnerAgeQ: "Quel âge a ton enfant ?",
+  partnerTopicsQ: "Qu'est-ce que vous aimez ?",
+  partnerTimeQ: "Combien de temps ?",
+  partnerBedtime: "🌙 Avant de dormir",
+  partnerAdult: "Adulte qui apprend",
+  partnerPrefsTitle: "Préférences des histoires partenaires",
+  partnerReset: "Réinitialiser les préférences",
+  partnerFavorite: "Favori",
+  partnerNotInterested: "Pas intéressé",
+  reasonNew: "✨ Nouveau",
+  reasonAge: "Pour les {age} ans",
+  partnerCats: {
+    animals: "🐰 Animaux", bedtime: "🌙 Avant de dormir", humor: "😄 Drôle",
+    adventures: "🧭 Aventures", friendship: "🤝 Amitié", nature: "🌿 Nature",
+    values: "💛 Valeurs", fables: "🦊 Fables", fantasy: "✨ Fantaisie",
+    educational: "🎓 Apprentissage", judaism: "🕯️ Judaïsme", family: "👨‍👩‍👧 Famille",
+    courage: "🦁 Courage", kindness: "💗 Gentillesse", patience: "🐢 Patience",
+  },
   terms: {
     שינה: "Sommeil",
     לילה: "Nuit",
@@ -598,6 +727,8 @@ const fr: Dict = {
     סבלנות: "Patience",
     קהילה: "Communauté",
     זיכרון: "Mémoire",
+    משחק: "Jeu",
+    שמחה: "Joie",
   },
 };
 
