@@ -5,6 +5,8 @@ import { PartnerImage } from "@/components/PartnerImage";
 import { useEffect, useRef, useState } from "react";
 import { useAutoAdvance } from "@/components/Settings";
 import { usePartnerFeedback } from "@/components/usePartnerPrefs";
+import { rememberLastRead } from "@/components/useLastRead";
+import { trackActivity } from "@/components/useLearnedPrefs";
 import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import type { PartnerBookContent } from "@/lib/partner-book";
@@ -64,6 +66,19 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
   }
 
   useEffect(() => stopAudio, []);
+
+  useEffect(() => {
+    rememberLastRead("partner", book.slug);
+    trackActivity({
+      kind: "open",
+      source: "partner",
+      slug: book.slug,
+      topics: [...book.categories, ...book.themes],
+      ageGroup: book.ages[0],
+      minutes: book.minutes,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [book.slug]);
 
   function playPage(index: number) {
     const target = book.pages[index];
@@ -127,6 +142,14 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     setPageIndex(clamped);
     if (clamped === book.pages.length - 1) {
       setFeedback(applyFeedback(feedback, feedbackBook, "read"));
+      trackActivity({
+        kind: "finish",
+        source: "partner",
+        slug: book.slug,
+        topics: [...book.categories, ...book.themes],
+        ageGroup: book.ages[0],
+        minutes: book.minutes,
+      });
     }
     if (wasSpeaking && clamped >= 0) playPage(clamped);
   }

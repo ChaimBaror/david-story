@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SettingsButton, useSettings } from "@/components/Settings";
+import { lastReadHref, useLastRead } from "@/components/useLastRead";
 import { useUiLang } from "@/lib/i18n/UiLang";
 
 /** Header with the site name and the one settings (⚙️) entry point. */
@@ -36,51 +37,80 @@ export function SiteFooter() {
   );
 }
 
-export const LAST_STORY_KEY = "sipurei-dod:last-story";
-export const LAST_STORY_EVENT = "sipurei-dod:last-story";
-
-function subscribeLastStory(onChange: () => void): () => void {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(LAST_STORY_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(LAST_STORY_EVENT, onChange);
-  };
-}
-
-/** Remember the last opened story so "Continue" in the navbar is real. */
-export function rememberLastStory(slug: string) {
-  window.localStorage.setItem(LAST_STORY_KEY, slug);
-  window.dispatchEvent(new Event(LAST_STORY_EVENT));
-}
-
-function useLastStory(): string | null {
-  return useSyncExternalStore(
-    subscribeLastStory,
-    () => window.localStorage.getItem(LAST_STORY_KEY),
-    () => null,
-  );
-}
-
 /**
  * Mobile bottom navigation bar (hidden from md up, where the header is
- * enough). Fixed flush to the bottom edge; safe-area padding applies
- * only in standalone display mode (see .safe-bottom in globals.css —
- * in a Chrome tab the inset double-counts and left a white gap).
- * Solid background + own compositor layer so it doesn't lag/jump when
- * the Android browser chrome shows/hides during scroll. Page content
- * gets constant bottom padding in the layout/footer.
+ * enough). Every tab is a real button with explicit behavior — plain
+ * <Link href="/"> / "/#library" taps did nothing visible when already
+ * on the home page, which read as "the navbar doesn't work":
+ *  - בית: home; already home → smooth-scroll to the top.
+ *  - ספרייה: home + scroll to the library section (from anywhere).
+ *  - המשך קריאה: resume the last opened story, ours or partner;
+ *    none yet → the library.
+ *  - הגדרות: opens the settings sheet.
+ * Fixed flush to the bottom edge; safe-area padding applies only in
+ * standalone display mode (see .safe-bottom in globals.css). Solid
+ * background + own compositor layer so it doesn't lag/jump when the
+ * Android browser chrome shows/hides during scroll.
  */
 export function MobileNav() {
   const { t } = useUiLang();
-  const { openSettings } = useSettings();
+  const { open, openSettings } = useSettings();
   const pathname = usePathname();
-  const lastStory = useLastStory();
-  const onStory = pathname?.startsWith("/story/") ?? false;
+  const router = useRouter();
+  const lastRead = useLastRead();
+  const [hash, setHash] = useState("");
+
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
+
+  const onHome = pathname === "/";
+  const onStory =
+    (pathname?.startsWith("/story/") ?? false) ||
+    (pathname?.startsWith("/partner/") ?? false);
+  const libraryActive = onHome && hash === "#library";
+
+  function goHome() {
+    if (onHome) {
+      window.history.replaceState(null, "", "/");
+      setHash("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push("/");
+    }
+  }
+
+  function goLibrary() {
+    if (onHome) {
+      window.history.replaceState(null, "", "/#library");
+      setHash("#library");
+      document
+        .getElementById("library")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      router.push("/#library");
+    }
+  }
+
+  function goContinue() {
+    if (!lastRead) {
+      goLibrary();
+      return;
+    }
+    const href = lastReadHref(lastRead);
+    if (pathname === href) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push(href);
+    }
+  }
 
   const itemClass = (active: boolean) =>
-    `flex min-w-0 flex-1 flex-col items-center gap-0.5 px-1 py-2 text-xs font-semibold transition ${
-      active ? "text-amber-700" : "text-stone-500 hover:text-amber-700"
+    `flex min-h-14 min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 px-1 py-2 text-xs font-semibold transition ${
+      active ? "text-amber-700" : "text-stone-500 active:text-amber-700"
     }`;
 
   return (
@@ -89,23 +119,40 @@ export function MobileNav() {
       className="safe-bottom fixed inset-x-0 bottom-0 z-40 [transform:translateZ(0)] border-t border-amber-100 bg-white will-change-transform md:hidden"
     >
       <div className="mx-auto flex max-w-md items-stretch">
-        <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={itemClass(pathname === "/")}>
+        <button
+          type="button"
+          onClick={goHome}
+          aria-current={onHome && !libraryActive ? "page" : undefined}
+          className={itemClass(onHome && !libraryActive)}
+        >
           <span aria-hidden="true" className="text-xl leading-none">🏠</span>
           {t.navHome}
-        </Link>
-        <Link href="/#library" className={itemClass(false)}>
+        </button>
+        <button
+          type="button"
+          onClick={goLibrary}
+          aria-current={libraryActive ? "page" : undefined}
+          className={itemClass(libraryActive)}
+        >
           <span aria-hidden="true" className="text-xl leading-none">📚</span>
           {t.navLibrary}
-        </Link>
-        <Link
-          href={lastStory ? `/story/${lastStory}` : "/#library"}
+        </button>
+        <button
+          type="button"
+          onClick={goContinue}
           aria-current={onStory ? "page" : undefined}
           className={itemClass(onStory)}
         >
           <span aria-hidden="true" className="text-xl leading-none">📖</span>
           {t.continueReading}
-        </Link>
-        <button type="button" onClick={openSettings} className={itemClass(false)}>
+        </button>
+        <button
+          type="button"
+          onClick={openSettings}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          className={itemClass(open)}
+        >
           <span aria-hidden="true" className="text-xl leading-none">⚙️</span>
           {t.settings}
         </button>

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { PartnerImage } from "@/components/PartnerImage";
 import { useMemo, useState } from "react";
+import { trackActivity, useLearnedPrefs } from "@/components/useLearnedPrefs";
 import { usePartnerBooks } from "@/components/usePartnerBooks";
-import { STORIES } from "@/lib/data/stories";
 import {
   usePartnerFeedback,
   usePartnerProfile,
@@ -13,9 +13,7 @@ import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import {
   applyFeedback,
-  normalizeSearch,
   rankPartnerBooks,
-  searchPartnerBooks,
   type PartnerBook,
   type RankedBook,
   type Reason,
@@ -71,32 +69,28 @@ function PartnerCover({ book }: { book: PartnerBook }) {
 }
 
 export function PartnerSection() {
-  const { t, uiLang } = useUiLang();
+  const { t } = useUiLang();
   const [profile] = usePartnerProfile();
   const [feedback, setFeedback] = usePartnerFeedback();
+  const [learned] = useLearnedPrefs();
   const books = usePartnerBooks();
-  const [query, setQuery] = useState("");
 
   const [now] = useState(() => Date.now());
   const rails = useMemo(
-    () => rankPartnerBooks(books, profile, feedback, now, 6),
-    [books, profile, feedback, now],
+    () => rankPartnerBooks(books, profile, feedback, now, 6, learned),
+    [books, profile, feedback, now, learned],
   );
 
-  const partnerResults = useMemo(
-    () => searchPartnerBooks(books, query, 6),
-    [books, query],
-  );
-  const ownResults = useMemo(() => {
-    const q = normalizeSearch(query);
-    if (q.length < 2) return [];
-    return STORIES.filter((story) =>
-      Object.values(story.titles).some((title) =>
-        normalizeSearch(title).includes(q),
-      ),
-    ).slice(0, 4);
-  }, [query]);
-  const searching = normalizeSearch(query).length >= 2;
+  function track(book: PartnerBook, kind: "open" | "favorite" | "notInterested") {
+    trackActivity({
+      kind,
+      source: "partner",
+      slug: book.slug,
+      topics: [...book.categories, ...book.themes],
+      ageGroup: book.ages[0],
+      minutes: book.minutes,
+    });
+  }
 
   function reasonLabel(reason: Reason): string {
     switch (reason.kind) {
@@ -112,6 +106,10 @@ export function PartnerSection() {
         return t.partnerBedtime;
       case "favorite":
         return `❤️ ${t.partnerFavorite}`;
+      case "learned":
+        return fill(t.reasonLearned, {
+          topic: t.partnerCats[reason.topic] ?? reason.topic,
+        });
     }
   }
 
@@ -154,7 +152,10 @@ export function PartnerSection() {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Link
               href={`/partner/${book.slug}`}
-              onClick={() => setFeedback(applyFeedback(feedback, book, "read"))}
+              onClick={() => {
+                setFeedback(applyFeedback(feedback, book, "read"));
+                track(book, "open");
+              }}
               className="rounded-full bg-amber-500 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-amber-600"
             >
               {t.partnerReadHere}
@@ -172,7 +173,10 @@ export function PartnerSection() {
               aria-label={t.partnerFavorite}
               title={t.partnerFavorite}
               aria-pressed={isFavorite}
-              onClick={() => setFeedback(applyFeedback(feedback, book, "favorite"))}
+              onClick={() => {
+                setFeedback(applyFeedback(feedback, book, "favorite"));
+                track(book, "favorite");
+              }}
               className={`rounded-full px-2.5 py-1.5 text-sm ring-1 transition ${
                 isFavorite
                   ? "bg-rose-100 ring-rose-300"
@@ -185,9 +189,10 @@ export function PartnerSection() {
               type="button"
               aria-label={t.partnerNotInterested}
               title={t.partnerNotInterested}
-              onClick={() =>
-                setFeedback(applyFeedback(feedback, book, "notInterested"))
-              }
+              onClick={() => {
+                setFeedback(applyFeedback(feedback, book, "notInterested"));
+                track(book, "notInterested");
+              }}
               className="rounded-full bg-white px-2.5 py-1.5 text-sm text-stone-500 ring-1 ring-amber-200 transition hover:bg-amber-100"
             >
               ✕
@@ -200,54 +205,6 @@ export function PartnerSection() {
 
   return (
     <div className="space-y-8">
-      <div className="relative max-w-sm">
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t.searchPlaceholder}
-          aria-label={t.searchPlaceholder}
-          className="w-full rounded-full border border-amber-200 bg-white px-4 py-2 text-sm text-stone-800 shadow-sm outline-none placeholder:text-stone-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-200"
-        />
-        {searching && (
-          <div className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-amber-100">
-            {partnerResults.length === 0 && ownResults.length === 0 ? (
-              <p className="px-4 py-3 text-sm text-stone-500">{t.searchNoResults}</p>
-            ) : (
-              <ul className="max-h-80 overflow-y-auto py-1">
-                {ownResults.map((story) => (
-                  <li key={story.slug}>
-                    <Link
-                      href={`/story/${story.slug}`}
-                      className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
-                    >
-                      <span aria-hidden="true">📚</span>
-                      <span className="min-w-0 truncate">{story.titles[uiLang]}</span>
-                    </Link>
-                  </li>
-                ))}
-                {partnerResults.map((book) => (
-                  <li key={book.slug}>
-                    <Link
-                      href={`/partner/${book.slug}`}
-                      onClick={() =>
-                        setFeedback(applyFeedback(feedback, book, "read"))
-                      }
-                      className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
-                    >
-                      <span aria-hidden="true">🤝</span>
-                      <span dir="rtl" lang="he-IL" className="min-w-0 truncate">
-                        {book.title}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </div>
-
       {rails.newestForYou.length === 0 && rails.recommended.length === 0 && (
         <p className="rounded-2xl bg-white p-6 text-stone-500 ring-1 ring-amber-100">
           {t.partnerNoResults}

@@ -9,7 +9,8 @@ import {
   useAutoAdvance,
   useSettings,
 } from "@/components/Settings";
-import { rememberLastStory } from "@/components/SiteChrome";
+import { rememberLastRead } from "@/components/useLastRead";
+import { trackActivity } from "@/components/useLearnedPrefs";
 import { nextUnitIndex } from "@/lib/playback";
 import { NARRATION } from "@/lib/data/narration";
 import { MIXED_STORIES, type StoryLang } from "@/lib/mixed/core";
@@ -84,8 +85,37 @@ export function Reader({ story, native, target }: ReaderProps) {
   const { openSettings } = useSettings();
 
   useEffect(() => {
-    rememberLastStory(story.slug);
+    rememberLastRead("own", story.slug);
+    trackActivity({
+      kind: "open",
+      source: "own",
+      slug: story.slug,
+      topics: [...story.topics, ...story.values],
+      ageGroup: story.ageGroup,
+      minutes: story.minutes,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [story.slug]);
+
+  const finishedRef = useRef(false);
+  useEffect(() => {
+    if (
+      !finishedRef.current &&
+      story.pages.length > 0 &&
+      pageIndex === story.pages.length - 1
+    ) {
+      finishedRef.current = true;
+      trackActivity({
+        kind: "finish",
+        source: "own",
+        slug: story.slug,
+        topics: [...story.topics, ...story.values],
+        ageGroup: story.ageGroup,
+        minutes: story.minutes,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageIndex, story.slug]);
 
   const isPictureBook = story.pages.length > 0;
   const page: Page | undefined =

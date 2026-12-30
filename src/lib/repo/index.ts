@@ -30,7 +30,8 @@ export interface StoryRepository {
   values(): string[];
 }
 
-function matches(story: Story, filter: StoryFilter): boolean {
+/** Shared by the server list and client-side settings filtering. */
+export function matchesStoryFilter(story: Story, filter: StoryFilter): boolean {
   if (filter.level && story.level !== filter.level) return false;
   if (
     filter.audience &&
@@ -55,7 +56,7 @@ class LocalStoryRepository implements StoryRepository {
   }
 
   list(filter: StoryFilter = {}): Story[] {
-    return this.stories.filter((story) => matches(story, filter));
+    return this.stories.filter((story) => matchesStoryFilter(story, filter));
   }
 
   getBySlug(slug: string): Story | undefined {

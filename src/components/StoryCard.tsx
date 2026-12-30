@@ -12,9 +12,11 @@ interface StoryCardProps {
   story: Story;
   native: Lang;
   target: Lang;
+  /** "Because you read …" chip from learned preferences. */
+  learnedReason?: string;
 }
 
-export function StoryCard({ story, native, target }: StoryCardProps) {
+export function StoryCard({ story, native, target, learnedReason }: StoryCardProps) {
   const isRead = useReadStatus(story.slug);
   const { t } = useUiLang();
   return (
@@ -69,6 +71,11 @@ export function StoryCard({ story, native, target }: StoryCardProps) {
         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
           {fill(t.minutes, { minutes: story.minutes })}
         </span>
+        {learnedReason && (
+          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-rose-800">
+            {learnedReason}
+          </span>
+        )}
         {story.topics.map((topic) => (
           <span
             key={topic}

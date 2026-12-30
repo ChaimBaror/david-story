@@ -131,6 +131,13 @@ export interface Dict {
   searchNoResults: string;
   reasonNew: string;
   reasonAge: string;
+  storyFiltersTitle: string;
+  learnedTitle: string;
+  learnedHint: string;
+  learnedPause: string;
+  learnedReset: string;
+  learnedTop: string;
+  reasonLearned: string;
   partnerCats: Record<string, string>;
   /** Topic/value chips: keyed by the Hebrew term stored in story data. */
   terms: Record<string, string>;
@@ -274,6 +281,13 @@ const he: Dict = {
   searchPlaceholder: "🔎 חיפוש סיפור…",
   searchNoResults: "לא נמצא סיפור כזה",  reasonNew: "✨ חדש",
   reasonAge: "מתאים לגיל {age}",
+  storyFiltersTitle: "סינון סיפורים",
+  learnedTitle: "העדפות שנלמדו מהקריאה",
+  learnedHint: "האפליקציה לומדת מהסיפורים שאתם פותחים ומסיימים כדי להמליץ טוב יותר. הכול נשמר רק במכשיר הזה.",
+  learnedPause: "השהה למידה מהקריאה",
+  learnedReset: "אפס העדפות שנלמדו",
+  learnedTop: "למדנו שאתם אוהבים:",
+  reasonLearned: "💛 כי קראתם {topic}",
   partnerCats: {
     animals: "🐰 חיות", bedtime: "🌙 לפני שינה", humor: "😄 מצחיק",
     adventures: "🧭 הרפתקאות", friendship: "🤝 חברות", nature: "🌿 טבע",
@@ -452,6 +466,13 @@ const en: Dict = {
   searchPlaceholder: "🔎 Search a story…",
   searchNoResults: "No such story found",  reasonNew: "✨ New",
   reasonAge: "Fits age {age}",
+  storyFiltersTitle: "Story filters",
+  learnedTitle: "Preferences learned from reading",
+  learnedHint: "The app learns from the stories you open and finish to recommend better. Everything stays on this device only.",
+  learnedPause: "Pause learning from reading",
+  learnedReset: "Reset learned preferences",
+  learnedTop: "We learned you like:",
+  reasonLearned: "💛 Because you read {topic}",
   partnerCats: {
     animals: "🐰 Animals", bedtime: "🌙 Bedtime", humor: "😄 Funny",
     adventures: "🧭 Adventures", friendship: "🤝 Friendship", nature: "🌿 Nature",
@@ -630,6 +651,13 @@ const es: Dict = {
   searchPlaceholder: "🔎 Buscar un cuento…",
   searchNoResults: "No se encontró ese cuento",  reasonNew: "✨ Nuevo",
   reasonAge: "Para {age} años",
+  storyFiltersTitle: "Filtros de cuentos",
+  learnedTitle: "Preferencias aprendidas de la lectura",
+  learnedHint: "La app aprende de los cuentos que abres y terminas para recomendar mejor. Todo se guarda solo en este dispositivo.",
+  learnedPause: "Pausar el aprendizaje de la lectura",
+  learnedReset: "Restablecer preferencias aprendidas",
+  learnedTop: "Aprendimos que te gusta:",
+  reasonLearned: "💛 Porque leíste {topic}",
   partnerCats: {
     animals: "🐰 Animales", bedtime: "🌙 Antes de dormir", humor: "😄 Divertido",
     adventures: "🧭 Aventuras", friendship: "🤝 Amistad", nature: "🌿 Naturaleza",
@@ -809,6 +837,13 @@ const fr: Dict = {
   searchNoResults: "Histoire introuvable",
   reasonNew: "✨ Nouveau",
   reasonAge: "Pour les {age} ans",
+  storyFiltersTitle: "Filtres d'histoires",
+  learnedTitle: "Préférences apprises de la lecture",
+  learnedHint: "L'app apprend des histoires que vous ouvrez et terminez pour mieux recommander. Tout reste sur cet appareil uniquement.",
+  learnedPause: "Mettre l'apprentissage en pause",
+  learnedReset: "Réinitialiser les préférences apprises",
+  learnedTop: "Nous avons appris que vous aimez :",
+  reasonLearned: "💛 Parce que vous avez lu {topic}",
   partnerCats: {
     animals: "🐰 Animaux", bedtime: "🌙 Avant de dormir", humor: "😄 Drôle",
     adventures: "🧭 Aventures", friendship: "🤝 Amitié", nature: "🌿 Nature",

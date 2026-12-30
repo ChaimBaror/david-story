@@ -15,15 +15,31 @@ import {
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
 import { facetOptions, usePartnerBooks } from "@/components/usePartnerBooks";
+import { useHomePrefs } from "@/components/useHomePrefs";
+import {
+  resetLearnedPrefs,
+  useLearnedPrefs,
+} from "@/components/useLearnedPrefs";
+import { STORIES } from "@/lib/data/stories";
 import { useUiLang } from "@/lib/i18n/UiLang";
-import { fill } from "@/lib/i18n/dict";
+import { fill, term } from "@/lib/i18n/dict";
+import { topLearnedTopics } from "@/lib/preference-learning";
 import type {
   AgePref,
   LanguagePref,
   SortPref,
 } from "@/lib/partner-ranking";
 import { parseAutoAdvance } from "@/lib/playback";
-import { LANGS, LANG_LABELS, type Lang } from "@/lib/types";
+import {
+  AGE_GROUPS,
+  LANGS,
+  LANG_LABELS,
+  LEVELS,
+  type AgeGroup,
+  type Audience,
+  type Lang,
+  type Level,
+} from "@/lib/types";
 
 /**
  * All settings in one place, under one ⚙️ icon.
@@ -124,6 +140,32 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const { uiLang, setUiLang, t } = useUiLang();
   const [autoAdvance, setAutoAdvance] = useAutoAdvance();
   const [partnerProfile, setPartnerProfile] = usePartnerProfile();
+  const [homePrefs, setHomePrefs] = useHomePrefs();
+  const [learned, setLearned] = useLearnedPrefs();
+  const ownTopics = [...new Set(STORIES.flatMap((story) => story.topics ?? []))];
+  const ownValues = [...new Set(STORIES.flatMap((story) => story.values ?? []))];
+  // One age control and one time control drive both our library filter
+  // and the partner ranking (no duplicates in the sheet).
+  const ageValue =
+    homePrefs.ageGroup ??
+    (partnerProfile.age === "adult" ? "18+" : (partnerProfile.age ?? ""));
+  function setAge(value: string) {
+    setHomePrefs({
+      ...homePrefs,
+      ageGroup: value ? (value as AgeGroup) : undefined,
+    });
+    const partnerAge: AgePref | undefined =
+      value === "" ? undefined
+      : value === "18+" ? "adult"
+      : value === "11-17" ? "6-10"
+      : (value as AgePref);
+    setPartnerProfile({ ...partnerProfile, age: partnerAge });
+  }
+  const minutesValue = homePrefs.maxMinutes ?? partnerProfile.maxMinutes;
+  function setMinutes(minutes: number | undefined) {
+    setHomePrefs({ ...homePrefs, maxMinutes: minutes });
+    setPartnerProfile({ ...partnerProfile, maxMinutes: minutes });
+  }
   const partnerBooks = usePartnerBooks(open);
   const categoryOptions = facetOptions(partnerBooks, "categories");
   const themeOptions = facetOptions(partnerBooks, "themes");
@@ -219,29 +261,170 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                 </div>
               </section>
 
+
               <section className="mt-5 space-y-4 border-t border-amber-100 pt-5">
                 <h3 className="text-sm font-bold tracking-wide text-stone-500 uppercase">
-                  🤝 {t.partnerPrefsTitle}
+                  📚 {t.storyFiltersTitle}
                 </h3>
                 <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
-                  <span>{t.partnerAgeQ}</span>
+                  <span>{t.nativeLanguage}</span>
                   <select
-                    aria-label={t.partnerAgeQ}
-                    value={partnerProfile.age ?? "3-5"}
+                    aria-label={t.nativeLanguage}
+                    value={homePrefs.native}
                     onChange={(event) =>
-                      setPartnerProfile({
-                        ...partnerProfile,
-                        age: event.target.value as AgePref,
+                      setHomePrefs({ ...homePrefs, native: event.target.value as Lang })
+                    }
+                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                  >
+                    {LANGS.map((lang) => (
+                      <option key={lang} value={lang}>{LANG_LABELS[lang]}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.learning}</span>
+                  <select
+                    aria-label={t.learning}
+                    value={homePrefs.target}
+                    onChange={(event) =>
+                      setHomePrefs({ ...homePrefs, target: event.target.value as Lang })
+                    }
+                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                  >
+                    {LANGS.map((lang) => (
+                      <option key={lang} value={lang}>{LANG_LABELS[lang]}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.level}</span>
+                  <select
+                    aria-label={t.level}
+                    value={homePrefs.level ?? ""}
+                    onChange={(event) =>
+                      setHomePrefs({
+                        ...homePrefs,
+                        level: event.target.value ? (event.target.value as Level) : undefined,
                       })
                     }
                     className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
                   >
-                    <option value="0-2">0–2</option>
-                    <option value="3-5">3–5</option>
-                    <option value="6-10">6–10</option>
-                    <option value="adult">{t.partnerAdult}</option>
+                    <option value="">{t.allLevels}</option>
+                    {LEVELS.map((level) => (
+                      <option key={level} value={level}>{level}</option>
+                    ))}
                   </select>
                 </label>
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.audience}</span>
+                  <select
+                    aria-label={t.audience}
+                    value={homePrefs.audience ?? ""}
+                    onChange={(event) =>
+                      setHomePrefs({
+                        ...homePrefs,
+                        audience: event.target.value
+                          ? (event.target.value as Audience)
+                          : undefined,
+                      })
+                    }
+                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                  >
+                    <option value="">{t.everyone}</option>
+                    <option value="kids">{t.audienceLabels.kids}</option>
+                    <option value="adults">{t.audienceLabels.adults}</option>
+                  </select>
+                </label>
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.age}</span>
+                  <select
+                    aria-label={t.age}
+                    value={ageValue}
+                    onChange={(event) => setAge(event.target.value)}
+                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                  >
+                    <option value="">{t.allAges}</option>
+                    {AGE_GROUPS.map((group) => (
+                      <option key={group} value={group}>{t.ageGroups[group]}</option>
+                    ))}
+                  </select>
+                </label>
+                <div className="space-y-2">
+                  <p className="text-base font-semibold text-stone-700">{t.readingTime}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[2, 5, 10, 15, 20].map((minutes) => (
+                      <button
+                        key={minutes}
+                        type="button"
+                        aria-pressed={minutesValue === minutes}
+                        onClick={() => setMinutes(minutes)}
+                        className={chipClass(minutesValue === minutes)}
+                      >
+                        {fill(t.upToMinutes, { minutes })}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      aria-pressed={!minutesValue}
+                      onClick={() => setMinutes(undefined)}
+                      className={chipClass(!minutesValue)}
+                    >
+                      {t.anyTime}
+                    </button>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-base font-semibold text-stone-700">{t.topicsAndTalk}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ownTopics.map((topic) => (
+                      <button
+                        key={topic}
+                        type="button"
+                        aria-pressed={homePrefs.topic === topic}
+                        onClick={() =>
+                          setHomePrefs({
+                            ...homePrefs,
+                            topic: homePrefs.topic === topic ? undefined : topic,
+                          })
+                        }
+                        className={chipClass(homePrefs.topic === topic)}
+                      >
+                        {term(t, topic)}
+                      </button>
+                    ))}
+                    {ownValues.map((value) => (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={homePrefs.value === value}
+                        onClick={() =>
+                          setHomePrefs({
+                            ...homePrefs,
+                            value: homePrefs.value === value ? undefined : value,
+                          })
+                        }
+                        className={chipClass(homePrefs.value === value)}
+                      >
+                        💬 {term(t, value)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHomePrefs({ native: homePrefs.native, target: homePrefs.target })
+                  }
+                  className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
+                >
+                  {t.clearFilters}
+                </button>
+              </section>
+
+              <section className="mt-5 space-y-4 border-t border-amber-100 pt-5">
+                <h3 className="text-sm font-bold tracking-wide text-stone-500 uppercase">
+                  🤝 {t.partnerPrefsTitle}
+                </h3>
                 <div className="space-y-2">
                   <p className="text-base font-semibold text-stone-700">
                     {t.partnerCategoriesQ}
@@ -296,36 +479,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                         </button>
                       );
                     })}
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <p className="text-base font-semibold text-stone-700">
-                    {t.partnerTimeQ}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[2, 5, 10].map((minutes) => (
-                      <button
-                        key={minutes}
-                        type="button"
-                        aria-pressed={partnerProfile.maxMinutes === minutes}
-                        onClick={() =>
-                          setPartnerProfile({ ...partnerProfile, maxMinutes: minutes })
-                        }
-                        className={chipClass(partnerProfile.maxMinutes === minutes)}
-                      >
-                        {fill(t.upToMinutes, { minutes })}
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      aria-pressed={!partnerProfile.maxMinutes}
-                      onClick={() =>
-                        setPartnerProfile({ ...partnerProfile, maxMinutes: undefined })
-                      }
-                      className={chipClass(!partnerProfile.maxMinutes)}
-                    >
-                      {t.anyTime}
-                    </button>
                   </div>
                 </div>
                 <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
@@ -397,6 +550,46 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                   className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
                 >
                   {t.partnerReset}
+                </button>
+              </section>
+
+
+              <section className="mt-5 space-y-4 border-t border-amber-100 pt-5">
+                <h3 className="text-sm font-bold tracking-wide text-stone-500 uppercase">
+                  💛 {t.learnedTitle}
+                </h3>
+                <p className="text-sm text-stone-500">{t.learnedHint}</p>
+                {topLearnedTopics(learned).length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-sm">
+                    <span className="font-semibold text-stone-700">{t.learnedTop}</span>
+                    {topLearnedTopics(learned).map(({ topic }) => (
+                      <span
+                        key={topic}
+                        className="rounded-full bg-rose-50 px-2.5 py-0.5 font-medium text-rose-800 ring-1 ring-rose-100"
+                      >
+                        {t.partnerCats[topic] ?? term(t, topic)}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.learnedPause}</span>
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={learned.paused}
+                    onChange={(event) =>
+                      setLearned({ ...learned, paused: event.target.checked })
+                    }
+                    className="h-6 w-6 shrink-0 accent-amber-500"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={resetLearnedPrefs}
+                  className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
+                >
+                  {t.learnedReset}
                 </button>
               </section>
 

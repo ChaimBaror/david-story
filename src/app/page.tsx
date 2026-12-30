@@ -1,6 +1,7 @@
 import { HomeClient } from "@/components/HomeClient";
+import type { HomePrefs } from "@/components/useHomePrefs";
 import { parseLang } from "@/lib/lang-params";
-import { getRepo, type StoryFilter } from "@/lib/repo";
+import { getRepo } from "@/lib/repo";
 import {
   AGE_GROUPS,
   LEVELS,
@@ -22,17 +23,15 @@ export default async function HomePage({
   searchParams: Promise<SearchParams>;
 }) {
   const params = await searchParams;
-  const native = parseLang(params.native, "he");
-  const target = parseLang(params.target, "en");
-
+  // URL params only seed the first visit / shared links; after that the
+  // settings sheet (localStorage) is in charge of filtering.
   const level = one(params, "level");
   const audience = one(params, "audience");
   const ageGroup = one(params, "ageGroup");
   const maxMinutes = one(params, "maxMinutes");
-  const topic = one(params, "topic");
-  const value = one(params, "value");
-
-  const filter: StoryFilter = {
+  const initialPrefs: HomePrefs = {
+    native: parseLang(params.native, "he"),
+    target: parseLang(params.target, "en"),
     level: (LEVELS as readonly string[]).includes(level ?? "")
       ? (level as Level)
       : undefined,
@@ -43,24 +42,16 @@ export default async function HomePage({
       ? (ageGroup as AgeGroup)
       : undefined,
     maxMinutes: maxMinutes ? Number(maxMinutes) : undefined,
-    topic,
-    value,
+    topic: one(params, "topic"),
+    value: one(params, "value"),
   };
 
   const repo = getRepo();
-
   return (
     <HomeClient
-      stories={repo.list(filter)}
+      stories={repo.list()}
       featured={repo.featured()}
-      topics={repo.topics()}
-      values={repo.values()}
-      native={native}
-      target={target}
-      level={level}
-      audience={audience}
-      ageGroup={ageGroup}
-      maxMinutes={maxMinutes}
+      initialPrefs={initialPrefs}
     />
   );
 }

@@ -7,6 +7,11 @@
  * read there. Nothing here copies story content.
  */
 
+import {
+  learnedBoost,
+  type LearnedPrefs,
+} from "./preference-learning";
+
 export interface PartnerBook {
   slug: string;
   title: string;
@@ -98,7 +103,9 @@ export type Reason =
   | { kind: "minutes"; minutes: number }
   | { kind: "topic"; topic: string }
   | { kind: "bedtime" }
-  | { kind: "favorite" };
+  | { kind: "favorite" }
+  /** Learned from reading habits: "because you read animal stories". */
+  | { kind: "learned"; topic: string };
 
 export interface RankedBook {
   book: PartnerBook;
@@ -189,14 +196,24 @@ export function scoreBook(
   profile: PreferenceProfile,
   feedback: Feedback,
   now: number,
+  learned?: LearnedPrefs,
 ): RankedBook {
   const recency = recencyScore(book.publishedAt, now);
   const age = ageFit(book, profile.age);
+  const learnedResult = learned
+    ? learnedBoost(learned, {
+        topics: [...book.categories, ...book.themes],
+        ageGroup: book.ages[0],
+        minutes: book.minutes,
+        hour: new Date(now).getHours(),
+      })
+    : { factor: 1, reasonTopic: undefined };
   const match =
     age.fit *
     topicFit(book, profile, feedback) *
     minutesFit(book, profile) *
-    bedtimeFit(book, profile);
+    bedtimeFit(book, profile) *
+    learnedResult.factor;
 
   let novelty = 1;
   if (feedback.read.includes(book.slug)) novelty *= 0.55;
@@ -210,6 +227,8 @@ export function scoreBook(
     bookTopics.has(t),
   );
   if (likedTopic) reasons.push({ kind: "topic", topic: likedTopic });
+  else if (learnedResult.reasonTopic)
+    reasons.push({ kind: "learned", topic: learnedResult.reasonTopic });
   if (profile.bedtime && bookTopics.has("bedtime")) reasons.push({ kind: "bedtime" });
   if (profile.age && age.fit >= 1) reasons.push({ kind: "age", age: profile.age });
   if (book.minutes) reasons.push({ kind: "minutes", minutes: book.minutes });
@@ -309,9 +328,10 @@ export function rankPartnerBooks(
   feedback: Feedback,
   now: number = Date.now(),
   railSize = 8,
+  learned?: LearnedPrefs,
 ): PartnerRails {
   const visible = filterPartnerBooks(books, profile, feedback);
-  const scored = visible.map((b) => scoreBook(b, profile, feedback, now));
+  const scored = visible.map((b) => scoreBook(b, profile, feedback, now, learned));
   const inGate = scored.filter((r) => !ageFit(r.book, profile.age).hard);
 
   const byNewest = [...inGate].sort((a, b) => {
