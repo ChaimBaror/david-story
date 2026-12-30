@@ -5,14 +5,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterControls } from "@/components/FilterControls";
 import { useHomePrefs } from "@/components/useHomePrefs";
 import { useModeration } from "@/components/useModeration";
-import { usePartnerBooks } from "@/components/usePartnerBooks";
+import { facetOptions, usePartnerBooks } from "@/components/usePartnerBooks";
 import {
   usePartnerFeedback,
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
 import { trackActivity } from "@/components/useLearnedPrefs";
 import { STORIES } from "@/lib/data/stories";
-import { fill, term } from "@/lib/i18n/dict";
+import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { isVisible, ownKey, partnerKey } from "@/lib/moderation";
 import { normalizeSearch, searchPartnerBooks } from "@/lib/partner-ranking";
@@ -20,14 +20,17 @@ import { matchesStoryFilter } from "@/lib/repo";
 import {
   countActiveFilters,
   filterPartnerForSearch,
+  partnerAgeFor,
 } from "@/lib/search-filters";
+import { AGE_GROUPS, type AgeGroup } from "@/lib/types";
 
 /**
- * Small search at the top of the home page: our stories (any language
- * title) + partner stories (title/author/tags, nikud-insensitive).
- * A "סינון" (filters) button beside the search opens the same filter
- * controls as the settings sheet — one shared state, so search results,
- * the library and the partner rails always agree.
+ * Search at the top of the home page, Google/YouTube style: a search
+ * bar with a "סינון" (filters) button for the full filter sheet, and
+ * directly under it a horizontally scrollable chip row — הכול,
+ * categories, ages, key toggles, sort. Chips and sheet edit the same
+ * persisted prefs (useHomePrefs + usePartnerProfile), one source of
+ * truth, so search results, the library and the partner rails agree.
  */
 export function StorySearch() {
   const { t, uiLang } = useUiLang();
@@ -41,6 +44,10 @@ export function StorySearch() {
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   const activeCount = countActiveFilters(homePrefs, partnerProfile);
+  const categoryOptions = useMemo(
+    () => facetOptions(allBooks, "categories"),
+    [allBooks],
+  );
 
   const books = useMemo(() => {
     const visible = allBooks.filter((book) =>
@@ -94,216 +101,231 @@ export function StorySearch() {
     });
   }
 
-  // Quick chips for the active filters, each removable in one tap.
-  const chips: { key: string; label: string; clear: () => void }[] = [];
-  if (homePrefs.ageGroup) {
-    chips.push({
-      key: "age",
-      label: t.ageGroups[homePrefs.ageGroup],
-      clear: () => {
-        setHomePrefs({ ...homePrefs, ageGroup: undefined });
-        setPartnerProfile({ ...partnerProfile, age: undefined });
-      },
+  // --- YouTube-style chip row -------------------------------------------
+  // "הכול" is active when none of the chip-row filters is on; tapping
+  // it clears just those (sheet-only filters stay, badge still counts).
+  const chipFiltersOn =
+    partnerProfile.categories.length > 0 ||
+    homePrefs.ageGroup !== undefined ||
+    partnerProfile.bedtime ||
+    partnerProfile.onlyAudio ||
+    partnerProfile.onlyNew;
+
+  function clearChipFilters() {
+    setHomePrefs({ ...homePrefs, ageGroup: undefined });
+    setPartnerProfile({
+      ...partnerProfile,
+      age: undefined,
+      categories: [],
+      bedtime: false,
+      onlyAudio: false,
+      onlyNew: false,
     });
   }
-  if (homePrefs.maxMinutes) {
-    chips.push({
-      key: "minutes",
-      label: fill(t.upToMinutes, { minutes: homePrefs.maxMinutes }),
-      clear: () => {
-        setHomePrefs({ ...homePrefs, maxMinutes: undefined });
-        setPartnerProfile({ ...partnerProfile, maxMinutes: undefined });
-      },
+
+  /** Single-select category, like YouTube topics. */
+  function selectCategory(cat: string) {
+    const sole =
+      partnerProfile.categories.length === 1 &&
+      partnerProfile.categories[0] === cat;
+    setPartnerProfile({
+      ...partnerProfile,
+      categories: sole ? [] : [cat],
     });
   }
-  if (homePrefs.level) {
-    chips.push({
-      key: "level",
-      label: fill(t.levelBadge, { level: homePrefs.level }),
-      clear: () => setHomePrefs({ ...homePrefs, level: undefined }),
-    });
+
+  function selectAge(group: AgeGroup) {
+    const next = homePrefs.ageGroup === group ? undefined : group;
+    setHomePrefs({ ...homePrefs, ageGroup: next });
+    setPartnerProfile({ ...partnerProfile, age: partnerAgeFor(next) });
   }
-  if (homePrefs.audience) {
-    chips.push({
-      key: "audience",
-      label: t.audienceLabels[homePrefs.audience],
-      clear: () => setHomePrefs({ ...homePrefs, audience: undefined }),
-    });
+
+  const sortLabel =
+    partnerProfile.sort === "popular"
+      ? t.partnerSortPopular
+      : partnerProfile.sort === "title"
+        ? t.partnerSortTitle
+        : t.partnerSortNew;
+  function cycleSort() {
+    const next =
+      partnerProfile.sort === "new"
+        ? "popular"
+        : partnerProfile.sort === "popular"
+          ? "title"
+          : "new";
+    setPartnerProfile({ ...partnerProfile, sort: next });
   }
-  if (homePrefs.topic) {
-    chips.push({
-      key: "topic",
-      label: term(t, homePrefs.topic),
-      clear: () => setHomePrefs({ ...homePrefs, topic: undefined }),
-    });
-  }
-  if (homePrefs.value) {
-    chips.push({
-      key: "value",
-      label: term(t, homePrefs.value),
-      clear: () => setHomePrefs({ ...homePrefs, value: undefined }),
-    });
-  }
-  for (const cat of partnerProfile.categories) {
-    chips.push({
-      key: `cat-${cat}`,
-      label: t.partnerCats[cat] ?? cat,
-      clear: () =>
-        setPartnerProfile({
-          ...partnerProfile,
-          categories: partnerProfile.categories.filter((x) => x !== cat),
-        }),
-    });
-  }
-  for (const theme of partnerProfile.themes) {
-    chips.push({
-      key: `theme-${theme}`,
-      label: t.partnerCats[theme] ?? theme,
-      clear: () =>
-        setPartnerProfile({
-          ...partnerProfile,
-          themes: partnerProfile.themes.filter((x) => x !== theme),
-        }),
-    });
-  }
-  const toggles = [
-    ["bedtime", t.partnerBedtime],
-    ["onlyAudio", t.partnerOnlyAudio],
-    ["onlyNew", t.partnerOnlyNew],
-    ["hideRead", t.partnerHideRead],
-  ] as const;
-  for (const [key, label] of toggles) {
-    if (partnerProfile[key]) {
-      chips.push({
-        key,
-        label,
-        clear: () => setPartnerProfile({ ...partnerProfile, [key]: false }),
-      });
-    }
-  }
-  if (partnerProfile.language !== "any") {
-    chips.push({
-      key: "language",
-      label:
-        partnerProfile.language === "ar" ? t.partnerLangAr : t.partnerLangEn,
-      clear: () => setPartnerProfile({ ...partnerProfile, language: "any" }),
-    });
-  }
-  if (partnerProfile.sort !== "new") {
-    chips.push({
-      key: "sort",
-      label:
-        partnerProfile.sort === "popular"
-          ? t.partnerSortPopular
-          : t.partnerSortTitle,
-      clear: () => setPartnerProfile({ ...partnerProfile, sort: "new" }),
-    });
-  }
+
+  const chipClass = (active: boolean) =>
+    `shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition ${
+      active
+        ? "bg-stone-900 text-white"
+        : "bg-amber-100 text-stone-800 hover:bg-amber-200"
+    }`;
+  const divider = (
+    <span aria-hidden="true" className="my-1 w-px shrink-0 bg-stone-300" />
+  );
 
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      <div className="flex items-stretch gap-2">
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t.searchPlaceholder}
-          aria-label={t.searchPlaceholder}
-          className="min-w-0 flex-1 rounded-full border border-amber-200 bg-white px-5 py-2.5 text-base text-stone-800 shadow-sm outline-none placeholder:text-stone-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-200"
-        />
-        <button
-          type="button"
-          onClick={() => setFiltersOpen(true)}
-          aria-haspopup="dialog"
-          aria-label={
-            activeCount > 0
-              ? fill(t.filtersActive, { count: activeCount })
-              : t.filters
-          }
-          className={`relative flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-base font-semibold shadow-sm ring-1 transition ${
-            activeCount > 0
-              ? "bg-amber-500 text-white ring-amber-500 hover:bg-amber-600"
-              : "bg-white text-amber-900 ring-amber-200 hover:bg-amber-100"
-          }`}
-        >
-          <span aria-hidden="true">🎛️</span>
-          {t.filters}
-          {activeCount > 0 && (
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-amber-700">
-              {activeCount}
-            </span>
-          )}
-        </button>
-      </div>
-
-      {chips.length > 0 && (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          {chips.map((chip) => (
-            <button
-              key={chip.key}
-              type="button"
-              onClick={chip.clear}
-              aria-label={`${t.clearFilters}: ${chip.label}`}
-              className="flex max-w-full items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-sm font-medium text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-200"
-            >
-              <span className="truncate">{chip.label}</span>
-              <span aria-hidden="true">✕</span>
-            </button>
-          ))}
+    <div className="w-full">
+      <div className="relative mx-auto w-full max-w-md">
+        <div className="flex items-stretch gap-2">
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
+            className="min-w-0 flex-1 rounded-full border border-amber-200 bg-white px-5 py-2.5 text-base text-stone-800 shadow-sm outline-none placeholder:text-stone-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-200"
+          />
           <button
             type="button"
-            onClick={clearAllFilters}
-            className="rounded-full px-2.5 py-1 text-sm font-semibold text-amber-700 underline-offset-2 transition hover:underline"
+            onClick={() => setFiltersOpen(true)}
+            aria-haspopup="dialog"
+            aria-label={
+              activeCount > 0
+                ? fill(t.filtersActive, { count: activeCount })
+                : t.filters
+            }
+            className={`relative flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-base font-semibold shadow-sm ring-1 transition ${
+              activeCount > 0
+                ? "bg-amber-500 text-white ring-amber-500 hover:bg-amber-600"
+                : "bg-white text-amber-900 ring-amber-200 hover:bg-amber-100"
+            }`}
           >
-            {t.clearFilters}
+            <span aria-hidden="true">🎛️</span>
+            {t.filters}
+            {activeCount > 0 && (
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-amber-700">
+                {activeCount}
+              </span>
+            )}
           </button>
         </div>
-      )}
 
-      {searching && (
-        <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-amber-100">
-          {partnerResults.length === 0 && ownResults.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-stone-500">{t.searchNoResults}</p>
-          ) : (
-            <ul className="max-h-80 overflow-y-auto py-1">
-              {ownResults.map((story) => (
-                <li key={story.slug}>
-                  <Link
-                    href={`/story/${story.slug}`}
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
-                  >
-                    <span aria-hidden="true">📚</span>
-                    <span className="min-w-0 truncate">{story.titles[uiLang]}</span>
-                  </Link>
-                </li>
-              ))}
-              {partnerResults.map((book) => (
-                <li key={book.slug}>
-                  <Link
-                    href={`/partner/${book.slug}`}
-                    onClick={() =>
-                      trackActivity({
-                        kind: "open",
-                        source: "partner",
-                        slug: book.slug,
-                        topics: [...book.categories, ...book.themes],
-                        ageGroup: book.ages[0],
-                        minutes: book.minutes,
-                      })
-                    }
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
-                  >
-                    <span aria-hidden="true">🤝</span>
-                    <span dir="rtl" lang="he-IL" className="min-w-0 truncate">
-                      {book.title}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
+        {searching && (
+          <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-amber-100">
+            {partnerResults.length === 0 && ownResults.length === 0 ? (
+              <p className="px-4 py-3 text-sm text-stone-500">{t.searchNoResults}</p>
+            ) : (
+              <ul className="max-h-80 overflow-y-auto py-1">
+                {ownResults.map((story) => (
+                  <li key={story.slug}>
+                    <Link
+                      href={`/story/${story.slug}`}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
+                    >
+                      <span aria-hidden="true">📚</span>
+                      <span className="min-w-0 truncate">{story.titles[uiLang]}</span>
+                    </Link>
+                  </li>
+                ))}
+                {partnerResults.map((book) => (
+                  <li key={book.slug}>
+                    <Link
+                      href={`/partner/${book.slug}`}
+                      onClick={() =>
+                        trackActivity({
+                          kind: "open",
+                          source: "partner",
+                          slug: book.slug,
+                          topics: [...book.categories, ...book.themes],
+                          ageGroup: book.ages[0],
+                          minutes: book.minutes,
+                        })
+                      }
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
+                    >
+                      <span aria-hidden="true">🤝</span>
+                      <span dir="rtl" lang="he-IL" className="min-w-0 truncate">
+                        {book.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Chip row, YouTube style: one line, scrolls sideways, no
+          visible scrollbar, soft fade at both edges. */}
+      <div
+        role="group"
+        aria-label={t.filters}
+        className="no-scrollbar mt-3 flex gap-2 overflow-x-auto scroll-smooth px-4 py-0.5 [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)]"
+      >
+        <button
+          type="button"
+          aria-pressed={!chipFiltersOn}
+          onClick={clearChipFilters}
+          className={chipClass(!chipFiltersOn)}
+        >
+          {t.chipAll}
+        </button>
+        {categoryOptions.map((cat) => {
+          const active = partnerProfile.categories.includes(cat);
+          return (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={active}
+              onClick={() => selectCategory(cat)}
+              className={chipClass(active)}
+            >
+              {t.partnerCats[cat] ?? cat}
+            </button>
+          );
+        })}
+        {divider}
+        {AGE_GROUPS.map((group) => {
+          const active = homePrefs.ageGroup === group;
+          return (
+            <button
+              key={group}
+              type="button"
+              aria-pressed={active}
+              onClick={() => selectAge(group)}
+              className={chipClass(active)}
+            >
+              {group === "18+"
+                ? t.audienceLabels.adults
+                : `${t.age} ${group.replace("-", "–")}`}
+            </button>
+          );
+        })}
+        {divider}
+        {(
+          [
+            ["onlyAudio", t.partnerOnlyAudio],
+            ["onlyNew", t.partnerOnlyNew],
+            ["bedtime", t.partnerBedtime],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={partnerProfile[key]}
+            onClick={() =>
+              setPartnerProfile({ ...partnerProfile, [key]: !partnerProfile[key] })
+            }
+            className={chipClass(partnerProfile[key])}
+          >
+            {label}
+          </button>
+        ))}
+        {divider}
+        <button
+          type="button"
+          aria-pressed={partnerProfile.sort !== "new"}
+          aria-label={`${t.partnerSortQ}: ${sortLabel}`}
+          onClick={cycleSort}
+          className={chipClass(partnerProfile.sort !== "new")}
+        >
+          ↕ {sortLabel}
+        </button>
+      </div>
 
       {filtersOpen && (
         <div

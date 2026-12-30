@@ -138,6 +138,7 @@ export interface Dict {
   searchPlaceholder: string;
   searchNoResults: string;
   filters: string;
+  chipAll: string;
   filtersActive: string;
   reasonNew: string;
   reasonAge: string;
@@ -320,6 +321,7 @@ const he: Dict = {
   searchPlaceholder: "🔎 חיפוש סיפור…",
   searchNoResults: "לא נמצא סיפור כזה",
   filters: "סינון",
+  chipAll: "הכול",
   filtersActive: "סינון, {count} פעילים",  reasonNew: "✨ חדש",
   reasonAge: "מתאים לגיל {age}",
   storyFiltersTitle: "סינון סיפורים",
@@ -543,6 +545,7 @@ const en: Dict = {
   searchPlaceholder: "🔎 Search a story…",
   searchNoResults: "No such story found",
   filters: "Filters",
+  chipAll: "All",
   filtersActive: "Filters, {count} active",  reasonNew: "✨ New",
   reasonAge: "Fits age {age}",
   storyFiltersTitle: "Story filters",
@@ -766,6 +769,7 @@ const es: Dict = {
   searchPlaceholder: "🔎 Buscar un cuento…",
   searchNoResults: "No se encontró ese cuento",
   filters: "Filtros",
+  chipAll: "Todo",
   filtersActive: "Filtros, {count} activos",  reasonNew: "✨ Nuevo",
   reasonAge: "Para {age} años",
   storyFiltersTitle: "Filtros de cuentos",
@@ -989,6 +993,7 @@ const fr: Dict = {
   searchPlaceholder: "🔎 Rechercher une histoire…",
   searchNoResults: "Histoire introuvable",
   filters: "Filtres",
+  chipAll: "Tout",
   filtersActive: "Filtres, {count} actifs",
   reasonNew: "✨ Nouveau",
   reasonAge: "Pour les {age} ans",
