@@ -70,6 +70,20 @@ export interface Dict {
   cover: string;
   pageOf: string;
   pageNav: string;
+  mixedMode: string;
+  mixedExit: string;
+  mixedHint: string;
+  iKnow: string;
+  imLearning: string;
+  howMuchTarget: string;
+  dosageLabels: [string, string, string, string];
+  transliteration: string;
+  yourName: string;
+  namePlaceholder: string;
+  nameInLanguages: string;
+  wordsLearned: string;
+  tapWordHint: string;
+  narrator: string;
   /** Topic/value chips: keyed by the Hebrew term stored in story data. */
   terms: Record<string, string>;
 }
@@ -150,6 +164,20 @@ const he: Dict = {
   cover: "כריכה",
   pageOf: "עמוד {page} מתוך {total}",
   pageNav: "מעבר בין עמודים",
+  mixedMode: "🌙 מצב מעורב: לומדים שפה בתוך הסיפור",
+  mixedExit: "חזרה לקריאה רגילה",
+  mixedHint: "הסיפור בשפה שלך, והדמות מדברת בשפה שאתה לומד — קצת יותר בכל שלב.",
+  iKnow: "אני יודע",
+  imLearning: "אני לומד",
+  howMuchTarget: "כמה {language}?",
+  dosageLabels: ["מילים", "משפטים", "יותר", "הכול"],
+  transliteration: "תעתיק",
+  yourName: "איך קוראים לך?",
+  namePlaceholder: "שם פרטי (לא חובה)",
+  nameInLanguages: "השם שלך בכל שפה — אפשר לתקן:",
+  wordsLearned: "המילים שלמדנו 🌟",
+  tapWordHint: "לחצו על מילה בשפה החדשה כדי לשמוע אותה שוב, לאט.",
+  narrator: "המספר",
   terms: {
     שינה: "שינה",
     לילה: "לילה",
@@ -253,6 +281,20 @@ const en: Dict = {
   cover: "Cover",
   pageOf: "Page {page} of {total}",
   pageNav: "Page navigation",
+  mixedMode: "🌙 Mixed mode: learn a language inside the story",
+  mixedExit: "Back to regular reading",
+  mixedHint: "The story is in your language, and the character speaks the language you are learning — a little more at each level.",
+  iKnow: "I know",
+  imLearning: "I'm learning",
+  howMuchTarget: "How much {language}?",
+  dosageLabels: ["Words", "Sentences", "More", "All"],
+  transliteration: "Transliteration",
+  yourName: "What's your name?",
+  namePlaceholder: "First name (optional)",
+  nameInLanguages: "Your name in each language — you can fix it:",
+  wordsLearned: "Words we learned 🌟",
+  tapWordHint: "Tap a word in the new language to hear it again, slowly.",
+  narrator: "Narrator",
   terms: {
     שינה: "Sleep",
     לילה: "Night",
@@ -356,6 +398,20 @@ const es: Dict = {
   cover: "Portada",
   pageOf: "Página {page} de {total}",
   pageNav: "Navegación de páginas",
+  mixedMode: "🌙 Modo mixto: aprende un idioma dentro del cuento",
+  mixedExit: "Volver a la lectura normal",
+  mixedHint: "El cuento está en tu idioma, y el personaje habla el idioma que aprendes, un poco más en cada nivel.",
+  iKnow: "Yo sé",
+  imLearning: "Estoy aprendiendo",
+  howMuchTarget: "¿Cuánto {language}?",
+  dosageLabels: ["Palabras", "Frases", "Más", "Todo"],
+  transliteration: "Transliteración",
+  yourName: "¿Cómo te llamas?",
+  namePlaceholder: "Nombre (opcional)",
+  nameInLanguages: "Tu nombre en cada idioma — puedes corregirlo:",
+  wordsLearned: "Palabras que aprendimos 🌟",
+  tapWordHint: "Toca una palabra en el idioma nuevo para escucharla otra vez, despacio.",
+  narrator: "Narrador",
   terms: {
     שינה: "Sueño",
     לילה: "Noche",
@@ -459,6 +515,20 @@ const fr: Dict = {
   cover: "Couverture",
   pageOf: "Page {page} sur {total}",
   pageNav: "Navigation entre les pages",
+  mixedMode: "🌙 Mode mixte : apprends une langue dans l'histoire",
+  mixedExit: "Retour à la lecture normale",
+  mixedHint: "L'histoire est dans ta langue, et le personnage parle la langue que tu apprends — un peu plus à chaque niveau.",
+  iKnow: "Je connais",
+  imLearning: "J'apprends",
+  howMuchTarget: "Combien de {language} ?",
+  dosageLabels: ["Mots", "Phrases", "Plus", "Tout"],
+  transliteration: "Translittération",
+  yourName: "Comment t'appelles-tu ?",
+  namePlaceholder: "Prénom (optionnel)",
+  nameInLanguages: "Ton prénom dans chaque langue — tu peux le corriger :",
+  wordsLearned: "Les mots appris 🌟",
+  tapWordHint: "Touche un mot dans la nouvelle langue pour l'entendre encore, lentement.",
+  narrator: "Narrateur",
   terms: {
     שינה: "Sommeil",
     לילה: "Nuit",

@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
+import { MixedReader } from "@/components/reader/MixedReader";
 import { NARRATION } from "@/lib/data/narration";
+import { MIXED_STORIES, type StoryLang } from "@/lib/mixed/core";
 import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import {
@@ -51,7 +53,8 @@ function loadAudioUrl(url: string): Promise<string> {
   return cached;
 }
 
-export function Reader({ story, target }: ReaderProps) {
+export function Reader({ story, native, target }: ReaderProps) {
+  const [mixedMode, setMixedMode] = useState(false);
   const [lang, setLang] = useState<Lang>(target);
   // -1 is the cover; 0..pages.length-1 are the illustrated pages.
   const [pageIndex, setPageIndex] = useState(-1);
@@ -279,6 +282,36 @@ export function Reader({ story, target }: ReaderProps) {
     </button>
   );
 
+  const hasMixed = Boolean(MIXED_STORIES[story.slug]);
+  if (mixedMode && hasMixed) {
+    const pairLangs: StoryLang[] = ["he", "en", "ar"];
+    const initialBase: StoryLang = pairLangs.includes(native) ? native : "he";
+    let initialTarget: StoryLang = pairLangs.includes(target) ? target : "ar";
+    if (initialTarget === initialBase) {
+      initialTarget = initialBase === "he" ? "ar" : "he";
+    }
+    return (
+      <MixedReader
+        story={story}
+        initialBase={initialBase}
+        initialTarget={initialTarget}
+        onExit={() => setMixedMode(false)}
+      />
+    );
+  }
+
+  const mixedToggle = hasMixed && (
+    <div className="text-center">
+      <button
+        type="button"
+        onClick={() => { stopAudio(); setMixedMode(true); }}
+        className="rounded-full bg-teal-600 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-teal-700"
+      >
+        {t.mixedMode}
+      </button>
+    </div>
+  );
+
   if (!isPictureBook) {
     // Text-only story (e.g. the original adult story): clean reading,
     // language switcher + narration, no translation UI.
@@ -329,6 +362,7 @@ export function Reader({ story, target }: ReaderProps) {
   return (
     <div className="space-y-8">
       {languageSwitcher}
+      {mixedToggle}
 
       <section
         aria-label={t.pictureBookAria}
