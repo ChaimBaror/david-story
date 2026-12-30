@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PartnerImage } from "@/components/PartnerImage";
 import { useEffect, useMemo, useState } from "react";
 import {
   usePartnerFeedback,
@@ -51,6 +52,33 @@ function artFor(book: PartnerBook) {
     if (CATEGORY_ART[cat]) return CATEGORY_ART[cat];
   }
   return DEFAULT_ART;
+}
+
+/**
+ * Partner cover illustration, hotlinked from the source through the
+ * Next image optimizer (runtime cache only — no file copied here;
+ * caching explicitly allowed). Falls back to our emoji/gradient art
+ * if the cover is missing or fails to load.
+ */
+function PartnerCover({ book }: { book: PartnerBook }) {
+  const art = artFor(book);
+  return (
+    <div
+      className={`relative flex aspect-[3/4] w-20 shrink-0 items-center justify-center self-start overflow-hidden rounded-2xl bg-gradient-to-br text-4xl ring-1 ring-amber-100 sm:w-24 ${art.gradient}`}
+    >
+      {book.coverUrl ? (
+        <PartnerImage
+          src={book.coverUrl}
+          alt={book.title}
+          sizes="(max-width: 640px) 80px, 96px"
+          className="object-cover"
+          fallback={<span aria-hidden="true">{art.emoji}</span>}
+        />
+      ) : (
+        <span aria-hidden="true">{art.emoji}</span>
+      )}
+    </div>
+  );
 }
 
 export function PartnerSection() {
@@ -107,7 +135,6 @@ export function PartnerSection() {
   }
 
   function card({ book, reasons }: RankedBook) {
-    const art = artFor(book);
     const isFavorite = feedback.favorites.includes(book.slug);
     const isRead = feedback.read.includes(book.slug);
     return (
@@ -115,12 +142,7 @@ export function PartnerSection() {
         key={book.slug}
         className="flex gap-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
       >
-        <div
-          aria-hidden="true"
-          className={`flex aspect-[3/4] w-20 shrink-0 items-center justify-center self-start rounded-2xl bg-gradient-to-br text-4xl ring-1 ring-amber-100 sm:w-24 ${art.gradient}`}
-        >
-          {art.emoji}
-        </div>
+        <PartnerCover book={book} />
         <div className="min-w-0 flex-1">
           <h4 dir="rtl" lang="he-IL" className="text-lg font-bold text-stone-800">
             {book.title}

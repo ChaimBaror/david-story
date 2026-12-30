@@ -50,6 +50,18 @@ describe("partnerMediaUrl", () => {
     );
   });
 
+  it("normalizes leading slash and media/ prefix", () => {
+    expect(partnerMediaUrl("/books/x/cover.webp")).toBe(
+      "https://my1story.top/media/books/x/cover.webp",
+    );
+    expect(partnerMediaUrl("media/books/x/cover.webp")).toBe(
+      "https://my1story.top/media/books/x/cover.webp",
+    );
+    expect(partnerMediaUrl("/media/books/x/page-01.webp")).toBe(
+      "https://my1story.top/media/books/x/page-01.webp",
+    );
+  });
+
   it("rejects traversal and foreign hosts", () => {
     expect(partnerMediaUrl("../secret")).toBeUndefined();
     expect(partnerMediaUrl("books/../secret")).toBeUndefined();

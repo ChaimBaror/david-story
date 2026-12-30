@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
+import { partnerMediaUrl } from "@/lib/partner-book";
 import { FALLBACK_PARTNER_BOOKS } from "@/lib/partner-catalog";
 import type { PartnerBook } from "@/lib/partner-ranking";
 
 /**
  * Partner catalog proxy: server-side fetch from the partner's public API
  * (my1story.top, used with the owner's permission), cleaned to metadata
- * only — no story text, no summaries, no cover files. The reader's
- * browser never talks to the partner directly.
+ * only — no story text, no summaries. Cover illustrations are hotlinked
+ * from the partner (runtime image cache only, no files copied here).
  *
  * Politeness: identified User-Agent, no cookies/auth, sequential page
  * requests, Next data-cache revalidation every 6 hours, and a static
@@ -29,6 +30,7 @@ interface ApiBook {
   categories?: unknown;
   themes?: unknown;
   publishedAt?: unknown;
+  coverImage?: unknown;
   viewCount?: unknown;
   hasAudio?: unknown;
 }
@@ -63,6 +65,7 @@ function toPartnerBook(raw: ApiBook, isNew: boolean): PartnerBook | null {
     collections: [],
     publishedAt: str(raw.publishedAt),
     isNew,
+    coverUrl: partnerMediaUrl(raw.coverImage),
     viewCount: typeof raw.viewCount === "number" ? raw.viewCount : undefined,
     hasAudio: raw.hasAudio === true,
   };

@@ -1,10 +1,7 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- partner illustrations are
-   hotlinked live from the source (no copy stored here), so next/image
-   optimization (which would cache a copy) is deliberately not used. */
-
 import Link from "next/link";
+import { PartnerImage } from "@/components/PartnerImage";
 import { useEffect, useRef, useState } from "react";
 import { useAutoAdvance } from "@/components/Settings";
 import { usePartnerFeedback } from "@/components/usePartnerPrefs";
@@ -16,9 +13,10 @@ import { isRtl } from "@/lib/types";
 
 /**
  * In-site reader for a partner story. Content was fetched live from the
- * partner (see src/lib/partner-book.ts) and media is hotlinked from the
- * source — nothing is copied or stored here. Credits and a link to the
- * original book page are always visible.
+ * partner (see src/lib/partner-book.ts) and illustrations are served
+ * from the source through the Next image optimizer (runtime cache only,
+ * caching explicitly allowed — no files copied into this repo). Credits
+ * and a link to the original book page are always visible.
  */
 export function PartnerReader({ book }: { book: PartnerBookContent }) {
   const { uiLang, t } = useUiLang();
@@ -193,24 +191,55 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           goTo(pageIndex + (delta > 0 ? 1 : -1));
         }}
       >
-        <div className="relative flex aspect-[4/3] w-full items-center justify-center bg-amber-50">
-          {page?.imageUrl || book.coverUrl ? (
-            <img
-              key={page?.imageUrl ?? book.coverUrl}
-              src={page?.imageUrl ?? book.coverUrl}
-              alt={
-                page
-                  ? (page.imageAlt ??
-                    fill(t.pageAlt, { page: pageIndex + 1, title: book.title }))
-                  : fill(t.coverAlt, { title: book.title })
-              }
-              className="max-h-full max-w-full object-contain"
-            />
-          ) : (
-            <span aria-hidden="true" className="text-7xl">
-              📖
-            </span>
-          )}
+        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50">
+          {(() => {
+            // Cover page shows the cover; story pages show their own
+            // illustration. Books served via the Markdown fallback have
+            // no page illustrations at the source API, so those pages
+            // get a tasteful placeholder instead of repeating the cover.
+            const imageSrc = page === undefined ? book.coverUrl : page.imageUrl;
+            if (imageSrc) {
+              return (
+                <PartnerImage
+                  key={imageSrc}
+                  src={imageSrc}
+                  alt={
+                    page
+                      ? (page.imageAlt ??
+                        fill(t.pageAlt, {
+                          page: pageIndex + 1,
+                          title: book.title,
+                        }))
+                      : fill(t.coverAlt, { title: book.title })
+                  }
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  priority={page === undefined}
+                  className="object-contain"
+                  fallback={
+                    <span aria-hidden="true" className="text-7xl">
+                      📖
+                    </span>
+                  }
+                />
+              );
+            }
+            return (
+              <div
+                aria-hidden="true"
+                className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-amber-100 to-orange-50"
+              >
+                <span className="text-7xl">📖</span>
+                {page !== undefined && (
+                  <span className="text-sm font-medium text-amber-800/70">
+                    {fill(t.pageOf, {
+                      page: pageIndex + 1,
+                      total: book.pages.length,
+                    })}
+                  </span>
+                )}
+              </div>
+            );
+          })()}
         </div>
 
         <div className="space-y-4 p-5 sm:p-7">

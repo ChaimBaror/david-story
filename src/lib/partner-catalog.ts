@@ -1,4 +1,5 @@
 import { SOURCE_LINKS } from "@/lib/data/source-links";
+import { partnerMediaUrl } from "@/lib/partner-book";
 import type { PartnerBook } from "@/lib/partner-ranking";
 
 /**
@@ -21,4 +22,5 @@ export const FALLBACK_PARTNER_BOOKS: PartnerBook[] = SOURCE_LINKS.map((link) => 
   collections: link.collections ?? [],
   publishedAt: link.publishedAt,
   isNew: false,
+  coverUrl: partnerMediaUrl(link.coverPath),
 }));

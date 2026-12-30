@@ -8,9 +8,10 @@ describe("source links (partnership with the original site)", () => {
     expect(SOURCE_LINKS.length).toBeGreaterThan(0);
     for (const link of SOURCE_LINKS) {
       expect(link.url).toMatch(/^https:\/\/my1story\.top\/book\/[a-z0-9-]+$/);
-      // No cover art / pages / text from the source — link cards only.
+      // No pages / text from the source copied here. coverPath is only
+      // the source media path, hotlinked live (runtime cache allowed).
       const allowed = new Set([
-        "id", "url", "emoji", "gradient", "titles", "descriptions",
+        "id", "url", "coverPath", "emoji", "gradient", "titles", "descriptions",
         "publishedAt", "updatedAt", "ageGroup", "extraAgeGroups",
         "minutes", "categories", "collections", "themes",
       ]);

@@ -87,7 +87,12 @@ export function partnerMediaUrl(path: unknown): string | undefined {
       return undefined;
     }
   }
-  const segments = value.split("/");
+  // Normalize: tolerate a leading slash and an existing media/ prefix so
+  // we never build /media/media/... or reject "/books/..." paths.
+  const segments = value
+    .replace(/^\/+/, "")
+    .split("/")
+    .filter((s, i) => !(i === 0 && s === "media"));
   if (
     segments.length === 0 ||
     segments.some((s) => !MEDIA_SEGMENT.test(s) || s.includes(".."))

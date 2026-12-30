@@ -21,6 +21,8 @@ export interface PartnerBook {
   collections: string[];
   publishedAt?: string;
   isNew: boolean;
+  /** Cover illustration hotlinked live from the partner (never copied). */
+  coverUrl?: string;
   viewCount?: number;
   hasAudio?: boolean;
 }

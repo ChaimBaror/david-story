@@ -6,9 +6,10 @@ import type { Lang } from "@/lib/types";
  * (2026-12-30: "המטרה היא ליצור שיתוף פעולה"): we display his stories
  * with credit and send readers to his site. Per the project owner's
  * decision ("לא לעשות קופי" — no copying), we keep no copy of these
- * stories: no cover art, no original summaries or text. Only a link card
- * with our own one-line description, our own placeholder art, and the
- * creator credit.
+ * stories in the repo: no original summaries or text. Cover art is
+ * hotlinked live from the source (runtime cache only, owner's API
+ * permission), with our own placeholder art as fallback, plus our own
+ * one-line description and the creator credit.
  *
  * To add another source story, append an entry here — the home page
  * renders the whole list.
@@ -17,7 +18,9 @@ export interface SourceLink {
   id: string;
   /** Canonical page on the original site. */
   url: string;
-  /** Our own placeholder art: a big emoji on a gradient. */
+  /** Cover media path at the source, hotlinked live (never copied). */
+  coverPath?: string;
+  /** Our own placeholder art fallback: a big emoji on a gradient. */
   emoji: string;
   gradient: string;
   /** Book title; Hebrew is the original, other languages our translation. */
@@ -45,6 +48,7 @@ export const SOURCE_LINKS: SourceLink[] = [
   {
     id: "grandma-ruths-map",
     url: "https://my1story.top/book/grandma-ruths-map",
+    coverPath: "books/seed-map/cover.svg",
     emoji: "🗺️",
     gradient: "from-amber-200 to-orange-100",
     titles: {
@@ -68,6 +72,7 @@ export const SOURCE_LINKS: SourceLink[] = [
   {
     id: "who-hides-in-the-garden",
     url: "https://my1story.top/book/who-hides-in-the-garden",
+    coverPath: "books/seed-garden/cover.svg",
     emoji: "🌻",
     gradient: "from-emerald-200 to-lime-100",
     titles: {
