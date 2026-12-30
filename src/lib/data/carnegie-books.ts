@@ -245,4 +245,242 @@ export const CARNEGIE_BOOKS: StoryInput[] = [
     "source": "סיפור מקורי של סיפורי דוד בהשראת עקרון ההקשבה של דייל קארנגי"
   }
 }
+,
+{
+  "id": "a-kind-word",
+  "slug": "a-kind-word",
+  "coverImage": "/stories/a-kind-word/cover.svg",
+  "level": "A1",
+  "audience": "kids",
+  "ageGroup": "3-5",
+  "minutes": 3,
+  "publishedAt": "2026-12-30",
+  "featured": false,
+  "topics": [
+    "ערכים",
+    "משפחה"
+  ],
+  "tags": [
+    "דייל קארנגי",
+    "הערכה"
+  ],
+  "values": [
+    "הערכה כנה",
+    "עידוד",
+    "אמת"
+  ],
+  "summaries": {
+    "he": "יעל מתוסכלת מהציור שלה, והשבח המוגזם של נועה לא עוזר. דוד מלמד אותן לראות משהו אמיתי וטוב — ולומר אותו.",
+    "en": "Yael is frustrated with her drawing, and Noa's exaggerated praise does not help. Uncle David teaches them to see something true and good — and say it.",
+    "es": "Yael está frustrada con su dibujo y el elogio exagerado de Noa no ayuda. El tío David les enseña a ver algo verdadero y bueno, y decirlo.",
+    "fr": "Yaël est frustrée par son dessin et les compliments exagérés de Noa n'aident pas. L'oncle David leur apprend à voir quelque chose de vrai et de bien, et à le dire."
+  },
+  "titles": {
+    "en": "A Kind Word",
+    "es": "Una palabra amable",
+    "fr": "Un mot gentil",
+    "he": "מילה טובה"
+  },
+  "pages": [
+    {
+      "id": "kind-1",
+      "image": "/stories/a-kind-word/page-01.svg",
+      "textNikud": "בְּבֹקֶר אֶחָד בַּגִּנָּה שֶׁל דּוֹד דָּוִד, יָשְׁבָה יָעֵל וְצִיְּרָה צִפּוֹר כְּחֻלָּה. בַּת־דּוֹדָתָהּ נֹעָה יָשְׁבָה לְיָדָהּ וְהֶחֱזִיקָה אֶת הַדַּף. הַכָּנָף עֲקֻמָּה! אֲנִי לֹא יוֹדַעַת לְצַיֵּר.",
+      "text": {
+        "en": "One morning in Uncle David's garden, Yael sat drawing a blue bird. Her cousin Noa sat beside her, holding the page. The wing is crooked! I don't know how to draw.",
+        "es": "Una mañana en el jardín del tío David, Yael dibujaba un pájaro azul. Su prima Noa estaba a su lado, sujetando la hoja. ¡El ala está torcida! No sé dibujar.",
+        "fr": "Un matin dans le jardin de l'oncle David, Yaël dessinait un oiseau bleu. Sa cousine Noa était assise près d'elle et tenait la feuille. L'aile est tordue ! Je ne sais pas dessiner.",
+        "he": "בבקר אחד בגנה של דוד דוד, ישבה יעל וצירה צפור כחלה. בתדודתה נעה ישבה לידה והחזיקה את הדף. הכנף עקמה! אני לא יודעת לציר."
+      },
+      "glosses": []
+    },
+    {
+      "id": "kind-2",
+      "image": "/stories/a-kind-word/page-02.svg",
+      "textNikud": "זֶה מֻשְׁלָם! אַתְּ הַצַּיֶּרֶת הֲכִי טוֹבָה בָּעוֹלָם! אֲבָל יָעֵל הִנִּיחָה אֶת הָעִפָּרוֹן וְהִבִּיטָה לְמַטָּה. הַמִּלִּים הַגְּדוֹלוֹת לֹא חִמְּמוּ אֶת לִבָּהּ.",
+      "text": {
+        "en": "It's perfect! You're the best artist in the whole world! But Yael put down her pencil and looked down. The big words did not warm her heart.",
+        "es": "¡Es perfecto! ¡Eres la mejor artista del mundo! Pero Yael dejó el lápiz y miró hacia abajo. Las palabras grandes no calentaron su corazón.",
+        "fr": "C'est parfait ! Tu es la meilleure artiste du monde ! Mais Yaël posa son crayon et baissa les yeux. Les grands mots ne réchauffèrent pas son cœur.",
+        "he": "זה משלם! את הצירת הכי טובה בעולם! אבל יעל הניחה את העפרון והביטה למטה. המלים הגדולות לא חממו את לבה."
+      },
+      "glosses": []
+    },
+    {
+      "id": "kind-3",
+      "image": "/stories/a-kind-word/page-03.svg",
+      "textNikud": "לֹא נָכוֹן. אַתְּ רַק אוֹמֶרֶת כָּכָה. רַק רָצִיתִי לַעֲזֹר...",
+      "text": {
+        "en": "That's not true. You're just saying that. I only wanted to help...",
+        "es": "No es verdad. Solo lo dices por decir. Solo quería ayudar...",
+        "fr": "Ce n'est pas vrai. Tu dis ça comme ça. Je voulais seulement aider...",
+        "he": "לא נכון. את רק אומרת ככה. רק רציתי לעזר..."
+      },
+      "glosses": []
+    },
+    {
+      "id": "kind-4",
+      "image": "/stories/a-kind-word/page-04.svg",
+      "textNikud": "דּוֹד דָּוִד הִתְקָרֵב, יָשַׁב לְיָדָן, וְהִבִּיט בַּצִּיּוּר בְּשֶׁקֶט. מִלָּה טוֹבָה צְרִיכָה לִהְיוֹת אֲמִתִּית. בּוֹאוּ נִסְתַּכֵּל יַחַד, מָה בֶּאֱמֶת טוֹב כָּאן?",
+      "text": {
+        "en": "Uncle David came closer, sat beside them, and looked at the drawing quietly. A kind word should be true. Let's look together: what is really good here?",
+        "es": "El tío David se acercó, se sentó junto a ellas y miró el dibujo en silencio. Una palabra amable debe ser verdadera. Miremos juntas: ¿qué hay de bueno aquí de verdad?",
+        "fr": "L'oncle David s'approcha, s'assit près d'elles et regarda le dessin en silence. Un mot gentil doit être vrai. Regardons ensemble : qu'y a-t-il de vraiment bien ici ?",
+        "he": "דוד דוד התקרב, ישב לידן, והביט בציור בשקט. מלה טובה צריכה להיות אמתית. בואו נסתכל יחד, מה באמת טוב כאן?"
+      },
+      "glosses": []
+    },
+    {
+      "id": "kind-5",
+      "image": "/stories/a-kind-word/page-05.svg",
+      "textNikud": "רָאִיתִי שֶׁצִּיֵּרְתְּ כָּל נוֹצָה לְאַט־לְאַט, בְּסַבְלָנוּת גְּדוֹלָה. וְהַצֶּבַע הַכָּחֹל שֶׁל הַצִּפּוֹר מַתְאִים בְּדִיּוּק לַשָּׁמַיִם!",
+      "text": {
+        "en": "I saw that you drew every feather slowly, with great patience. And the bird's blue color fits the sky exactly!",
+        "es": "Vi que dibujaste cada pluma despacio, con mucha paciencia. ¡Y el color azul del pájaro combina exactamente con el cielo!",
+        "fr": "J'ai vu que tu as dessiné chaque plume lentement, avec beaucoup de patience. Et le bleu de l'oiseau va exactement avec le ciel !",
+        "he": "ראיתי שצירת כל נוצה לאטלאט, בסבלנות גדולה. והצבע הכחל של הצפור מתאים בדיוק לשמים!"
+      },
+      "glosses": []
+    },
+    {
+      "id": "kind-6",
+      "image": "/stories/a-kind-word/page-06.svg",
+      "textNikud": "עֵינֶיהָ שֶׁל יָעֵל זָהֲרוּ. הִיא לָקְחָה שׁוּב אֶת הָעִפָּרוֹן. בֶּאֱמֶת? כְּשֶׁאוֹמְרִים לִי בְּדִיּוּק מָה טוֹב, יֵשׁ לִי כֹּחַ לְנַסּוֹת שׁוּב.",
+      "text": {
+        "en": "Yael's eyes shone. She picked up her pencil again. Really? When you tell me exactly what is good, I have strength to try again.",
+        "es": "Los ojos de Yael brillaron. Tomó otra vez su lápiz. ¿De verdad? Cuando me dicen exactamente qué está bien, tengo fuerza para intentarlo otra vez.",
+        "fr": "Les yeux de Yaël brillèrent. Elle reprit son crayon. Vraiment ? Quand on me dit exactement ce qui est bien, j'ai la force de réessayer.",
+        "he": "עיניה של יעל זהרו. היא לקחה שוב את העפרון. באמת? כשאומרים לי בדיוק מה טוב, יש לי כח לנסות שוב."
+      },
+      "glosses": []
+    },
+    {
+      "id": "kind-7",
+      "image": "/stories/a-kind-word/page-07.svg",
+      "textNikud": "יָעֵל צִיְּרָה אֶת הַכָּנָף שׁוּב, עֲגֻלָּה וְרַכָּה. אָז הִיא חִיְּכָה אֶל נֹעָה. וְאַתְּ, נֹעָה, הֶחֱזַקְתְּ אֶת הַדַּף בְּשֶׁקֶט הַרְבֵּה זְמַן. זֶה עָזַר לִי מְאֹד. שַׂמְתְּ לֵב אֵלַי!",
+      "text": {
+        "en": "Yael drew the wing again, round and soft. Then she smiled at Noa. And you, Noa, held the page quietly for a long time. That helped me a lot. You noticed me!",
+        "es": "Yael dibujó el ala otra vez, redonda y suave. Luego sonrió a Noa. Y tú, Noa, sujetaste la hoja en silencio mucho tiempo. Eso me ayudó mucho. ¡Te fijaste en mí!",
+        "fr": "Yaël redessina l'aile, ronde et douce. Puis elle sourit à Noa. Et toi, Noa, tu as tenu la feuille en silence longtemps. Ça m'a beaucoup aidée. Tu m'as remarquée !",
+        "he": "יעל צירה את הכנף שוב, עגלה ורכה. אז היא חיכה אל נעה. ואת, נעה, החזקת את הדף בשקט הרבה זמן. זה עזר לי מאד. שמת לב אלי!"
+      },
+      "glosses": []
+    },
+    {
+      "id": "kind-8",
+      "image": "/stories/a-kind-word/page-08.svg",
+      "textNikud": "בָּעֶרֶב תָּלוּ אֶת הַצִּיּוּר עַל הַקִּיר. הַצִּפּוֹר הַכְּחֻלָּה חִיְּכָה אֲלֵיהֶם. לֹא צָרִיךְ לְהַגְזִים. צָרִיךְ לִרְאוֹת אֶת הַטּוֹב הָאֲמִתִּי, וְלוֹמַר אוֹתוֹ.",
+      "text": {
+        "en": "In the evening they hung the drawing on the wall. The blue bird smiled at them. We don't need to exaggerate. We need to see the real good, and say it.",
+        "es": "Al atardecer colgaron el dibujo en la pared. El pájaro azul les sonreía. No hace falta exagerar. Hay que ver lo bueno de verdad, y decirlo.",
+        "fr": "Le soir, elles accrochèrent le dessin au mur. L'oiseau bleu leur souriait. Pas besoin d'exagérer. Il faut voir le vrai bien, et le dire.",
+        "he": "בערב תלו את הציור על הקיר. הצפור הכחלה חיכה אליהם. לא צריך להגזים. צריך לראות את הטוב האמתי, ולומר אותו."
+      },
+      "glosses": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "kind-q1",
+      "prompt": {
+        "he": "למה השבח הראשון של נועה לא עזר ליעל?",
+        "en": "Why didn't Noa's first praise help Yael?",
+        "es": "¿Por qué el primer elogio de Noa no ayudó a Yael?",
+        "fr": "Pourquoi le premier compliment de Noa n'a-t-il pas aidé Yaël ?"
+      },
+      "options": {
+        "he": [
+          "הוא היה מוגזם ולא אמיתי",
+          "הוא היה שקט מדי",
+          "יעל לא שמעה"
+        ],
+        "en": [
+          "It was exaggerated and not true",
+          "It was too quiet",
+          "Yael did not hear"
+        ],
+        "es": [
+          "Era exagerado y no era verdad",
+          "Era demasiado bajo",
+          "Yael no lo oyó"
+        ],
+        "fr": [
+          "Il était exagéré et pas vrai",
+          "Il était trop faible",
+          "Yaël n'a pas entendu"
+        ]
+      },
+      "correctIndex": 0
+    },
+    {
+      "id": "kind-q2",
+      "prompt": {
+        "he": "מה דוד אמר שראה בציור?",
+        "en": "What did Uncle David say he saw in the drawing?",
+        "es": "¿Qué dijo el tío David que vio en el dibujo?",
+        "fr": "Qu'a dit l'oncle David avoir vu dans le dessin ?"
+      },
+      "options": {
+        "he": [
+          "יעל ציירה כל נוצה בסבלנות",
+          "הציור מושלם",
+          "הציפור עפה"
+        ],
+        "en": [
+          "Yael drew every feather with patience",
+          "The drawing is perfect",
+          "The bird flew away"
+        ],
+        "es": [
+          "Yael dibujó cada pluma con paciencia",
+          "El dibujo es perfecto",
+          "El pájaro voló"
+        ],
+        "fr": [
+          "Yaël a dessiné chaque plume avec patience",
+          "Le dessin est parfait",
+          "L'oiseau s'est envolé"
+        ]
+      },
+      "correctIndex": 0
+    },
+    {
+      "id": "kind-q3",
+      "prompt": {
+        "he": "מה יעל אמרה לנועה בסוף?",
+        "en": "What did Yael say to Noa at the end?",
+        "es": "¿Qué le dijo Yael a Noa al final?",
+        "fr": "Qu'a dit Yaël à Noa à la fin ?"
+      },
+      "options": {
+        "he": [
+          "את החזקת את הדף בשקט וזה עזר לי",
+          "אל תדברי איתי",
+          "הציור שלי הכי טוב"
+        ],
+        "en": [
+          "You held the page quietly and it helped me",
+          "Don't talk to me",
+          "My drawing is the best"
+        ],
+        "es": [
+          "Sujetaste la hoja en silencio y me ayudó",
+          "No me hables",
+          "Mi dibujo es el mejor"
+        ],
+        "fr": [
+          "Tu as tenu la feuille en silence et ça m'a aidée",
+          "Ne me parle pas",
+          "Mon dessin est le meilleur"
+        ]
+      },
+      "correctIndex": 0
+    }
+  ],
+  "credits": {
+    "author": "סיפור מקורי של סיפורי דוד",
+    "illustrator": "סיפורי דוד",
+    "source": "סיפור מקורי של סיפורי דוד בהשראת עקרון ההערכה הכנה של דייל קארנגי"
+  }
+}
 ];
