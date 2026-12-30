@@ -46,34 +46,32 @@ export function spreadIncludesLast(pageIndex: number, total: number): boolean {
 }
 
 /**
- * Target of a "next" page turn. Single view: one page forward. Book
- * view: cover → first spread, then a whole spread at a time; stays put
- * when the current spread already holds the last page.
+ * Target of a "next" page turn. Book view shows both illustrations
+ * but only the active page's text, so next steps the ACTIVE page:
+ * within the spread first (text switches, no flip), then on to the
+ * next spread's first page. Cover -> page 0; stays put on the last
+ * page. Same stepping as single view; `bookView` is kept in the
+ * signature for call-site clarity.
  */
 export function nextPageIndex(
   pageIndex: number,
   total: number,
   bookView: boolean,
 ): number {
+  void bookView;
   if (total <= 0) return -1;
-  if (!bookView) return Math.min(pageIndex + 1, total - 1);
-  if (pageIndex < 0) return 0;
-  const next = spreadStart(pageIndex) + 2;
-  return next < total ? next : pageIndex;
+  return Math.min(pageIndex + 1, total - 1);
 }
 
 /**
- * Target of a "previous" page turn. Single view: one page back. Book
- * view: a whole spread back, and from the first spread back to the
- * cover.
+ * Target of a "previous" page turn: one active page back (within
+ * the spread first), and from page 0 back to the cover.
  */
 export function prevPageIndex(
   pageIndex: number,
   total: number,
   bookView: boolean,
 ): number {
-  if (!bookView) return Math.max(pageIndex - 1, -1);
-  if (pageIndex < 0) return -1;
-  const start = spreadStart(pageIndex);
-  return start === 0 ? -1 : start - 2;
+  void total;
+  return Math.max(pageIndex - 1, -1);
 }

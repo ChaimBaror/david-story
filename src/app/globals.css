@@ -123,3 +123,13 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .eq-bar { animation: none; }
 }
+
+/* Book view: active page text fades in when it switches within a spread. */
+.book-text-in { animation: book-text-in 280ms ease-out both; }
+@keyframes book-text-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-text-in { animation: none; }
+}

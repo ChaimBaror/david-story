@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
 import { MixedReader } from "@/components/reader/MixedReader";
 import { PageFlip } from "@/components/reader/PageFlip";
-import { BookSpread } from "@/components/reader/BookSpread";
+import { BookSpread, type PagePart } from "@/components/reader/BookSpread";
+import { EdgeTurn, ReaderProgress } from "@/components/reader/ReaderNav";
 import { LanguageSelect } from "@/components/reader/LanguageSelect";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
 import { ListenButton } from "@/components/reader/ListenButton";
@@ -13,7 +14,6 @@ import { useNarrationRate } from "@/components/reader/useNarrationRate";
 import {
   nextPageIndex,
   prevPageIndex,
-  spreadIncludesLast,
   spreadKey,
   spreadPages,
 } from "@/lib/book-view";
@@ -144,9 +144,7 @@ export function Reader({ story, native, target }: ReaderProps) {
     if (
       !finishedRef.current &&
       story.pages.length > 0 &&
-      (bookView
-        ? spreadIncludesLast(pageIndex, story.pages.length)
-        : pageIndex === story.pages.length - 1)
+      pageIndex === story.pages.length - 1
     ) {
       finishedRef.current = true;
       trackActivity({
@@ -518,12 +516,11 @@ export function Reader({ story, native, target }: ReaderProps) {
   const visiblePages = bookView
     ? spreadPages(pageIndex, totalPages)
     : [pageIndex];
-  const atEnd = bookView
-    ? spreadIncludesLast(pageIndex, totalPages)
-    : isLastPage;
+  const atEnd = isLastPage;
 
   /** One page (cover when index is -1): illustration + text + listen. */
-  function renderPage(index: number, compact: boolean) {
+  function renderPage(index: number, part: PagePart) {
+    const compact = part === "illustration";
     const pg: Page | undefined = index >= 0 ? story.pages[index] : undefined;
     const text =
       pg === undefined
@@ -532,8 +529,7 @@ export function Reader({ story, native, target }: ReaderProps) {
           ? pg.textNikud
           : pg.text[lang];
     const isPlayingThis = playingUnit === index;
-    return (
-      <>
+    const illustration = (
         <div
           className={`relative aspect-[4/3] w-full bg-amber-50 ${pg === undefined ? "cursor-pointer" : ""}`}
           {...(pg === undefined
@@ -586,7 +582,8 @@ export function Reader({ story, native, target }: ReaderProps) {
             </span>
           )}
         </div>
-
+    );
+    const textBlock = (
         <div
           className={`space-y-4 pb-2 ${compact ? "p-3 sm:p-5" : "p-5 sm:p-7"}`}
         >
@@ -637,6 +634,13 @@ export function Reader({ story, native, target }: ReaderProps) {
             </>
           )}
         </div>
+    );
+    if (part === "illustration") return illustration;
+    if (part === "text") return textBlock;
+    return (
+      <>
+        {illustration}
+        {textBlock}
       </>
     );
   }
@@ -667,6 +671,7 @@ export function Reader({ story, native, target }: ReaderProps) {
           );
         }}
       >
+        <div className="relative @container">
         <PageFlip
           key={bookView ? "book" : "single"}
           pageKey={bookView ? spreadKey(pageIndex) : pageIndex}
@@ -678,50 +683,27 @@ export function Reader({ story, native, target }: ReaderProps) {
             pages={visiblePages}
             activeIndex={pageIndex}
             renderPage={renderPage}
+            onSelectPage={(index) => goTo(index)}
+            pageLabel={(index) =>
+              fill(t.pageOf, { page: index + 1, total: totalPages })
+            }
           />
         </PageFlip>
-        <div className="px-5 pb-5 sm:px-7 sm:pb-7">
-          <nav
-            aria-label={t.pageNav}
-            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"
-          >
-            <button
-              type="button"
-              onClick={() =>
-                goTo(prevPageIndex(pageIndex, totalPages, bookView))
-              }
-              disabled={pageIndex === -1}
-              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {isRtl(uiLang) ? "→" : "←"} {t.prev}
-            </button>
-            <span className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm" aria-live="polite">
-              {pageIndex === -1
-                ? t.cover
-                : visiblePages.length === 2
-                  ? fill(t.pagesOf, {
-                      from: visiblePages[0] + 1,
-                      to: visiblePages[1] + 1,
-                      total: totalPages,
-                    })
-                  : fill(t.pageOf, {
-                      page: pageIndex + 1,
-                      total: totalPages,
-                    })}
-            </span>
-            <button
-              type="button"
-              onClick={() =>
-                goTo(nextPageIndex(pageIndex, totalPages, bookView))
-              }
-              disabled={atEnd}
-              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {pageIndex === -1 ? t.startReading : t.next}{" "}
-              {isRtl(uiLang) ? "←" : "→"}
-            </button>
-          </nav>
+        <EdgeTurn
+          pageIndex={pageIndex}
+          totalPages={totalPages}
+          bookView={bookView}
+          rtl={isRtl(lang)}
+          onGo={goTo}
+        />
         </div>
+        <ReaderProgress
+          pageIndex={pageIndex}
+          totalPages={totalPages}
+          visiblePages={visiblePages}
+          thumbnails={[story.coverImage, ...story.pages.map((pg) => pg.image)]}
+          onGo={goTo}
+        />
       </section>
 
       {atEnd && (

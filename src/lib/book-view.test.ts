@@ -57,25 +57,25 @@ describe("page turns", () => {
     expect(prevPageIndex(-1, 8, false)).toBe(-1);
   });
 
-  it("book view turns a whole spread", () => {
+  it("book view steps the active page within the spread first", () => {
     expect(nextPageIndex(-1, 8, true)).toBe(0);
-    expect(nextPageIndex(0, 8, true)).toBe(2);
-    // Active page is the second of the spread (narration): still the
-    // next spread, not one page.
+    // First page of a spread -> second page, same spread (text switch).
+    expect(nextPageIndex(0, 8, true)).toBe(1);
+    expect(nextPageIndex(2, 8, true)).toBe(3);
+    // Second page -> next spread's first page.
     expect(nextPageIndex(1, 8, true)).toBe(2);
     expect(nextPageIndex(5, 8, true)).toBe(6);
-    // Final spread: nowhere further.
-    expect(nextPageIndex(6, 8, true)).toBe(6);
+    // Last page: nowhere further; odd length reaches its single page.
+    expect(nextPageIndex(6, 8, true)).toBe(7);
     expect(nextPageIndex(7, 8, true)).toBe(7);
-    // Odd length: last single page is reachable.
-    expect(nextPageIndex(4, 7, true)).toBe(6);
+    expect(nextPageIndex(5, 7, true)).toBe(6);
     expect(nextPageIndex(6, 7, true)).toBe(6);
   });
 
-  it("book view goes back a spread, then to the cover", () => {
-    expect(prevPageIndex(7, 8, true)).toBe(4);
-    expect(prevPageIndex(2, 8, true)).toBe(0);
-    expect(prevPageIndex(1, 8, true)).toBe(-1);
+  it("book view steps back within the spread, then to the cover", () => {
+    expect(prevPageIndex(7, 8, true)).toBe(6);
+    expect(prevPageIndex(6, 8, true)).toBe(5);
+    expect(prevPageIndex(1, 8, true)).toBe(0);
     expect(prevPageIndex(0, 8, true)).toBe(-1);
     expect(prevPageIndex(-1, 8, true)).toBe(-1);
   });
