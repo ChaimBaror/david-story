@@ -8,6 +8,8 @@ import { PageFlip } from "@/components/reader/PageFlip";
 import { BookSpread } from "@/components/reader/BookSpread";
 import { LanguageSelect } from "@/components/reader/LanguageSelect";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
+import { ListenButton } from "@/components/reader/ListenButton";
+import { useNarrationRate } from "@/components/reader/useNarrationRate";
 import {
   nextPageIndex,
   prevPageIndex,
@@ -19,7 +21,6 @@ import {
   SettingsSection,
   useAutoAdvance,
   useBookView,
-  useSettings,
 } from "@/components/Settings";
 import { rememberLastRead } from "@/components/useLastRead";
 import { useStoryLang } from "@/components/useStoryLang";
@@ -96,6 +97,12 @@ export function Reader({ story, native, target }: ReaderProps) {
   const [playingUnit, setPlayingUnit] = useState<number | null>(null);
   const [loadingUnit, setLoadingUnit] = useState<number | null>(null);
   const [currentWord, setCurrentWord] = useState(-1);
+  const [progress, setProgress] = useState(0);
+  const [narrationRate] = useNarrationRate();
+  const narrationRateRef = useRef(narrationRate);
+  useEffect(() => {
+    narrationRateRef.current = narrationRate;
+  }, [narrationRate]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const speakTokenRef = useRef(0);
   const rafRef = useRef<number | null>(null);
@@ -107,7 +114,6 @@ export function Reader({ story, native, target }: ReaderProps) {
   useEffect(() => {
     autoAdvanceRef.current = autoAdvance;
   }, [autoAdvance]);
-  const { openSettings } = useSettings();
   const [bookView] = useBookView();
   // Load every illustration up front (idle, low priority) so page
   // turns never wait; sizes match what the reader displays.
@@ -169,6 +175,7 @@ export function Reader({ story, native, target }: ReaderProps) {
     setPlayingUnit(null);
     setLoadingUnit(null);
     setCurrentWord(-1);
+    setProgress(0);
   }
 
   const totalUnits = isPictureBook ? story.pages.length : story.sentences.length;
@@ -207,13 +214,24 @@ export function Reader({ story, native, target }: ReaderProps) {
     const token = speakTokenRef.current;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = SPEECH_LANG[lang];
-    utterance.rate = 0.9;
+    utterance.rate = 0.9 * narrationRateRef.current;
     utterance.onend = () => {
       if (speakTokenRef.current === token) handleUnitEnded(unitIndex);
     };
     utterance.onerror = () => setSpeaking(false);
     setSpeaking(true);
     setPlayingUnit(unitIndex);
+    const estimatedMs =
+      Math.max(text.split(/\s+/).filter(Boolean).length * 450, 1000) /
+      narrationRateRef.current;
+    let startedAt: number | null = null;
+    const tick = (now: number) => {
+      if (speakTokenRef.current !== token) return;
+      if (startedAt === null) startedAt = now;
+      setProgress(Math.min(1, (now - startedAt) / estimatedMs));
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
     window.speechSynthesis.speak(utterance);
   }
 
@@ -248,6 +266,7 @@ export function Reader({ story, native, target }: ReaderProps) {
         if (speakTokenRef.current !== token) return;
         setLoadingUnit(null);
         const audio = new Audio(blobUrl);
+        audio.playbackRate = narrationRateRef.current;
         audioRef.current = audio;
         setPlayingUnit(unitIndex);
         setSpeaking(true);
@@ -259,6 +278,8 @@ export function Reader({ story, native, target }: ReaderProps) {
             else break;
           }
           setCurrentWord(word);
+          audio.playbackRate = narrationRateRef.current;
+          if (audio.duration > 0) setProgress(tNow / audio.duration);
           if (!audio.paused && !audio.ended) rafRef.current = requestAnimationFrame(tick);
         };
         audio.onplay = () => { rafRef.current = requestAnimationFrame(tick); };
@@ -339,16 +360,6 @@ export function Reader({ story, native, target }: ReaderProps) {
         value={lang}
         onChange={setLang}
       />
-      <div className="text-center">
-        <button
-          type="button"
-          onClick={openSettings}
-          aria-label={t.settings}
-          className="min-h-11 rounded-full bg-white px-4 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
-        >
-          ⚙️ {t.settings}
-        </button>
-      </div>
     </div>
   );
 
@@ -482,7 +493,7 @@ export function Reader({ story, native, target }: ReaderProps) {
                   aria-label={t.listenSentence}
                   className="mt-1 shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 transition hover:bg-amber-200"
                 >
-                  {loadingUnit === sentenceIndex ? t.loading : playingUnit === sentenceIndex && speaking ? t.pause : t.listen}
+                  {loadingUnit === sentenceIndex ? t.loading : playingUnit === sentenceIndex && speaking ? `⏸ ${t.pause}` : `▶ ${t.listen}`}
                 </button>
                 <p
                   dir={isRtl(lang) ? "rtl" : "ltr"}
@@ -602,25 +613,27 @@ export function Reader({ story, native, target }: ReaderProps) {
               >
                 {text !== undefined && renderWords(index, text)}
               </p>
-              <button
-                type="button"
-                onClick={() => {
+              <ListenButton
+                compact={compact}
+                state={
+                  loadingUnit === index
+                    ? "loading"
+                    : isPlayingThis && speaking
+                      ? "playing"
+                      : isPlayingThis
+                        ? "paused"
+                        : "idle"
+                }
+                progress={isPlayingThis ? progress : 0}
+                onToggle={() => {
                   if (index !== pageIndex) setPageIndex(index);
                   speak(index, pg.text[lang]);
                 }}
-                aria-label={t.listenPage}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
-                  speaking && isPlayingThis
-                    ? "bg-amber-500 text-white"
-                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
-                }`}
-              >
-                {loadingUnit === index
-                  ? t.loading
-                  : speaking && isPlayingThis
-                    ? t.pause
-                    : t.listen}
-              </button>
+                onRestart={() => {
+                  if (index !== pageIndex) setPageIndex(index);
+                  startUnit(index);
+                }}
+              />
             </>
           )}
         </div>

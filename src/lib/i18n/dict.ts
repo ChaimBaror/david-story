@@ -55,6 +55,9 @@ export interface Dict {
   readUndo: string;
   listen: string;
   pause: string;
+  stopNarration: string;
+  restartNarration: string;
+  narrationSpeed: string;
   loading: string;
   listenSentence: string;
   listenPage: string;
@@ -134,6 +137,8 @@ export interface Dict {
   loadMore: string;
   searchPlaceholder: string;
   searchNoResults: string;
+  filters: string;
+  filtersActive: string;
   reasonNew: string;
   reasonAge: string;
   storyFiltersTitle: string;
@@ -227,8 +232,11 @@ const he: Dict = {
   finishedScore: "סיימת: {correct} מתוך {total} תשובות נכונות 🎉",
   markRead: "סמן כנקרא",
   readUndo: "✓ נקרא — לחץ לביטול",
-  listen: "🔊 האזנה",
-  pause: "⏸ השהה",
+  listen: "האזנה",
+  pause: "השהה",
+  stopNarration: "עצור",
+  restartNarration: "מההתחלה",
+  narrationSpeed: "מהירות הקראה",
   loading: "⏳ טוען…",
   listenSentence: "השמע את המשפט",
   listenPage: "השמע את העמוד",
@@ -310,7 +318,9 @@ const he: Dict = {
   partnerNoResults: "אין סיפורים שמתאימים לפילטרים — נסו לרכך אותם בהגדרות ⚙️",
   loadMore: "עוד סיפורים",
   searchPlaceholder: "🔎 חיפוש סיפור…",
-  searchNoResults: "לא נמצא סיפור כזה",  reasonNew: "✨ חדש",
+  searchNoResults: "לא נמצא סיפור כזה",
+  filters: "סינון",
+  filtersActive: "סינון, {count} פעילים",  reasonNew: "✨ חדש",
   reasonAge: "מתאים לגיל {age}",
   storyFiltersTitle: "סינון סיפורים",
   learnedTitle: "העדפות שנלמדו מהקריאה",
@@ -445,8 +455,11 @@ const en: Dict = {
   finishedScore: "Done: {correct} of {total} correct 🎉",
   markRead: "Mark as read",
   readUndo: "✓ Read — tap to undo",
-  listen: "🔊 Listen",
-  pause: "⏸ Pause",
+  listen: "Listen",
+  pause: "Pause",
+  stopNarration: "Stop",
+  restartNarration: "Restart",
+  narrationSpeed: "Narration speed",
   loading: "⏳ Loading…",
   listenSentence: "Play the sentence",
   listenPage: "Play the page",
@@ -528,7 +541,9 @@ const en: Dict = {
   partnerNoResults: "No stories match the filters — try relaxing them in Settings ⚙️",
   loadMore: "More stories",
   searchPlaceholder: "🔎 Search a story…",
-  searchNoResults: "No such story found",  reasonNew: "✨ New",
+  searchNoResults: "No such story found",
+  filters: "Filters",
+  filtersActive: "Filters, {count} active",  reasonNew: "✨ New",
   reasonAge: "Fits age {age}",
   storyFiltersTitle: "Story filters",
   learnedTitle: "Preferences learned from reading",
@@ -663,8 +678,11 @@ const es: Dict = {
   finishedScore: "Terminado: {correct} de {total} correctas 🎉",
   markRead: "Marcar como leído",
   readUndo: "✓ Leído — toca para deshacer",
-  listen: "🔊 Escuchar",
-  pause: "⏸ Pausar",
+  listen: "Escuchar",
+  pause: "Pausar",
+  stopNarration: "Parar",
+  restartNarration: "Reiniciar",
+  narrationSpeed: "Velocidad de narración",
   loading: "⏳ Cargando…",
   listenSentence: "Escuchar la frase",
   listenPage: "Escuchar la página",
@@ -746,7 +764,9 @@ const es: Dict = {
   partnerNoResults: "Ningún cuento coincide con los filtros: prueba a relajarlos en Ajustes ⚙️",
   loadMore: "Más cuentos",
   searchPlaceholder: "🔎 Buscar un cuento…",
-  searchNoResults: "No se encontró ese cuento",  reasonNew: "✨ Nuevo",
+  searchNoResults: "No se encontró ese cuento",
+  filters: "Filtros",
+  filtersActive: "Filtros, {count} activos",  reasonNew: "✨ Nuevo",
   reasonAge: "Para {age} años",
   storyFiltersTitle: "Filtros de cuentos",
   learnedTitle: "Preferencias aprendidas de la lectura",
@@ -881,8 +901,11 @@ const fr: Dict = {
   finishedScore: "Terminé : {correct} bonnes réponses sur {total} 🎉",
   markRead: "Marquer comme lu",
   readUndo: "✓ Lu — toucher pour annuler",
-  listen: "🔊 Écouter",
-  pause: "⏸ Pause",
+  listen: "Écouter",
+  pause: "Pause",
+  stopNarration: "Arrêter",
+  restartNarration: "Recommencer",
+  narrationSpeed: "Vitesse de narration",
   loading: "⏳ Chargement…",
   listenSentence: "Écouter la phrase",
   listenPage: "Écouter la page",
@@ -965,6 +988,8 @@ const fr: Dict = {
   loadMore: "Plus d'histoires",
   searchPlaceholder: "🔎 Rechercher une histoire…",
   searchNoResults: "Histoire introuvable",
+  filters: "Filtres",
+  filtersActive: "Filtres, {count} actifs",
   reasonNew: "✨ Nouveau",
   reasonAge: "Pour les {age} ans",
   storyFiltersTitle: "Filtres d'histoires",

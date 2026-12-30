@@ -7,6 +7,8 @@ import { ModerationGuard } from "@/components/ModerationGuard";
 import { PageFlip } from "@/components/reader/PageFlip";
 import { BookSpread } from "@/components/reader/BookSpread";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
+import { ListenButton } from "@/components/reader/ListenButton";
+import { useNarrationRate } from "@/components/reader/useNarrationRate";
 import {
   nextPageIndex,
   prevPageIndex,
@@ -53,6 +55,14 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
   // -1 is the cover; 0..pages.length-1 are the story pages.
   const [pageIndex, setPageIndex] = useState(-1);
   const [speaking, setSpeaking] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [narrationRate] = useNarrationRate();
+  const narrationRateRef = useRef(narrationRate);
+  useEffect(() => {
+    narrationRateRef.current = narrationRate;
+    if (audioRef.current) audioRef.current.playbackRate = narrationRate;
+  }, [narrationRate]);
   const [currentWord, setCurrentWord] = useState(-1);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -87,7 +97,22 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     audioRef.current = null;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setSpeaking(false);
+    setPaused(false);
+    setProgress(0);
     setCurrentWord(-1);
+  }
+
+  /** Pause / resume the current page narration in place. */
+  function togglePause() {
+    if (paused) {
+      void audioRef.current?.play();
+      if ("speechSynthesis" in window) window.speechSynthesis.resume();
+      setPaused(false);
+    } else {
+      audioRef.current?.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.pause();
+      setPaused(true);
+    }
   }
 
   useEffect(() => stopAudio, []);
@@ -114,6 +139,8 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
 
     const finish = () => {
       setSpeaking(false);
+      setPaused(false);
+      setProgress(0);
       setCurrentWord(-1);
       if (autoAdvanceRef.current && index < book.pages.length - 1) {
         playPage(index + 1);
@@ -122,6 +149,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
 
     if (target.audioUrl) {
       const audio = new Audio(target.audioUrl);
+      audio.playbackRate = narrationRateRef.current;
       audioRef.current = audio;
       // Source timings when they align; otherwise estimate from the
       // audio duration (many partner books ship empty wordTimings).
@@ -139,6 +167,9 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       };
       const tick = () => {
         if (audioRef.current !== audio) return;
+        if (audio.duration > 0) {
+          setProgress(audio.currentTime / audio.duration);
+        }
         if (timings) {
           const now = audio.currentTime;
           const word = timings.findIndex(
@@ -167,7 +198,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       const words = text.split(/\s+/).filter(Boolean);
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "he-IL";
-      utterance.rate = 0.9;
+      utterance.rate = 0.9 * narrationRateRef.current;
       let boundarySeen = false;
       const startedAt = performance.now();
       const estimated = resolveWordTimings(
@@ -178,6 +209,9 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       const tick = () => {
         if (boundarySeen) return;
         const now = (performance.now() - startedAt) / 1000;
+        setProgress(
+          Math.min(1, now / Math.max(words.length * 0.45, 1)),
+        );
         const word = estimated.findIndex(
           (timing) => now >= timing.start && now < timing.end,
         );
@@ -368,20 +402,17 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
               >
                 {renderText(index)}
               </p>
-              <button
-                type="button"
-                onClick={() =>
-                  isPlayingThis ? stopAudio() : playPage(index)
+              <ListenButton
+                compact={compact}
+                state={
+                  isPlayingThis ? (paused ? "paused" : "playing") : "idle"
                 }
-                aria-label={t.listenPage}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
-                  isPlayingThis
-                    ? "bg-amber-500 text-white"
-                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
-                }`}
-              >
-                {isPlayingThis ? t.pause : t.listen}
-              </button>
+                progress={isPlayingThis ? progress : 0}
+                onToggle={() =>
+                  isPlayingThis ? togglePause() : playPage(index)
+                }
+                onRestart={() => playPage(index)}
+              />
             </>
           )}
         </div>

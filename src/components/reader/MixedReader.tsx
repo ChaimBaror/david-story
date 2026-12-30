@@ -7,11 +7,12 @@ import {
   SettingsSection,
   useAutoAdvance,
   useBookView,
-  useSettings,
 } from "@/components/Settings";
 import { BookSpread } from "@/components/reader/BookSpread";
 import { LanguageSelect } from "@/components/reader/LanguageSelect";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
+import { ListenButton } from "@/components/reader/ListenButton";
+import { useNarrationRate } from "@/components/reader/useNarrationRate";
 import {
   nextPageIndex,
   prevPageIndex,
@@ -161,12 +162,18 @@ export function MixedReader({
   const [playingPage, setPlayingPage] = useState<number | null>(null);
   const [currentWord, setCurrentWord] = useState(-1);
   const [speaking, setSpeaking] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [narrationRate] = useNarrationRate();
+  const narrationRateRef = useRef(narrationRate);
+  useEffect(() => {
+    narrationRateRef.current = narrationRate;
+  }, [narrationRate]);
   const [autoAdvance] = useAutoAdvance();
   const autoAdvanceRef = useRef(autoAdvance);
   useEffect(() => {
     autoAdvanceRef.current = autoAdvance;
   }, [autoAdvance]);
-  const { openSettings } = useSettings();
   const [bookView] = useBookView();
   // Load every illustration up front (idle, low priority) so page
   // turns never wait; sizes match what the reader displays.
@@ -190,6 +197,8 @@ export function MixedReader({
     audioRef.current = null;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setSpeaking(false);
+    setPaused(false);
+    setProgress(0);
     setPlayingLine(null);
     setPlayingPage(null);
     setCurrentWord(-1);
@@ -212,6 +221,7 @@ export function MixedReader({
     lineIndex: number,
     rate: number,
     token: number,
+    totalLines = 1,
   ): Promise<void> {
     return new Promise((resolve) => {
       if (!segment) {
@@ -241,6 +251,11 @@ export function MixedReader({
               else break;
             }
             setCurrentWord(word);
+            if (audio.duration > 0) {
+              setProgress(
+                Math.min(1, (lineIndex + audio.currentTime / audio.duration) / totalLines),
+              );
+            }
             if (!audio.paused && !audio.ended) {
               rafRef.current = requestAnimationFrame(tick);
             }
@@ -272,7 +287,15 @@ export function MixedReader({
       for (let i = 0; i < pageLines.length; i++) {
         if (tokenRef.current !== token) return;
         setCurrentWord(-1);
-        await playSegment(segmentFor(pageLines[i]), pageLines[i], i, 1, token);
+        setProgress(i / pageLines.length);
+        await playSegment(
+          segmentFor(pageLines[i]),
+          pageLines[i],
+          i,
+          narrationRateRef.current,
+          token,
+          pageLines.length,
+        );
       }
       if (tokenRef.current !== token) return;
       const next = nextUnitIndex(index, mixed.pages.length, autoAdvanceRef.current);
@@ -285,7 +308,16 @@ export function MixedReader({
 
   function playPage(index: number = pageIndex) {
     if (speaking && playingPage === index) {
-      stopAudio();
+      // Pause / resume the page narration in place.
+      if (paused) {
+        void audioRef.current?.play();
+        if ("speechSynthesis" in window) window.speechSynthesis.resume();
+        setPaused(false);
+      } else {
+        audioRef.current?.pause();
+        if ("speechSynthesis" in window) window.speechSynthesis.pause();
+        setPaused(true);
+      }
       return;
     }
     if (index >= 0) {
@@ -669,14 +701,9 @@ export function MixedReader({
         />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <button
-          type="button"
-          onClick={openSettings}
-          aria-label={t.settings}
-          className="min-h-11 rounded-full bg-teal-600 px-4 py-2 font-semibold text-white transition hover:bg-teal-700"
-        >
-          ⚙️ {t.settings} · {t.dosageLabels[dosage - 1]}
-        </button>
+        <span className="inline-flex min-h-11 items-center rounded-full bg-teal-50 px-4 py-2 font-semibold text-teal-900 ring-1 ring-teal-200">
+          {t.dosageLabels[dosage - 1]}
+        </span>
         <button
           type="button"
           onClick={() => { stopAudio(); onExit(); }}
@@ -780,18 +807,19 @@ export function MixedReader({
                   renderLine(line, i, index, pageLines, compact),
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => playPage(index)}
-                aria-label={t.listenPage}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
-                  isPlayingThis
-                    ? "bg-teal-600 text-white"
-                    : "bg-teal-100 text-teal-900 hover:bg-teal-200"
-                }`}
-              >
-                {isPlayingThis ? t.pause : t.listen}
-              </button>
+              <ListenButton
+                tone="teal"
+                compact={compact}
+                state={
+                  isPlayingThis ? (paused ? "paused" : "playing") : "idle"
+                }
+                progress={isPlayingThis ? progress : 0}
+                onToggle={() => playPage(index)}
+                onRestart={() => {
+                  setPageIndex(index);
+                  void playFromPage(index);
+                }}
+              />
             </>
           )}
         </div>
