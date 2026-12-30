@@ -213,7 +213,7 @@ export function HomeClient({
         </div>
       </section>
 
-      <section aria-label={t.library}>
+      <section id="library" aria-label={t.library} className="scroll-mt-6">
         <h2 className="mb-3 text-2xl font-bold">
           {t.library}{" "}
           <span className="text-base font-medium text-stone-500">

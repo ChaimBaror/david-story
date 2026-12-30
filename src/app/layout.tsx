@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { MobileNav, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SettingsProvider } from "@/components/Settings";
 import { DICT } from "@/lib/i18n/dict";
 import { UiLangProvider } from "@/lib/i18n/UiLang";
 import "./globals.css";
@@ -17,9 +18,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="he" dir="rtl">
       <body className="min-h-screen bg-amber-50 text-stone-800 antialiased">
         <UiLangProvider>
-          <SiteHeader />
-          <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
-          <SiteFooter />
+          <SettingsProvider>
+            <SiteHeader />
+            {/* Bottom padding keeps content clear of the mobile navbar. */}
+            <main className="mx-auto max-w-5xl px-4 pt-8 pb-24 md:pb-8">
+              {children}
+            </main>
+            <SiteFooter />
+            <MobileNav />
+          </SettingsProvider>
         </UiLangProvider>
       </body>
     </html>

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
+import { SettingsButton, useSettings } from "@/components/Settings";
 import { useUiLang } from "@/lib/i18n/UiLang";
-import { LANGS, LANG_LABELS, type Lang } from "@/lib/types";
 
-/** Header with the site name and the interface-language selector. */
+/** Header with the site name and the one settings (⚙️) entry point. */
 export function SiteHeader() {
-  const { uiLang, setUiLang, t } = useUiLang();
+  const { t } = useUiLang();
   return (
     <header className="border-b border-amber-100 bg-white/80">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
@@ -17,22 +19,7 @@ export function SiteHeader() {
           <span className="hidden text-sm text-stone-500 sm:inline">
             {t.tagline}
           </span>
-          <label className="flex items-center gap-1.5 text-sm font-medium text-stone-600">
-            <span aria-hidden="true">🌐</span>
-            <span className="sr-only">{t.uiLanguage}</span>
-            <select
-              aria-label={t.uiLanguage}
-              value={uiLang}
-              onChange={(event) => setUiLang(event.target.value as Lang)}
-              className="rounded-xl border border-amber-200 bg-white px-2 py-1.5 text-sm font-semibold text-stone-800"
-            >
-              {LANGS.map((lang) => (
-                <option key={lang} value={lang}>
-                  {LANG_LABELS[lang]}
-                </option>
-              ))}
-            </select>
-          </label>
+          <SettingsButton />
         </div>
       </div>
     </header>
@@ -42,8 +29,83 @@ export function SiteHeader() {
 export function SiteFooter() {
   const { t } = useUiLang();
   return (
-    <footer className="border-t border-amber-100 py-6 text-center text-sm text-stone-500">
+    <footer className="border-t border-amber-100 px-4 pt-6 pb-28 text-center text-sm text-stone-500 md:pb-6">
       {t.siteName} · English · Español · Français · עברית
     </footer>
+  );
+}
+
+export const LAST_STORY_KEY = "sipurei-dod:last-story";
+export const LAST_STORY_EVENT = "sipurei-dod:last-story";
+
+function subscribeLastStory(onChange: () => void): () => void {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(LAST_STORY_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(LAST_STORY_EVENT, onChange);
+  };
+}
+
+/** Remember the last opened story so "Continue" in the navbar is real. */
+export function rememberLastStory(slug: string) {
+  window.localStorage.setItem(LAST_STORY_KEY, slug);
+  window.dispatchEvent(new Event(LAST_STORY_EVENT));
+}
+
+function useLastStory(): string | null {
+  return useSyncExternalStore(
+    subscribeLastStory,
+    () => window.localStorage.getItem(LAST_STORY_KEY),
+    () => null,
+  );
+}
+
+/**
+ * Mobile bottom navigation bar (hidden from md up, where the header is
+ * enough). Fixed, safe-area aware; page content gets bottom padding in
+ * the layout/footer so nothing hides underneath it.
+ */
+export function MobileNav() {
+  const { t } = useUiLang();
+  const { openSettings } = useSettings();
+  const pathname = usePathname();
+  const lastStory = useLastStory();
+  const onStory = pathname?.startsWith("/story/") ?? false;
+
+  const itemClass = (active: boolean) =>
+    `flex min-w-0 flex-1 flex-col items-center gap-0.5 px-1 py-2 text-xs font-semibold transition ${
+      active ? "text-amber-700" : "text-stone-500 hover:text-amber-700"
+    }`;
+
+  return (
+    <nav
+      aria-label={t.siteName}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-amber-100 bg-white/95 backdrop-blur md:hidden"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
+      <div className="mx-auto flex max-w-md items-stretch">
+        <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={itemClass(pathname === "/")}>
+          <span aria-hidden="true" className="text-xl leading-none">🏠</span>
+          {t.navHome}
+        </Link>
+        <Link href="/#library" className={itemClass(false)}>
+          <span aria-hidden="true" className="text-xl leading-none">📚</span>
+          {t.navLibrary}
+        </Link>
+        <Link
+          href={lastStory ? `/story/${lastStory}` : "/#library"}
+          aria-current={onStory ? "page" : undefined}
+          className={itemClass(onStory)}
+        >
+          <span aria-hidden="true" className="text-xl leading-none">📖</span>
+          {t.continueReading}
+        </Link>
+        <button type="button" onClick={openSettings} className={itemClass(false)}>
+          <span aria-hidden="true" className="text-xl leading-none">⚙️</span>
+          {t.settings}
+        </button>
+      </div>
+    </nav>
   );
 }

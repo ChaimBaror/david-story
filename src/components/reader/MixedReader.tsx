@@ -3,6 +3,12 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
+import {
+  SettingsSection,
+  useAutoAdvance,
+  useSettings,
+} from "@/components/Settings";
+import { nextUnitIndex } from "@/lib/playback";
 import { CONCEPT_AUDIO, MIXED_SEGMENTS, type MixedSegment } from "@/lib/mixed/audio";
 import {
   CHARACTERS,
@@ -143,6 +149,12 @@ export function MixedReader({
   const [playingLine, setPlayingLine] = useState<number | null>(null);
   const [currentWord, setCurrentWord] = useState(-1);
   const [speaking, setSpeaking] = useState(false);
+  const [autoAdvance] = useAutoAdvance();
+  const autoAdvanceRef = useRef(autoAdvance);
+  useEffect(() => {
+    autoAdvanceRef.current = autoAdvance;
+  }, [autoAdvance]);
+  const { openSettings } = useSettings();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tokenRef = useRef(0);
   const rafRef = useRef<number | null>(null);
@@ -221,20 +233,38 @@ export function MixedReader({
     });
   }
 
-  async function playPage(lines: RenderedLine[]) {
+  /**
+   * Narrate a page, then — with auto-advance on (default) — turn to the
+   * next page and keep going until the last page. Word-replay taps and
+   * concept cards never chain.
+   */
+  async function playFromPage(startIndex: number) {
+    stopAudio();
+    const token = tokenRef.current;
+    setSpeaking(true);
+    let index = startIndex;
+    for (;;) {
+      const pageLines = composePage(mixed.pages[index], base, target, dosage, forms);
+      for (let i = 0; i < pageLines.length; i++) {
+        if (tokenRef.current !== token) return;
+        setCurrentWord(-1);
+        await playSegment(segmentFor(pageLines[i]), pageLines[i], i, 1, token);
+      }
+      if (tokenRef.current !== token) return;
+      const next = nextUnitIndex(index, mixed.pages.length, autoAdvanceRef.current);
+      if (next === null) break;
+      index = next;
+      setPageIndex(index);
+    }
+    if (tokenRef.current === token) stopAudio();
+  }
+
+  function playPage() {
     if (speaking) {
       stopAudio();
       return;
     }
-    stopAudio();
-    const token = tokenRef.current;
-    setSpeaking(true);
-    for (let i = 0; i < lines.length; i++) {
-      if (tokenRef.current !== token) return;
-      setCurrentWord(-1);
-      await playSegment(segmentFor(lines[i]), lines[i], i, 1, token);
-    }
-    if (tokenRef.current === token) stopAudio();
+    if (pageIndex >= 0) void playFromPage(pageIndex);
   }
 
   /** Tap a target-language word: hear its line again, slowly. No translation. */
@@ -283,8 +313,15 @@ export function MixedReader({
   const questionLang: Lang = base === "en" ? "en" : "he";
 
   function goTo(index: number) {
-    stopAudio();
-    setPageIndex(Math.max(-1, Math.min(mixed.pages.length - 1, index)));
+    const clamped = Math.max(-1, Math.min(mixed.pages.length - 1, index));
+    const wasPlaying = speaking;
+    setPageIndex(clamped);
+    if (wasPlaying && clamped >= 0 && clamped !== pageIndex) {
+      // Manual swipe/button while listening: narration follows.
+      void playFromPage(clamped);
+    } else {
+      stopAudio();
+    }
   }
 
   function changePair(which: "base" | "target", lang: StoryLang) {
@@ -389,16 +426,7 @@ export function MixedReader({
 
   const controls = (
     <section className="space-y-4 rounded-3xl bg-teal-50 p-5 ring-1 ring-teal-100">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm text-stone-600">{t.mixedHint}</p>
-        <button
-          type="button"
-          onClick={() => { stopAudio(); onExit(); }}
-          className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-teal-900 ring-1 ring-teal-200 transition hover:bg-teal-100"
-        >
-          {t.mixedExit}
-        </button>
-      </div>
+      <p className="text-sm text-stone-600">{t.mixedHint}</p>
 
       <div className="flex flex-wrap items-end gap-4">
         <label className="space-y-1 text-sm font-semibold text-stone-700">
@@ -619,9 +647,32 @@ export function MixedReader({
     </section>
   );
 
+  /** Compact in-flow summary; pair/dosage/name live in the settings sheet. */
+  const settingsBar = (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <button
+        type="button"
+        onClick={openSettings}
+        aria-label={t.settings}
+        className="rounded-full bg-teal-600 px-4 py-2 font-semibold text-white transition hover:bg-teal-700"
+      >
+        🌙 {STORY_LANG_LABELS[base]} ← {STORY_LANG_LABELS[target]} ·{" "}
+        {t.dosageLabels[dosage - 1]} · ⚙️ {t.settings}
+      </button>
+      <button
+        type="button"
+        onClick={() => { stopAudio(); onExit(); }}
+        className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-teal-900 ring-1 ring-teal-200 transition hover:bg-teal-100"
+      >
+        {t.mixedExit}
+      </button>
+    </div>
+  );
+
   return (
     <div className="space-y-8">
-      {controls}
+      <SettingsSection>{controls}</SettingsSection>
+      {settingsBar}
 
       <section
         aria-label={t.pictureBookAria}
@@ -679,7 +730,7 @@ export function MixedReader({
               </div>
               <button
                 type="button"
-                onClick={() => void playPage(lines)}
+                onClick={playPage}
                 aria-label={t.listenPage}
                 className={`rounded-full px-4 py-2 font-medium transition ${
                   speaking

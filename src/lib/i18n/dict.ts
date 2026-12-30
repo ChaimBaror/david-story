@@ -84,6 +84,15 @@ export interface Dict {
   wordsLearned: string;
   tapWordHint: string;
   narrator: string;
+  settings: string;
+  close: string;
+  generalSettings: string;
+  thisStorySettings: string;
+  autoAdvance: string;
+  autoAdvanceHint: string;
+  navHome: string;
+  navLibrary: string;
+  continueReading: string;
   /** Topic/value chips: keyed by the Hebrew term stored in story data. */
   terms: Record<string, string>;
 }
@@ -178,6 +187,15 @@ const he: Dict = {
   wordsLearned: "המילים שלמדנו 🌟",
   tapWordHint: "לחצו על מילה בשפה החדשה כדי לשמוע אותה שוב, לאט.",
   narrator: "המספר",
+  settings: "הגדרות",
+  close: "סגירה",
+  generalSettings: "כללי",
+  thisStorySettings: "הסיפור הזה",
+  autoAdvance: "דפדוף אוטומטי בהקראה",
+  autoAdvanceHint: "כשההקראה מסתיימת, הסיפור עובר לעמוד הבא וממשיך. כבו כדי להישאר באותו עמוד.",
+  navHome: "בית",
+  navLibrary: "ספרייה",
+  continueReading: "המשך קריאה",
   terms: {
     שינה: "שינה",
     לילה: "לילה",
@@ -295,6 +313,15 @@ const en: Dict = {
   wordsLearned: "Words we learned 🌟",
   tapWordHint: "Tap a word in the new language to hear it again, slowly.",
   narrator: "Narrator",
+  settings: "Settings",
+  close: "Close",
+  generalSettings: "General",
+  thisStorySettings: "This story",
+  autoAdvance: "Auto-advance while listening",
+  autoAdvanceHint: "When narration ends, the story moves to the next page and keeps playing. Turn off to stay on the same page.",
+  navHome: "Home",
+  navLibrary: "Library",
+  continueReading: "Continue",
   terms: {
     שינה: "Sleep",
     לילה: "Night",
@@ -412,6 +439,15 @@ const es: Dict = {
   wordsLearned: "Palabras que aprendimos 🌟",
   tapWordHint: "Toca una palabra en el idioma nuevo para escucharla otra vez, despacio.",
   narrator: "Narrador",
+  settings: "Ajustes",
+  close: "Cerrar",
+  generalSettings: "General",
+  thisStorySettings: "Este cuento",
+  autoAdvance: "Avance automático al escuchar",
+  autoAdvanceHint: "Cuando termina la narración, el cuento pasa a la página siguiente y sigue. Desactívalo para quedarte en la misma página.",
+  navHome: "Inicio",
+  navLibrary: "Biblioteca",
+  continueReading: "Seguir leyendo",
   terms: {
     שינה: "Sueño",
     לילה: "Noche",
@@ -529,6 +565,15 @@ const fr: Dict = {
   wordsLearned: "Les mots appris 🌟",
   tapWordHint: "Touche un mot dans la nouvelle langue pour l'entendre encore, lentement.",
   narrator: "Narrateur",
+  settings: "Réglages",
+  close: "Fermer",
+  generalSettings: "Général",
+  thisStorySettings: "Cette histoire",
+  autoAdvance: "Avance automatique à l'écoute",
+  autoAdvanceHint: "Quand la narration se termine, l'histoire passe à la page suivante et continue. Désactive pour rester sur la même page.",
+  navHome: "Accueil",
+  navLibrary: "Bibliothèque",
+  continueReading: "Continuer",
   terms: {
     שינה: "Sommeil",
     לילה: "Nuit",
