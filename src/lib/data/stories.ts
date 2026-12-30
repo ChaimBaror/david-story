@@ -1,3 +1,4 @@
+import { CARNEGIE_BOOKS } from "@/lib/data/carnegie-books";
 import { GUEST_SERIES_BOOKS } from "@/lib/data/guest-series";
 import { MYSTORY_STORIES } from "@/lib/data/mystory-stories";
 import { ORIGINAL_PICTURE_BOOKS } from "@/lib/data/original-picture-books";
@@ -13,4 +14,5 @@ export const STORIES: StoryInput[] = [
   ...ORIGINAL_PICTURE_BOOKS,
   ...ORIGINAL_STORIES,
   ...GUEST_SERIES_BOOKS,
+  ...CARNEGIE_BOOKS,
 ];
