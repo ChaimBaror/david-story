@@ -7,9 +7,11 @@ import { PartnerSection } from "@/components/PartnerSection";
 import { SeriesShelf } from "@/components/SeriesShelf";
 import { useHomePrefs, type HomePrefs } from "@/components/useHomePrefs";
 import { useLearnedPrefs } from "@/components/useLearnedPrefs";
+import { useModeration } from "@/components/useModeration";
 import { fill, term } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { learnedBoost } from "@/lib/preference-learning";
+import { isVisible, ownKey } from "@/lib/moderation";
 import { matchesStoryFilter } from "@/lib/repo";
 import type { Story } from "@/lib/types";
 
@@ -30,6 +32,16 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
   const { t } = useUiLang();
   const [prefs] = useHomePrefs(initialPrefs);
   const [learned] = useLearnedPrefs();
+  const moderation = useModeration();
+  const approvedStories = useMemo(
+    () =>
+      stories.filter((story) => isVisible(moderation, ownKey(story.slug))),
+    [stories, moderation],
+  );
+  const visibleFeatured =
+    featured && isVisible(moderation, ownKey(featured.slug))
+      ? featured
+      : undefined;
 
   // Navbar "Library" from another page lands on /#library: make sure
   // the scroll actually happens after client navigation.
@@ -43,7 +55,7 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
 
   const visible = useMemo(() => {
     const hour = new Date().getHours();
-    return stories
+    return approvedStories
       .filter((story) =>
         matchesStoryFilter(story, {
           level: prefs.level,
@@ -64,23 +76,23 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
         }),
       }))
       .sort((a, b) => b.boost.factor - a.boost.factor);
-  }, [stories, prefs, learned]);
+  }, [approvedStories, prefs, learned]);
 
   return (
     <div className="space-y-10">
       <StorySearch />
 
-      {featured && (
+      {visibleFeatured && (
         <section aria-label={t.featuredStory}>
           <h2 className="mb-3 text-2xl font-bold">{t.featuredStory}</h2>
-          <StoryCard story={featured} native={prefs.native} target={prefs.target} />
+          <StoryCard story={visibleFeatured} native={prefs.native} target={prefs.target} />
         </section>
       )}
 
       <section aria-label={t.seriesTitle}>
         <h2 className="mb-1 text-2xl font-bold">{t.seriesTitle}</h2>
         <p className="mb-3 text-sm text-stone-500">{t.seriesHint}</p>
-        <SeriesShelf stories={stories} native={prefs.native} target={prefs.target} />
+        <SeriesShelf stories={approvedStories} native={prefs.native} target={prefs.target} />
       </section>
 
       <section id="library" aria-label={t.library} className="scroll-mt-6">

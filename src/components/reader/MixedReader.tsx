@@ -20,11 +20,9 @@ import {
   conceptForToken,
   isRtlStory,
   needsTransliteration,
-  readerNameForms,
   stripPunct,
   transliterationFor,
   type Dosage,
-  type LocalizedStoryText,
   type RenderedLine,
   type StoryLang,
 } from "@/lib/mixed/core";
@@ -44,8 +42,6 @@ interface MixedPrefs {
   dosage: Dosage;
   /** null = follow dosage default (on at 1-2, off at 3-4). */
   translit: boolean | null;
-  name: string;
-  forms: LocalizedStoryText;
 }
 
 const prefsCache = new Map<string, MixedPrefs>();
@@ -56,7 +52,12 @@ function readPrefs(defaults: MixedPrefs): MixedPrefs {
   const cached = prefsCache.get(raw);
   if (cached) return cached;
   try {
-    const parsed = { ...defaults, ...(JSON.parse(raw) as Partial<MixedPrefs>) };
+    const stored = JSON.parse(raw) as Partial<MixedPrefs> &
+      Record<string, unknown>;
+    // Reader-name personalization was removed; drop legacy fields.
+    delete stored.name;
+    delete stored.forms;
+    const parsed = { ...defaults, ...stored };
     if (!PAIR_LANGS.includes(parsed.base)) parsed.base = defaults.base;
     if (!PAIR_LANGS.includes(parsed.target)) parsed.target = defaults.target;
     if (parsed.base === parsed.target) parsed.target = defaults.target;
@@ -87,8 +88,6 @@ function useMixedPrefs(
       target: initialTarget,
       dosage: 1,
       translit: null,
-      name: "",
-      forms: readerNameForms(""),
     }),
     [initialBase, initialTarget],
   );
@@ -142,7 +141,7 @@ export function MixedReader({
   const { uiLang, t } = useUiLang();
   const isRead = useReadStatus(story.slug);
   const [prefs, updatePrefs] = useMixedPrefs(initialBase, initialTarget);
-  const { base, target, dosage, name, forms } = prefs;
+  const { base, target, dosage } = prefs;
   const translit = prefs.translit ?? dosage <= 2;
   const [pageIndex, setPageIndex] = useState(-1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -244,7 +243,7 @@ export function MixedReader({
     setSpeaking(true);
     let index = startIndex;
     for (;;) {
-      const pageLines = composePage(mixed.pages[index], base, target, dosage, forms);
+      const pageLines = composePage(mixed.pages[index], base, target, dosage);
       for (let i = 0; i < pageLines.length; i++) {
         if (tokenRef.current !== token) return;
         setCurrentWord(-1);
@@ -307,7 +306,7 @@ export function MixedReader({
   const page = pageIndex >= 0 ? mixed.pages[pageIndex] : undefined;
   const isLastPage = pageIndex === mixed.pages.length - 1;
   const lines = page
-    ? composePage(page, base, target, dosage, forms)
+    ? composePage(page, base, target, dosage)
     : [];
   const showTranslit = translit && needsTransliteration(base, target);
   const questionLang: Lang = base === "en" ? "en" : "he";
@@ -341,14 +340,6 @@ export function MixedReader({
     }
   }
 
-  function changeName(value: string) {
-    updatePrefs({ name: value, forms: readerNameForms(value) });
-  }
-
-  function changeForm(lang: StoryLang, value: string) {
-    updatePrefs({ forms: { ...forms, [lang]: value } });
-  }
-
   function renderLine(line: RenderedLine, lineIndex: number) {
     const tokens = line.text.split(/\s+/).filter(Boolean);
     const speakerName =
@@ -369,9 +360,6 @@ export function MixedReader({
         >
           {tokens.map((token, i) => {
             const isCurrent = playingLine === lineIndex && i === currentWord;
-            const isReaderName =
-              stripPunct(token) === stripPunct(forms[line.lang]) &&
-              name.trim() !== "";
             const conceptId = line.isTarget
               ? conceptForToken(token, line.lang, line.concepts)
               : undefined;
@@ -386,7 +374,6 @@ export function MixedReader({
                     ? "rounded bg-amber-200 font-extrabold text-stone-900"
                     : "",
                   conceptId ? "font-bold text-teal-700 underline decoration-dotted underline-offset-4" : "",
-                  isReaderName ? "rounded bg-amber-100 px-1 font-extrabold text-amber-900" : "",
                 ].join(" ")}
               >
                 {token}
@@ -496,37 +483,6 @@ export function MixedReader({
         )}
       </div>
 
-      <div className="flex flex-wrap items-end gap-4">
-        <label className="space-y-1 text-sm font-semibold text-stone-700">
-          <span className="block">{t.yourName}</span>
-          <input
-            value={name}
-            onChange={(e) => changeName(e.target.value)}
-            placeholder={t.namePlaceholder}
-            className="rounded-full bg-white px-4 py-2 ring-1 ring-teal-200"
-          />
-        </label>
-        {name.trim() !== "" && (
-          <div className="space-y-1">
-            <p className="text-xs font-semibold text-stone-500">
-              {t.nameInLanguages}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {PAIR_LANGS.map((lang) => (
-                <label key={lang} className="flex items-center gap-1 text-xs text-stone-500">
-                  {STORY_LANG_LABELS[lang]}
-                  <input
-                    value={forms[lang]}
-                    dir={isRtlStory(lang) ? "rtl" : "ltr"}
-                    onChange={(e) => changeForm(lang, e.target.value)}
-                    className="w-24 rounded-full bg-white px-3 py-1 text-sm text-stone-800 ring-1 ring-teal-200"
-                  />
-                </label>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
       <p className="text-xs text-stone-500">{t.tapWordHint}</p>
     </section>
   );
@@ -647,7 +603,7 @@ export function MixedReader({
     </section>
   );
 
-  /** Compact in-flow summary; pair/dosage/name live in the settings sheet. */
+  /** Compact in-flow summary; pair/dosage live in the settings sheet. */
   const settingsBar = (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <button

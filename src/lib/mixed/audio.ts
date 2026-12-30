@@ -6,8 +6,6 @@ import type { StoryLang } from "./core";
  * Per-line narration segments for mixed-language stories (he/en/ar,
  * narrator vs character voices), delivered as .mp3.b64 text like the
  * main narration. Word starts are estimated from duration/word length.
- * Lines whose displayed text contains the reader's name are recorded
- * without it (audioText in content.json); the name is text-highlighted.
  */
 export interface MixedSegment {
   audio: string;

@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useModeration } from "@/components/useModeration";
 import { useReadStatus } from "@/components/useReadStatus";
 import { GUEST_SERIES_EPISODES } from "@/lib/data/guest-series";
 import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
+import { isVisible, ownKey } from "@/lib/moderation";
 import { SPEECH_LANG, isRtl, type Lang, type Story } from "@/lib/types";
 
 /** Shape of one entry in GUEST_SERIES_EPISODES (slug null = not published yet). */
@@ -33,6 +35,7 @@ interface SeriesShelfProps {
  */
 export function SeriesShelf({ stories, native, target }: SeriesShelfProps) {
   const { uiLang } = useUiLang();
+  const moderation = useModeration();
   const bySlug = new Map(stories.map((story) => [story.slug, story]));
   return (
     <div
@@ -40,7 +43,7 @@ export function SeriesShelf({ stories, native, target }: SeriesShelfProps) {
       className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-0.5 py-1"
     >
       {GUEST_SERIES_EPISODES.map((episode: Episode) =>
-        episode.slug ? (
+        episode.slug && isVisible(moderation, ownKey(episode.slug)) ? (
           <AvailableEpisode
             key={episode.number}
             episode={episode}

@@ -3,7 +3,6 @@ import {
   MIXED_STORIES,
   composePage,
   needsTransliteration,
-  readerNameForms,
   substituteNames,
   transliterationFor,
   type Dosage,
@@ -11,7 +10,6 @@ import {
 } from "./core";
 
 const story = MIXED_STORIES["little-star-goes-to-sleep"];
-const forms = readerNameForms("חיים");
 
 function compose(
   pageIndex: number,
@@ -19,7 +17,7 @@ function compose(
   target: StoryLang,
   dosage: Dosage,
 ) {
-  return composePage(story.pages[pageIndex], base, target, dosage, forms);
+  return composePage(story.pages[pageIndex], base, target, dosage);
 }
 
 describe("mixed story content", () => {
@@ -106,46 +104,19 @@ describe("composePage other pairs", () => {
   });
 });
 
-describe("reader name personalization", () => {
-  it("known name gets customary forms per language", () => {
-    expect(readerNameForms("חיים")).toEqual({
-      he: "חיים",
-      en: "Chaim",
-      es: "Jaime",
-      fr: "Haïm",
-      ar: "حاييم",
-    });
-    expect(readerNameForms("chaim").ar).toBe("حاييم");
-  });
-
-  it("unknown name keeps its spelling in every language", () => {
-    const unknown = readerNameForms("זיו");
-    expect(unknown.he).toBe("זיו");
-    expect(unknown.en).toBe("זיו");
-    expect(unknown.ar).toBe("זיו");
-  });
-
-  it("empty name falls back to a friendly generic address", () => {
-    expect(readerNameForms("").he).toBe("חבר");
-    expect(readerNameForms("").en).toBe("friend");
-  });
-
-  it("character greets the reader by adapted name; recording omits it", () => {
+describe("no reader-name personalization", () => {
+  it("greetings address the reader generically, text matches recording", () => {
     const lines = compose(0, "he", "ar", 2);
-    expect(lines[1].text).toBe("مرحبا، حاييم!");
-    expect(lines[1].audioText).toBe("مرحبا!");
-    const echo = compose(0, "en", "he", 2);
-    expect(echo[2].text).toContain("Chaim");
-    expect(echo[2].audioText).not.toContain("Chaim");
+    expect(lines[1].text).toBe("مرحبا!");
+    expect(lines[1].audioText).toBe(lines[1].text);
   });
 });
 
 describe("character name placeholders", () => {
   it("localized names and vocative forms substitute per language", () => {
-    expect(substituteNames("{star}", "he", forms)).toBe("הכוכב הקטן");
-    expect(substituteNames("{star}", "ar", forms)).toBe("النجمة الصغيرة");
-    expect(substituteNames("{moon!}", "en", forms)).toBe("round moon");
-    expect(substituteNames("{reader}", "es", forms)).toBe("Jaime");
+    expect(substituteNames("{star}", "he")).toBe("הכוכב הקטן");
+    expect(substituteNames("{star}", "ar")).toBe("النجمة الصغيرة");
+    expect(substituteNames("{moon!}", "en")).toBe("round moon");
   });
 });
 

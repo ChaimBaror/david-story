@@ -129,7 +129,7 @@
    }
   }
  },
- "comment": "Mixed-language story content. Each line exists in all five story languages (he/en/es/fr/ar); the reader composes a page from the reader's base language, target language and dosage level. {character} placeholders use the character's localized name, {character!} the vocative (greeting) form, {reader} the reader's own name adapted per language. audioText is what is actually recorded when the displayed text contains {reader} (a personal name cannot be pre-recorded); short is the greeting-word version shown/spoken at dosage 1.",
+ "comment": "Mixed-language story content. Each line exists in all five story languages (he/en/es/fr/ar); the reader composes a page from the reader's base language, target language and dosage level. {character} placeholders use the character's localized name, {character!} the vocative (greeting) form, short is the greeting-word version shown/spoken at dosage 1.",
  "concepts": [
   {
    "forms": {
@@ -1078,102 +1078,6 @@
    }
   }
  ],
- "readerNames": {
-  "comment": "Known first names with their customary form per language. Lookup matches any form, case-insensitive. Unknown names keep the reader's own spelling in every language (editable in the UI).",
-  "fallback": {
-   "ar": "صديقي",
-   "en": "friend",
-   "es": "amigo",
-   "fr": "ami",
-   "he": "חבר"
-  },
-  "names": [
-   {
-    "ar": "حاييم",
-    "en": "Chaim",
-    "es": "Jaime",
-    "fr": "Haïm",
-    "he": "חיים"
-   },
-   {
-    "ar": "داود",
-    "en": "David",
-    "es": "David",
-    "fr": "David",
-    "he": "דוד"
-   },
-   {
-    "ar": "تمارا",
-    "en": "Tamar",
-    "es": "Tamara",
-    "fr": "Tamara",
-    "he": "תמר"
-   },
-   {
-    "ar": "موسى",
-    "en": "Moses",
-    "es": "Moisés",
-    "fr": "Moïse",
-    "he": "משה"
-   },
-   {
-    "ar": "نوعا",
-    "en": "Noa",
-    "es": "Noa",
-    "fr": "Noa",
-    "he": "נועה"
-   },
-   {
-    "ar": "يوسف",
-    "en": "Joseph",
-    "es": "José",
-    "fr": "Joseph",
-    "he": "יוסף"
-   },
-   {
-    "ar": "مريم",
-    "en": "Miriam",
-    "es": "María",
-    "fr": "Marie",
-    "he": "מרים"
-   },
-   {
-    "ar": "إبراهيم",
-    "en": "Abraham",
-    "es": "Abraham",
-    "fr": "Abraham",
-    "he": "אברהם"
-   },
-   {
-    "ar": "سارة",
-    "en": "Sarah",
-    "es": "Sara",
-    "fr": "Sarah",
-    "he": "שרה"
-   },
-   {
-    "ar": "يعقوب",
-    "en": "Jacob",
-    "es": "Jacobo",
-    "fr": "Jacob",
-    "he": "יעקב"
-   },
-   {
-    "ar": "راحيل",
-    "en": "Rachel",
-    "es": "Raquel",
-    "fr": "Rachel",
-    "he": "רחל"
-   },
-   {
-    "ar": "ليا",
-    "en": "Leah",
-    "es": "Lea",
-    "fr": "Léa",
-    "he": "לאה"
-   }
-  ]
- },
  "stories": {
   "davids-guest-1-hello": {
    "concepts": [
@@ -1204,13 +1108,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "مرحبا! صباح الخير!",
-        "en": "Hello! Good morning!",
-        "es": "¡Hola! ¡Buenos días!",
-        "fr": "Bonjour ! Bonjour !",
-        "he": "שלום! בוקר טוב!"
-       },
        "concepts": [
         "hello",
         "good-morning"
@@ -1226,11 +1123,11 @@
        },
        "speaker": "layla",
        "text": {
-        "ar": "مرحبا! صباح الخير، {reader}!",
-        "en": "Hello! Good morning, {reader}!",
-        "es": "¡Hola! ¡Buenos días, {reader}!",
-        "fr": "Bonjour ! Bonjour, {reader} !",
-        "he": "שלום! בוקר טוב, {reader}!"
+        "ar": "مرحبا! صباح الخير!",
+        "en": "Hello! Good morning!",
+        "es": "¡Hola! ¡Buenos días!",
+        "fr": "Bonjour ! Bonjour !",
+        "he": "שלום! בוקר טוב!"
        }
       },
       {
@@ -1271,13 +1168,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "مرحبا، {david}! مرحبا!",
-        "en": "Hello, {david}! Hello!",
-        "es": "¡Hola, {david}! ¡Hola!",
-        "fr": "Bonjour, {david} ! Bonjour !",
-        "he": "שלום, {david}! שלום!"
-       },
        "concepts": [
         "hello"
        ],
@@ -1292,11 +1182,11 @@
        },
        "speaker": "layla",
        "text": {
-        "ar": "مرحبا، {david}! مرحبا، {reader}!",
-        "en": "Hello, {david}! Hello, {reader}!",
-        "es": "¡Hola, {david}! ¡Hola, {reader}!",
-        "fr": "Bonjour, {david} ! Bonjour, {reader} !",
-        "he": "שלום, {david}! שלום, {reader}!"
+        "ar": "مرحبا، {david}! مرحبا!",
+        "en": "Hello, {david}! Hello!",
+        "es": "¡Hola, {david}! ¡Hola!",
+        "fr": "Bonjour, {david} ! Bonjour !",
+        "he": "שלום, {david}! שלום!"
        }
       },
       {
@@ -1392,13 +1282,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "أنا بخير! كيف حالك؟",
-        "en": "I'm fine! How are you?",
-        "es": "¡Estoy bien! ¿Cómo estás?",
-        "fr": "Je vais bien ! Comment vas-tu ?",
-        "he": "אני בסדר! מה שלומך?"
-       },
        "concepts": [
         "im-fine",
         "how-are-you"
@@ -1414,11 +1297,11 @@
        },
        "speaker": "layla",
        "text": {
-        "ar": "أنا بخير! كيف حالك، {reader}؟",
-        "en": "I'm fine! How are you, {reader}?",
-        "es": "¡Estoy bien! ¿Cómo estás, {reader}?",
-        "fr": "Je vais bien ! Comment vas-tu, {reader} ?",
-        "he": "אני בסדר! מה שלומך, {reader}?"
+        "ar": "أنا بخير! كيف حالك؟",
+        "en": "I'm fine! How are you?",
+        "es": "¡Estoy bien! ¿Cómo estás?",
+        "fr": "Je vais bien ! Comment vas-tu ?",
+        "he": "אני בסדר! מה שלומך?"
        }
       },
       {
@@ -1500,23 +1383,16 @@
      "image": "/stories/davids-guest-1-hello/page-06.svg",
      "lines": [
       {
-       "audioText": {
-        "ar": "الآن دورك. هل تريد ماء؟",
-        "en": "Now it's your turn. Do you want water?",
-        "es": "Ahora te toca a ti. ¿Quieres agua?",
-        "fr": "À toi maintenant. Tu veux de l'eau ?",
-        "he": "עכשיו תורך. אתה רוצה מים?"
-       },
        "concepts": [],
        "id": "p6-narrator",
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "الآن دورك، {reader}. هل تريد ماء؟",
-        "en": "Now it's your turn, {reader}. Do you want water?",
-        "es": "Ahora te toca a ti, {reader}. ¿Quieres agua?",
-        "fr": "À toi maintenant, {reader}. Tu veux de l'eau ?",
-        "he": "עכשיו תורך, {reader}. אתה רוצה מים?"
+        "ar": "الآن دورك. هل تريد ماء؟",
+        "en": "Now it's your turn. Do you want water?",
+        "es": "Ahora te toca a ti. ¿Quieres agua?",
+        "fr": "À toi maintenant. Tu veux de l'eau ?",
+        "he": "עכשיו תורך. אתה רוצה מים?"
        }
       },
       {
@@ -1641,13 +1517,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "إلى اللقاء، {david}! إلى اللقاء! أنت صديق طيب.",
-        "en": "Goodbye, {david}! Goodbye! You are a good friend.",
-        "es": "¡Adiós, {david}! ¡Adiós! Eres un buen amigo.",
-        "fr": "Au revoir, {david} ! Au revoir ! Tu es un bon ami.",
-        "he": "להתראות, {david}! להתראות! אתה חבר טוב."
-       },
        "concepts": [
         "goodbye",
         "friend"
@@ -1663,11 +1532,11 @@
        },
        "speaker": "layla",
        "text": {
-        "ar": "إلى اللقاء، {david}! إلى اللقاء، {reader}! أنت صديق طيب.",
-        "en": "Goodbye, {david}! Goodbye, {reader}! You are a good friend.",
-        "es": "¡Adiós, {david}! ¡Adiós, {reader}! Eres un buen amigo.",
-        "fr": "Au revoir, {david} ! Au revoir, {reader} ! Tu es un bon ami.",
-        "he": "להתראות, {david}! להתראות, {reader}! אתה חבר טוב."
+        "ar": "إلى اللقاء، {david}! إلى اللقاء! أنت صديق طيب.",
+        "en": "Goodbye, {david}! Goodbye! You are a good friend.",
+        "es": "¡Adiós, {david}! ¡Adiós! Eres un buen amigo.",
+        "fr": "Au revoir, {david} ! Au revoir ! Tu es un bon ami.",
+        "he": "להתראות, {david}! להתראות! אתה חבר טוב."
        }
       },
       {
@@ -1729,13 +1598,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "مرحبا، {david}! مرحبا! هيا إلى السوق!",
-        "en": "Hello, {david}! Hello! Let's go to the market!",
-        "es": "¡Hola, {david}! ¡Hola! ¡Vamos al mercado!",
-        "fr": "Bonjour, {david} ! Bonjour ! Allons au marché !",
-        "he": "שלום, {david}! שלום! בואו לשוק!"
-       },
        "concepts": [
         "hello",
         "market"
@@ -1751,11 +1613,11 @@
        },
        "speaker": "sam",
        "text": {
-        "ar": "مرحبا، {david}! مرحبا، {reader}! هيا إلى السوق!",
-        "en": "Hello, {david}! Hello, {reader}! Let's go to the market!",
-        "es": "¡Hola, {david}! ¡Hola, {reader}! ¡Vamos al mercado!",
-        "fr": "Bonjour, {david} ! Bonjour, {reader} ! Allons au marché !",
-        "he": "שלום, {david}! שלום, {reader}! בואו לשוק!"
+        "ar": "مرحبا، {david}! مرحبا! هيا إلى السوق!",
+        "en": "Hello, {david}! Hello! Let's go to the market!",
+        "es": "¡Hola, {david}! ¡Hola! ¡Vamos al mercado!",
+        "fr": "Bonjour, {david} ! Bonjour ! Allons au marché !",
+        "he": "שלום, {david}! שלום! בואו לשוק!"
        }
       },
       {
@@ -2169,13 +2031,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
-        "en": "Thank you, {david}! Thank you! Goodbye!",
-        "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
-        "fr": "Merci, {david} ! Merci ! Au revoir !",
-        "he": "תודה, {david}! תודה! להתראות!"
-       },
        "concepts": [
         "thank-you",
         "goodbye"
@@ -2191,11 +2046,11 @@
        },
        "speaker": "sam",
        "text": {
-        "ar": "شكرا، {david}! شكرا، {reader}! إلى اللقاء!",
-        "en": "Thank you, {david}! Thank you, {reader}! Goodbye!",
-        "es": "¡Gracias, {david}! ¡Gracias, {reader}! ¡Adiós!",
-        "fr": "Merci, {david} ! Merci, {reader} ! Au revoir !",
-        "he": "תודה, {david}! תודה, {reader}! להתראות!"
+        "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
+        "en": "Thank you, {david}! Thank you! Goodbye!",
+        "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
+        "fr": "Merci, {david} ! Merci ! Au revoir !",
+        "he": "תודה, {david}! תודה! להתראות!"
        }
       },
       {
@@ -2260,13 +2115,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "مرحبا، {david}! مرحبا! عندي ألوان!",
-        "en": "Hello, {david}! Hello! I have colors!",
-        "es": "¡Hola, {david}! ¡Hola! ¡Tengo colores!",
-        "fr": "Bonjour, {david} ! Bonjour ! J'ai des couleurs !",
-        "he": "שלום, {david}! שלום! יש לי צבעים!"
-       },
        "concepts": [
         "hello",
         "color"
@@ -2282,11 +2130,11 @@
        },
        "speaker": "nur",
        "text": {
-        "ar": "مرحبا، {david}! مرحبا، {reader}! عندي ألوان!",
-        "en": "Hello, {david}! Hello, {reader}! I have colors!",
-        "es": "¡Hola, {david}! ¡Hola, {reader}! ¡Tengo colores!",
-        "fr": "Bonjour, {david} ! Bonjour, {reader} ! J'ai des couleurs !",
-        "he": "שלום, {david}! שלום, {reader}! יש לי צבעים!"
+        "ar": "مرحبا، {david}! مرحبا! عندي ألوان!",
+        "en": "Hello, {david}! Hello! I have colors!",
+        "es": "¡Hola, {david}! ¡Hola! ¡Tengo colores!",
+        "fr": "Bonjour, {david} ! Bonjour ! J'ai des couleurs !",
+        "he": "שלום, {david}! שלום! יש לי צבעים!"
        }
       },
       {
@@ -2682,13 +2530,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
-        "en": "Thank you, {david}! Thank you! Goodbye!",
-        "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
-        "fr": "Merci, {david} ! Merci ! Au revoir !",
-        "he": "תודה, {david}! תודה! להתראות!"
-       },
        "concepts": [
         "thank-you",
         "goodbye"
@@ -2704,11 +2545,11 @@
        },
        "speaker": "nur",
        "text": {
-        "ar": "شكرا، {david}! شكرا، {reader}! إلى اللقاء!",
-        "en": "Thank you, {david}! Thank you, {reader}! Goodbye!",
-        "es": "¡Gracias, {david}! ¡Gracias, {reader}! ¡Adiós!",
-        "fr": "Merci, {david} ! Merci, {reader} ! Au revoir !",
-        "he": "תודה, {david}! תודה, {reader}! להתראות!"
+        "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
+        "en": "Thank you, {david}! Thank you! Goodbye!",
+        "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
+        "fr": "Merci, {david} ! Merci ! Au revoir !",
+        "he": "תודה, {david}! תודה! להתראות!"
        }
       },
       {
@@ -2769,13 +2610,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "مرحبا!",
-        "en": "Hello!",
-        "es": "¡Hola!",
-        "fr": "Bonjour !",
-        "he": "שלום!"
-       },
        "concepts": [
         "hello"
        ],
@@ -2790,21 +2624,14 @@
        },
        "speaker": "star",
        "text": {
-        "ar": "مرحبا، {reader}!",
-        "en": "Hello, {reader}!",
-        "es": "¡Hola, {reader}!",
-        "fr": "Bonjour, {reader} !",
-        "he": "שלום, {reader}!"
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
        }
       },
       {
-       "audioText": {
-        "ar": "النجمة تقول لك مرحبا.",
-        "en": "The star is saying hello to you.",
-        "es": "La estrella te dice hola.",
-        "fr": "L'étoile te dit bonjour.",
-        "he": "הכוכב אומר לך שלום."
-       },
        "concepts": [
         "hello",
         "star"
@@ -2813,11 +2640,11 @@
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "النجمة تقول لك مرحبا، {reader}.",
-        "en": "The star is saying hello to you, {reader}.",
-        "es": "La estrella te dice hola, {reader}.",
-        "fr": "L'étoile te dit bonjour, {reader}.",
-        "he": "הכוכב אומר לך שלום, {reader}."
+        "ar": "النجمة تقول لك مرحبا.",
+        "en": "The star is saying hello to you.",
+        "es": "La estrella te dice hola.",
+        "fr": "L'étoile te dit bonjour.",
+        "he": "הכוכב אומר לך שלום."
        }
       }
      ]
@@ -3132,13 +2959,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "ليلة سعيدة!",
-        "en": "Good night!",
-        "es": "¡Buenas noches!",
-        "fr": "Bonne nuit !",
-        "he": "לילה טוב!"
-       },
        "concepts": [
         "good-night"
        ],
@@ -3153,21 +2973,14 @@
        },
        "speaker": "star",
        "text": {
-        "ar": "ليلة سعيدة، {reader}!",
-        "en": "Good night, {reader}!",
-        "es": "¡Buenas noches, {reader}!",
-        "fr": "Bonne nuit, {reader} !",
-        "he": "לילה טוב, {reader}!"
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
        }
       },
       {
-       "audioText": {
-        "ar": "الآن حان وقت نومك أيضا. ليلة سعيدة.",
-        "en": "Now it is time for you to sleep too. Good night.",
-        "es": "Ahora también es hora de que duermas. Buenas noches.",
-        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi. Bonne nuit.",
-        "he": "עכשיו זמן לישון גם בשבילך. לילה טוב."
-       },
        "concepts": [
         "sleep",
         "good-night"
@@ -3176,24 +2989,24 @@
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "الآن حان وقت نومك أيضا، {reader}. ليلة سعيدة.",
-        "en": "Now it is time for you to sleep too, {reader}. Good night.",
-        "es": "Ahora también es hora de que duermas, {reader}. Buenas noches.",
-        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi, {reader}. Bonne nuit.",
-        "he": "עכשיו זמן לישון גם בשבילך, {reader}. לילה טוב."
+        "ar": "الآن حان وقت نومك أيضا. ليلة سعيدة.",
+        "en": "Now it is time for you to sleep too. Good night.",
+        "es": "Ahora también es hora de que duermas. Buenas noches.",
+        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi. Bonne nuit.",
+        "he": "עכשיו זמן לישון גם בשבילך. לילה טוב."
        }
       }
      ]
     }
    ],
-   "topic": "night+greetings",
    "titles": {
-    "he": "הכוכב הקטן הולך לישון",
+    "ar": "النجمة الصغيرة تذهب إلى النوم",
     "en": "The Little Star Goes to Sleep",
     "es": "La estrellita se va a dormir",
     "fr": "La petite étoile va dormir",
-    "ar": "النجمة الصغيرة تذهب إلى النوم"
-   }
+    "he": "הכוכב הקטן הולך לישון"
+   },
+   "topic": "night+greetings"
   }
  },
  "transliteration": {

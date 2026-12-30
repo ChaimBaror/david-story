@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { PartnerImage } from "@/components/PartnerImage";
 import { useEffect, useRef, useState } from "react";
+import { ModerationGuard } from "@/components/ModerationGuard";
 import { useAutoAdvance } from "@/components/Settings";
 import { usePartnerFeedback } from "@/components/usePartnerPrefs";
 import { rememberLastRead } from "@/components/useLastRead";
 import { trackActivity } from "@/components/useLearnedPrefs";
 import { fill } from "@/lib/i18n/dict";
+import { partnerKey } from "@/lib/moderation";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import type { PartnerBookContent } from "@/lib/partner-book";
 import { applyFeedback, type PartnerBook } from "@/lib/partner-ranking";
@@ -186,6 +188,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
   ].filter(Boolean);
 
   return (
+    <ModerationGuard moderationKey={partnerKey(book.slug)}>
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
@@ -400,5 +403,6 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
         </div>
       </section>
     </div>
+    </ModerationGuard>
   );
 }

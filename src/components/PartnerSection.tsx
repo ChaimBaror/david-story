@@ -4,12 +4,14 @@ import Link from "next/link";
 import { PartnerImage } from "@/components/PartnerImage";
 import { useMemo, useState } from "react";
 import { trackActivity, useLearnedPrefs } from "@/components/useLearnedPrefs";
+import { useModeration } from "@/components/useModeration";
 import { usePartnerBooks } from "@/components/usePartnerBooks";
 import {
   usePartnerFeedback,
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
 import { fill } from "@/lib/i18n/dict";
+import { isVisible, partnerKey } from "@/lib/moderation";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import {
   applyFeedback,
@@ -73,7 +75,13 @@ export function PartnerSection() {
   const [profile] = usePartnerProfile();
   const [feedback, setFeedback] = usePartnerFeedback();
   const [learned] = useLearnedPrefs();
-  const books = usePartnerBooks();
+  const allBooks = usePartnerBooks();
+  const moderation = useModeration();
+  const books = useMemo(
+    () =>
+      allBooks.filter((book) => isVisible(moderation, partnerKey(book.slug))),
+    [allBooks, moderation],
+  );
 
   const [now] = useState(() => Date.now());
   const rails = useMemo(

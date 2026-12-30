@@ -74,10 +74,7 @@ describe("guest series mixed stories", () => {
             expect(line.minDosage).toBe(2);
             expect(line.short).toBeDefined();
           }
-          if (line.text.he.includes("{reader}")) {
-            expect(line.audioText).toBeDefined();
-            expect(line.audioText?.he).not.toContain("{reader}");
-          }
+          expect(line.text.he).not.toContain("{reader}");
         }
       }
     }

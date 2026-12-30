@@ -2,15 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CONCEPT_AUDIO, MIXED_SEGMENTS } from "./audio";
-import {
-  MIXED_STORIES,
-  readerNameForms,
-  substituteNames,
-  type StoryLang,
-} from "./core";
+import { MIXED_STORIES, substituteNames, type StoryLang } from "./core";
 
 const AUDIO_LANGS: StoryLang[] = ["he", "en", "ar"];
-const forms = readerNameForms("");
 
 function checkSegment(audio: string, starts: number[], text: string) {
   const file = path.join(process.cwd(), "public", audio);
@@ -37,14 +31,10 @@ describe("mixed narration segments", () => {
           for (const lang of AUDIO_LANGS) {
             const segment = MIXED_SEGMENTS[slug]?.[line.id]?.[lang];
             expect(segment, `${line.id}/${lang}`).toBeDefined();
-            const text = substituteNames(
-              line.audioText?.[lang] ?? line.text[lang],
-              lang,
-              forms,
-            );
+            const text = substituteNames(line.text[lang], lang);
             checkSegment(segment!.audio, segment!.starts, text);
             if (line.short) {
-              const shortText = substituteNames(line.short[lang], lang, forms);
+              const shortText = substituteNames(line.short[lang], lang);
               const fullText = text;
               if (shortText !== fullText) {
                 const shortSegment =

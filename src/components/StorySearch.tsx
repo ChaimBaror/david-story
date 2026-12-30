@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useModeration } from "@/components/useModeration";
 import { usePartnerBooks } from "@/components/usePartnerBooks";
 import { trackActivity } from "@/components/useLearnedPrefs";
 import { STORIES } from "@/lib/data/stories";
 import { useUiLang } from "@/lib/i18n/UiLang";
+import { isVisible, ownKey, partnerKey } from "@/lib/moderation";
 import { normalizeSearch, searchPartnerBooks } from "@/lib/partner-ranking";
 
 /**
@@ -15,7 +17,12 @@ import { normalizeSearch, searchPartnerBooks } from "@/lib/partner-ranking";
  */
 export function StorySearch() {
   const { t, uiLang } = useUiLang();
-  const books = usePartnerBooks();
+  const allBooks = usePartnerBooks();
+  const moderation = useModeration();
+  const books = useMemo(
+    () => allBooks.filter((book) => isVisible(moderation, partnerKey(book.slug))),
+    [allBooks, moderation],
+  );
   const [query, setQuery] = useState("");
 
   const partnerResults = useMemo(
@@ -25,12 +32,14 @@ export function StorySearch() {
   const ownResults = useMemo(() => {
     const q = normalizeSearch(query);
     if (q.length < 2) return [];
-    return STORIES.filter((story) =>
-      Object.values(story.titles).some((title) =>
-        normalizeSearch(title).includes(q),
-      ),
+    return STORIES.filter(
+      (story) =>
+        isVisible(moderation, ownKey(story.slug)) &&
+        Object.values(story.titles).some((title) =>
+          normalizeSearch(title).includes(q),
+        ),
     ).slice(0, 4);
-  }, [query]);
+  }, [query, moderation]);
   const searching = normalizeSearch(query).length >= 2;
 
   return (

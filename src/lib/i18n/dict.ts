@@ -78,9 +78,6 @@ export interface Dict {
   howMuchTarget: string;
   dosageLabels: [string, string, string, string];
   transliteration: string;
-  yourName: string;
-  namePlaceholder: string;
-  nameInLanguages: string;
   wordsLearned: string;
   tapWordHint: string;
   narrator: string;
@@ -142,6 +139,26 @@ export interface Dict {
   learnedReset: string;
   learnedTop: string;
   reasonLearned: string;
+  adminTitle: string;
+  storyUnavailable: string;
+  adminPassword: string;
+  adminLogin: string;
+  adminLogout: string;
+  adminWrongPassword: string;
+  adminNotConfigured: string;
+  adminLocalNote: string;
+  adminOwnStories: string;
+  adminPartnerStories: string;
+  adminSearchPlaceholder: string;
+  adminAll: string;
+  adminView: string;
+  adminApprove: string;
+  adminSendToPending: string;
+  adminHide: string;
+  adminDelete: string;
+  adminRestore: string;
+  adminConfirmDelete: string;
+  adminStatus: Record<"approved" | "pending" | "hidden" | "deleted", string>;
   partnerCats: Record<string, string>;
   /** Topic/value chips: keyed by the Hebrew term stored in story data. */
   terms: Record<string, string>;
@@ -231,9 +248,6 @@ const he: Dict = {
   howMuchTarget: "כמה {language}?",
   dosageLabels: ["מילים", "משפטים", "יותר", "הכול"],
   transliteration: "תעתיק",
-  yourName: "איך קוראים לך?",
-  namePlaceholder: "שם פרטי (לא חובה)",
-  nameInLanguages: "השם שלך בכל שפה — אפשר לתקן:",
   wordsLearned: "המילים שלמדנו 🌟",
   tapWordHint: "לחצו על מילה בשפה החדשה כדי לשמוע אותה שוב, לאט.",
   narrator: "המספר",
@@ -297,6 +311,33 @@ const he: Dict = {
   learnedReset: "אפס העדפות שנלמדו",
   learnedTop: "למדנו שאתם אוהבים:",
   reasonLearned: "💛 כי קראתם {topic}",
+  adminTitle: "🔐 ניהול סיפורים",
+  storyUnavailable: "הסיפור הזה לא זמין כרגע.",
+  adminPassword: "סיסמת אדמין",
+  adminLogin: "כניסה",
+  adminLogout: "יציאה",
+  adminWrongPassword: "סיסמה שגויה",
+  adminNotConfigured:
+    "הכניסה עדיין לא מוגדרת: צריך להגדיר משתנה סביבה ADMIN_PASSWORD ב־Vercel ולפרוס מחדש.",
+  adminLocalNote:
+    "שימו לב: ההחלטות נשמרות כרגע במכשיר הזה בלבד (אין עדיין מסד נתונים), וחלות על האתר במכשיר הזה. בהמשך הן יעברו לשרת ויחולו על כולם.",
+  adminOwnStories: "הסיפורים שלנו",
+  adminPartnerStories: "סיפורי שותף",
+  adminSearchPlaceholder: "חיפוש סיפור…",
+  adminAll: "הכול",
+  adminView: "צפייה",
+  adminApprove: "אישור",
+  adminSendToPending: "החזרה לבדיקה",
+  adminHide: "הסתרה",
+  adminDelete: "מחיקה",
+  adminRestore: "שחזור",
+  adminConfirmDelete: "למחוק את הסיפור מהאתר? אפשר לשחזר כאן בכל רגע.",
+  adminStatus: {
+    approved: "מאושר",
+    pending: "ממתין לאישור",
+    hidden: "מוסתר",
+    deleted: "מחוק",
+  },
   partnerCats: {
     animals: "🐰 חיות", bedtime: "🌙 לפני שינה", humor: "😄 מצחיק",
     adventures: "🧭 הרפתקאות", friendship: "🤝 חברות", nature: "🌿 טבע",
@@ -421,9 +462,6 @@ const en: Dict = {
   howMuchTarget: "How much {language}?",
   dosageLabels: ["Words", "Sentences", "More", "All"],
   transliteration: "Transliteration",
-  yourName: "What's your name?",
-  namePlaceholder: "First name (optional)",
-  nameInLanguages: "Your name in each language — you can fix it:",
   wordsLearned: "Words we learned 🌟",
   tapWordHint: "Tap a word in the new language to hear it again, slowly.",
   narrator: "Narrator",
@@ -487,6 +525,33 @@ const en: Dict = {
   learnedReset: "Reset learned preferences",
   learnedTop: "We learned you like:",
   reasonLearned: "💛 Because you read {topic}",
+  adminTitle: "🔐 Story admin",
+  storyUnavailable: "This story is not available right now.",
+  adminPassword: "Admin password",
+  adminLogin: "Log in",
+  adminLogout: "Log out",
+  adminWrongPassword: "Wrong password",
+  adminNotConfigured:
+    "Login is not set up yet: set the ADMIN_PASSWORD environment variable in Vercel and redeploy.",
+  adminLocalNote:
+    "Note: decisions are currently saved on this device only (no database yet) and apply to the site on this device. They will move to the server later and apply to everyone.",
+  adminOwnStories: "Our stories",
+  adminPartnerStories: "Partner stories",
+  adminSearchPlaceholder: "Search a story…",
+  adminAll: "All",
+  adminView: "View",
+  adminApprove: "Approve",
+  adminSendToPending: "Send back to review",
+  adminHide: "Hide",
+  adminDelete: "Delete",
+  adminRestore: "Restore",
+  adminConfirmDelete: "Delete this story from the site? You can restore it here anytime.",
+  adminStatus: {
+    approved: "Approved",
+    pending: "Pending approval",
+    hidden: "Hidden",
+    deleted: "Deleted",
+  },
   partnerCats: {
     animals: "🐰 Animals", bedtime: "🌙 Bedtime", humor: "😄 Funny",
     adventures: "🧭 Adventures", friendship: "🤝 Friendship", nature: "🌿 Nature",
@@ -611,9 +676,6 @@ const es: Dict = {
   howMuchTarget: "¿Cuánto {language}?",
   dosageLabels: ["Palabras", "Frases", "Más", "Todo"],
   transliteration: "Transliteración",
-  yourName: "¿Cómo te llamas?",
-  namePlaceholder: "Nombre (opcional)",
-  nameInLanguages: "Tu nombre en cada idioma — puedes corregirlo:",
   wordsLearned: "Palabras que aprendimos 🌟",
   tapWordHint: "Toca una palabra en el idioma nuevo para escucharla otra vez, despacio.",
   narrator: "Narrador",
@@ -677,6 +739,33 @@ const es: Dict = {
   learnedReset: "Restablecer preferencias aprendidas",
   learnedTop: "Aprendimos que te gusta:",
   reasonLearned: "💛 Porque leíste {topic}",
+  adminTitle: "🔐 Administración de cuentos",
+  storyUnavailable: "Este cuento no está disponible ahora.",
+  adminPassword: "Contraseña de administrador",
+  adminLogin: "Entrar",
+  adminLogout: "Salir",
+  adminWrongPassword: "Contraseña incorrecta",
+  adminNotConfigured:
+    "El acceso aún no está configurado: define la variable de entorno ADMIN_PASSWORD en Vercel y vuelve a desplegar.",
+  adminLocalNote:
+    "Nota: las decisiones se guardan por ahora solo en este dispositivo (aún no hay base de datos) y se aplican al sitio en este dispositivo. Más adelante pasarán al servidor y se aplicarán a todos.",
+  adminOwnStories: "Nuestros cuentos",
+  adminPartnerStories: "Cuentos asociados",
+  adminSearchPlaceholder: "Buscar un cuento…",
+  adminAll: "Todo",
+  adminView: "Ver",
+  adminApprove: "Aprobar",
+  adminSendToPending: "Volver a revisión",
+  adminHide: "Ocultar",
+  adminDelete: "Eliminar",
+  adminRestore: "Restaurar",
+  adminConfirmDelete: "¿Eliminar este cuento del sitio? Puedes restaurarlo aquí cuando quieras.",
+  adminStatus: {
+    approved: "Aprobado",
+    pending: "Pendiente de aprobación",
+    hidden: "Oculto",
+    deleted: "Eliminado",
+  },
   partnerCats: {
     animals: "🐰 Animales", bedtime: "🌙 Antes de dormir", humor: "😄 Divertido",
     adventures: "🧭 Aventuras", friendship: "🤝 Amistad", nature: "🌿 Naturaleza",
@@ -801,9 +890,6 @@ const fr: Dict = {
   howMuchTarget: "Combien de {language} ?",
   dosageLabels: ["Mots", "Phrases", "Plus", "Tout"],
   transliteration: "Translittération",
-  yourName: "Comment t'appelles-tu ?",
-  namePlaceholder: "Prénom (optionnel)",
-  nameInLanguages: "Ton prénom dans chaque langue — tu peux le corriger :",
   wordsLearned: "Les mots appris 🌟",
   tapWordHint: "Touche un mot dans la nouvelle langue pour l'entendre encore, lentement.",
   narrator: "Narrateur",
@@ -868,6 +954,33 @@ const fr: Dict = {
   learnedReset: "Réinitialiser les préférences apprises",
   learnedTop: "Nous avons appris que vous aimez :",
   reasonLearned: "💛 Parce que vous avez lu {topic}",
+  adminTitle: "🔐 Administration des histoires",
+  storyUnavailable: "Cette histoire n'est pas disponible pour le moment.",
+  adminPassword: "Mot de passe admin",
+  adminLogin: "Se connecter",
+  adminLogout: "Se déconnecter",
+  adminWrongPassword: "Mot de passe incorrect",
+  adminNotConfigured:
+    "La connexion n'est pas encore configurée : définissez la variable d'environnement ADMIN_PASSWORD dans Vercel et redéployez.",
+  adminLocalNote:
+    "Note : les décisions sont pour l'instant enregistrées sur cet appareil uniquement (pas encore de base de données) et s'appliquent au site sur cet appareil. Elles passeront plus tard sur le serveur et s'appliqueront à tous.",
+  adminOwnStories: "Nos histoires",
+  adminPartnerStories: "Histoires partenaires",
+  adminSearchPlaceholder: "Rechercher une histoire…",
+  adminAll: "Tout",
+  adminView: "Voir",
+  adminApprove: "Approuver",
+  adminSendToPending: "Renvoyer en révision",
+  adminHide: "Masquer",
+  adminDelete: "Supprimer",
+  adminRestore: "Restaurer",
+  adminConfirmDelete: "Supprimer cette histoire du site ? Vous pourrez la restaurer ici à tout moment.",
+  adminStatus: {
+    approved: "Approuvée",
+    pending: "En attente d'approbation",
+    hidden: "Masquée",
+    deleted: "Supprimée",
+  },
   partnerCats: {
     animals: "🐰 Animaux", bedtime: "🌙 Avant de dormir", humor: "😄 Drôle",
     adventures: "🧭 Aventures", friendship: "🤝 Amitié", nature: "🌿 Nature",

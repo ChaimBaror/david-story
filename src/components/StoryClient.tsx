@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { ModerationGuard } from "@/components/ModerationGuard";
 import { Reader } from "@/components/reader/Reader";
 import { fill, term } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
+import { ownKey } from "@/lib/moderation";
 import {
   LANG_LABELS,
   SPEECH_LANG,
@@ -25,6 +27,7 @@ export function StoryClient({ story, native, target }: StoryClientProps) {
   const backArrow = isRtl(uiLang) ? "→" : "←";
 
   return (
+    <ModerationGuard moderationKey={ownKey(story.slug)}>
     <div className="space-y-8">
       <Link
         href={`/?${langQuery(native, target)}`}
@@ -83,5 +86,6 @@ export function StoryClient({ story, native, target }: StoryClientProps) {
         </footer>
       )}
     </div>
+    </ModerationGuard>
   );
 }
