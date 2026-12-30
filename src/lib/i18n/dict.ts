@@ -93,6 +93,10 @@ export interface Dict {
   navHome: string;
   navLibrary: string;
   continueReading: string;
+  seriesTitle: string;
+  seriesHint: string;
+  episodeLabel: string;
+  comingSoon: string;
   sourceTitle: string;
   sourceHint: string;
   sourceRead: string;
@@ -242,6 +246,11 @@ const he: Dict = {
   navHome: "בית",
   navLibrary: "ספרייה",
   continueReading: "המשך קריאה",
+  seriesTitle: "🚪 האורח של דוד",
+  seriesHint:
+    "דוד מארח חברים שמדברים שפה אחרת — לומדים מילים חדשות בתוך הסיפור, במצב מעורב.",
+  episodeLabel: "פרק {number}",
+  comingSoon: "בקרוב",
   sourceTitle: "🤝 בשיתוף עם הסיפור שלי",
   sourceHint:
     "סיפורים מהאתר המקורי \"הסיפור שלי\" של דב בר — קוראים אותם כאן, והתוכן נטען חי מהמקור, בלי עותק אצלנו.",
@@ -427,6 +436,11 @@ const en: Dict = {
   navHome: "Home",
   navLibrary: "Library",
   continueReading: "Continue",
+  seriesTitle: "🚪 David's Guest",
+  seriesHint:
+    "David hosts friends who speak another language — learn new words inside the story, in mixed mode.",
+  episodeLabel: "Episode {number}",
+  comingSoon: "Coming soon",
   sourceTitle: "🤝 In partnership with My Story",
   sourceHint:
     "Stories from Dov Bar's original site, \"My Story\" — read them right here; content loads live from the source, with no copy kept here.",
@@ -612,6 +626,11 @@ const es: Dict = {
   navHome: "Inicio",
   navLibrary: "Biblioteca",
   continueReading: "Seguir leyendo",
+  seriesTitle: "🚪 El invitado de David",
+  seriesHint:
+    "David recibe a amigos que hablan otro idioma: aprende palabras nuevas dentro del cuento, en modo mixto.",
+  episodeLabel: "Episodio {number}",
+  comingSoon: "Próximamente",
   sourceTitle: "🤝 En colaboración con Mi cuento",
   sourceHint:
     "Cuentos del sitio original de Dov Bar, \"Mi cuento\": se leen aquí mismo; el contenido se carga en vivo desde la fuente, sin copia.",
@@ -797,6 +816,11 @@ const fr: Dict = {
   navHome: "Accueil",
   navLibrary: "Bibliothèque",
   continueReading: "Continuer",
+  seriesTitle: "🚪 L'invité de David",
+  seriesHint:
+    "David accueille des amis qui parlent une autre langue : apprends de nouveaux mots dans l'histoire, en mode mixte.",
+  episodeLabel: "Épisode {number}",
+  comingSoon: "Bientôt",
   sourceTitle: "🤝 En partenariat avec Mon histoire",
   sourceHint:
     "Des histoires du site d'origine de Dov Bar, \"Mon histoire\" — à lire ici même ; le contenu est chargé en direct depuis la source, sans copie.",

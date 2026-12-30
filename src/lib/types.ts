@@ -95,6 +95,10 @@ export const StorySchema = z.object({
   /** Story of the week. */
   featured: z.boolean().default(false),
   topics: z.array(z.string().min(1)).default([]),
+  /** Free-form tags (e.g. series / word-topic tags), as in the source standard. */
+  tags: z.array(z.string().min(1)).default([]),
+  /** Short summary (2–3 sentences) in every language, when authored. */
+  summaries: LocalizedText.optional(),
   /** Values / themes to talk about after the story. */
   values: z.array(z.string().min(1)).default([]),
   titles: LocalizedText,

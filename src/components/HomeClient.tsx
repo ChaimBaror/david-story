@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react";
 import { StoryCard } from "@/components/StoryCard";
 import { StorySearch } from "@/components/StorySearch";
 import { PartnerSection } from "@/components/PartnerSection";
+import { SeriesShelf } from "@/components/SeriesShelf";
 import { useHomePrefs, type HomePrefs } from "@/components/useHomePrefs";
 import { useLearnedPrefs } from "@/components/useLearnedPrefs";
 import { fill, term } from "@/lib/i18n/dict";
@@ -75,6 +76,12 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
           <StoryCard story={featured} native={prefs.native} target={prefs.target} />
         </section>
       )}
+
+      <section aria-label={t.seriesTitle}>
+        <h2 className="mb-1 text-2xl font-bold">{t.seriesTitle}</h2>
+        <p className="mb-3 text-sm text-stone-500">{t.seriesHint}</p>
+        <SeriesShelf stories={stories} native={prefs.native} target={prefs.target} />
+      </section>
 
       <section id="library" aria-label={t.library} className="scroll-mt-6">
         <h2 className="mb-3 text-2xl font-bold">
