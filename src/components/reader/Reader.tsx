@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
+import { NARRATION } from "@/lib/data/narration";
 import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import {
@@ -23,12 +24,45 @@ interface ReaderProps {
 /** Switcher order: Hebrew first, then the learning languages. */
 const SWITCHER_LANGS: Lang[] = ["he", "en", "es", "fr"];
 
+/**
+ * Temporary base64 audio delivery: narration ships as `*.mp3.b64` text
+ * (binary upload to GitHub is currently unavailable). Fetch once per URL,
+ * decode to a Blob URL, and cache the promise for the session.
+ * See scripts/encode-audio.mjs.
+ */
+const audioUrlCache = new Map<string, Promise<string>>();
+
+function loadAudioUrl(url: string): Promise<string> {
+  let cached = audioUrlCache.get(url);
+  if (!cached) {
+    cached = (async () => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`audio fetch failed: ${response.status}`);
+      const base64 = (await response.text()).replace(/\s+/g, "");
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+    })();
+    // Don't cache failures — a later tap may succeed.
+    cached.catch(() => audioUrlCache.delete(url));
+    audioUrlCache.set(url, cached);
+  }
+  return cached;
+}
+
 export function Reader({ story, target }: ReaderProps) {
   const [lang, setLang] = useState<Lang>(target);
   // -1 is the cover; 0..pages.length-1 are the illustrated pages.
   const [pageIndex, setPageIndex] = useState(-1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [speaking, setSpeaking] = useState(false);
+  const [playingUnit, setPlayingUnit] = useState<number | null>(null);
+  const [loadingUnit, setLoadingUnit] = useState<number | null>(null);
+  const [currentWord, setCurrentWord] = useState(-1);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const speakTokenRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
   const touchX = useRef<number | null>(null);
   const isRead = useReadStatus(story.slug);
   const { uiLang, t } = useUiLang();
@@ -38,9 +72,23 @@ export function Reader({ story, target }: ReaderProps) {
     pageIndex >= 0 ? story.pages[pageIndex] : undefined;
   const isLastPage = pageIndex === story.pages.length - 1;
 
-  function speak(text: string) {
+  function stopAudio() {
+    speakTokenRef.current += 1;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = null;
+    audioRef.current?.pause();
+    audioRef.current = null;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSpeaking(false);
+    setPlayingUnit(null);
+    setLoadingUnit(null);
+    setCurrentWord(-1);
+  }
+
+  function speakFallback(text: string) {
+    // Fallback: browser voice, no word highlighting.
     if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
+    stopAudio();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = SPEECH_LANG[lang];
     utterance.rate = 0.9;
@@ -50,10 +98,77 @@ export function Reader({ story, target }: ReaderProps) {
     window.speechSynthesis.speak(utterance);
   }
 
+  function speak(unitIndex: number, text: string) {
+    const unit = NARRATION[story.slug]?.[lang]?.[unitIndex];
+    if (!unit) {
+      speakFallback(text);
+      return;
+    }
+    if (playingUnit === unitIndex && audioRef.current) {
+      if (audioRef.current.paused) {
+        void audioRef.current.play();
+        setSpeaking(true);
+      } else {
+        audioRef.current.pause();
+        setSpeaking(false);
+      }
+      return;
+    }
+    stopAudio();
+    const token = speakTokenRef.current;
+    setLoadingUnit(unitIndex);
+    loadAudioUrl(unit.audio)
+      .then((blobUrl) => {
+        // Page/language changed (or stopped) while loading: drop it.
+        if (speakTokenRef.current !== token) return;
+        setLoadingUnit(null);
+        const audio = new Audio(blobUrl);
+        audioRef.current = audio;
+        setPlayingUnit(unitIndex);
+        setSpeaking(true);
+        const tick = () => {
+          const tNow = audio.currentTime;
+          let word = -1;
+          for (let i = 0; i < unit.starts.length; i++) {
+            if (unit.starts[i] <= tNow) word = i;
+            else break;
+          }
+          setCurrentWord(word);
+          if (!audio.paused && !audio.ended) rafRef.current = requestAnimationFrame(tick);
+        };
+        audio.onplay = () => { rafRef.current = requestAnimationFrame(tick); };
+        audio.onended = () => stopAudio();
+        audio.onerror = () => {
+          if (speakTokenRef.current === token) speakFallback(text);
+        };
+        void audio.play().catch(() => {
+          if (speakTokenRef.current === token) speakFallback(text);
+        });
+      })
+      .catch(() => {
+        if (speakTokenRef.current === token) speakFallback(text);
+      });
+  }
+
+  function renderWords(unitIndex: number, text: string) {
+    return text.split(" ").map((word, i) => (
+      <span
+        key={i}
+        className={
+          playingUnit === unitIndex && i === currentWord
+            ? "rounded bg-amber-200 font-extrabold text-stone-900"
+            : undefined
+        }
+      >
+        {word}
+        {i < text.split(" ").length - 1 ? " " : ""}
+      </span>
+    ));
+  }
+
   function goTo(index: number) {
     setPageIndex(Math.max(-1, Math.min(story.pages.length - 1, index)));
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    setSpeaking(false);
+    stopAudio();
   }
 
   const answeredCount = Object.keys(answers).length;
@@ -72,7 +187,7 @@ export function Reader({ story, target }: ReaderProps) {
           key={option}
           type="button"
           aria-pressed={lang === option}
-          onClick={() => setLang(option)}
+          onClick={() => { stopAudio(); setLang(option); }}
           className={`rounded-full px-4 py-2 text-base font-semibold ring-1 transition ${
             lang === option
               ? "bg-amber-500 text-white ring-amber-500"
@@ -171,7 +286,7 @@ export function Reader({ story, target }: ReaderProps) {
       <div className="space-y-10">
         {languageSwitcher}
         <section aria-label={t.storyAria} className="space-y-4">
-          {story.sentences.map((sentence) => (
+          {story.sentences.map((sentence, sentenceIndex) => (
             <div
               key={sentence.id}
               className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-amber-100"
@@ -179,11 +294,11 @@ export function Reader({ story, target }: ReaderProps) {
               <div className="flex items-start gap-3">
                 <button
                   type="button"
-                  onClick={() => speak(sentence.text[lang])}
+                  onClick={() => speak(sentenceIndex, sentence.text[lang])}
                   aria-label={t.listenSentence}
                   className="mt-1 shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 transition hover:bg-amber-200"
                 >
-                  {t.listen}
+                  {loadingUnit === sentenceIndex ? t.loading : playingUnit === sentenceIndex && speaking ? t.pause : t.listen}
                 </button>
                 <p
                   dir={isRtl(lang) ? "rtl" : "ltr"}
@@ -192,7 +307,7 @@ export function Reader({ story, target }: ReaderProps) {
                     isRtl(lang) ? "text-right" : "text-left"
                   }`}
                 >
-                  {sentence.text[lang]}
+                  {renderWords(sentenceIndex, sentence.text[lang])}
                 </p>
               </div>
             </div>
@@ -279,11 +394,11 @@ export function Reader({ story, target }: ReaderProps) {
                   isRtl(lang) ? "text-right" : "text-left"
                 }`}
               >
-                {pageText}
+                {pageText !== undefined && renderWords(pageIndex, pageText)}
               </p>
               <button
                 type="button"
-                onClick={() => speak(page.text[lang])}
+                onClick={() => speak(pageIndex, page.text[lang])}
                 aria-label={t.listenPage}
                 className={`rounded-full px-4 py-2 font-medium transition ${
                   speaking
@@ -291,7 +406,7 @@ export function Reader({ story, target }: ReaderProps) {
                     : "bg-amber-100 text-amber-900 hover:bg-amber-200"
                 }`}
               >
-                {t.listen}
+                {loadingUnit === pageIndex ? t.loading : speaking ? t.pause : t.listen}
               </button>
             </>
           )}
