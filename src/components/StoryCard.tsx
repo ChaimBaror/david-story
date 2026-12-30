@@ -23,7 +23,7 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
   return (
     <Link
       href={`/story/${story.slug}?${langQuery(native, target)}`}
-      className="relative flex h-full gap-3 rounded-3xl bg-white p-4 sm:gap-4 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
+      className="relative flex h-full min-w-0 gap-3 rounded-3xl bg-white p-3.5 sm:gap-4 sm:p-4 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300"
     >
       {story.coverImage && (
         <Image
@@ -31,8 +31,8 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
           alt={fill(t.coverAlt, { title: story.titles[target] })}
           width={600}
           height={800}
-          sizes="112px"
-          className="aspect-[3/4] w-24 shrink-0 self-start rounded-2xl object-cover ring-1 ring-amber-100 sm:w-28"
+          sizes="(max-width: 640px) 80px, 112px"
+          className="aspect-[3/4] w-20 shrink-0 self-start rounded-2xl object-cover ring-1 ring-amber-100 sm:w-28"
         />
       )}
       <div className="flex min-w-0 flex-1 flex-col">
@@ -40,7 +40,7 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
         <h3
           dir={isRtl(target) ? "rtl" : "ltr"}
           lang={SPEECH_LANG[target]}
-          className="text-xl font-bold text-stone-800"
+          className="min-w-0 text-lg font-bold break-words text-stone-800 sm:text-xl"
         >
           {story.titles[target]}
         </h3>
@@ -54,41 +54,41 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
         <p
           dir={isRtl(native) ? "rtl" : "ltr"}
           lang={SPEECH_LANG[native]}
-          className="mt-1 text-sm text-stone-500"
+          className="mt-1 text-sm break-words text-stone-500"
         >
           {story.titles[native]}
         </p>
       )}
       <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-medium">
-        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900">
+        <span className="max-w-full rounded-full bg-amber-100 px-2 py-0.5 text-amber-900 [overflow-wrap:anywhere]">
           {fill(t.levelBadge, { level: story.level })}
         </span>
-        <span className="rounded-full bg-orange-100 px-2 py-0.5 text-orange-900">
+        <span className="max-w-full rounded-full bg-orange-100 px-2 py-0.5 text-orange-900 [overflow-wrap:anywhere]">
           {t.audienceLabels[story.audience]}
         </span>
-        <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
+        <span className="max-w-full rounded-full bg-stone-100 px-2 py-0.5 text-stone-700 [overflow-wrap:anywhere]">
           {t.ageGroups[story.ageGroup].split("·")[0].trim()}
         </span>
-        <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
+        <span className="max-w-full rounded-full bg-stone-100 px-2 py-0.5 text-stone-700 [overflow-wrap:anywhere]">
           {fill(t.minutes, { minutes: story.minutes })}
         </span>
         <PublishDateChip publishedAt={story.publishedAt} />
         {learnedReason && (
-          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-rose-800">
+          <span className="max-w-full rounded-full bg-rose-50 px-2 py-0.5 text-rose-800 [overflow-wrap:anywhere]">
             {learnedReason}
           </span>
         )}
         {story.topics.map((topic) => (
           <span
             key={topic}
-            className="rounded-full bg-sky-50 px-2 py-0.5 text-sky-800"
+            className="max-w-full rounded-full bg-sky-50 px-2 py-0.5 text-sky-800 [overflow-wrap:anywhere]"
           >
             {term(t, topic)}
           </span>
         ))}
       </div>
       {story.values.length > 0 && (
-        <p className="mt-auto pt-2 text-sm text-stone-500">
+        <p className="mt-auto pt-2 text-sm break-words text-stone-500">
           {fill(t.talkAfter, {
             values: story.values.map((v) => term(t, v)).join(" · "),
           })}

@@ -114,7 +114,7 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
             {t.noStories}
           </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {visiblePage.map(({ story, boost }) => (
               <StoryCard
                 key={story.id}

@@ -28,8 +28,8 @@ export function PublishDateChip({
       title={info.exact}
       className={
         info.isNew
-          ? "rounded-full bg-amber-200 px-2 py-0.5 font-semibold text-amber-950 ring-1 ring-amber-300"
-          : "rounded-full bg-stone-100 px-2 py-0.5 text-stone-600"
+          ? "shrink-0 rounded-full bg-amber-200 whitespace-nowrap px-2 py-0.5 font-semibold text-amber-950 ring-1 ring-amber-300"
+          : "shrink-0 rounded-full bg-stone-100 whitespace-nowrap px-2 py-0.5 text-stone-600"
       }
     >
       {info.isNew ? `${newLabel} · ${info.label}` : info.label}
