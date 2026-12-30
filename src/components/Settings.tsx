@@ -46,7 +46,7 @@ import {
  *
  * The sheet holds the global settings (interface language, auto-advance
  * narration). Story-specific settings (story language, mixed-mode pair /
- * dosage / transliteration / reader name) are contributed by the reader
+ * dosage / transliteration) are contributed by the reader
  * through <SettingsSection>, which portals its controls into the sheet —
  * so there is exactly one settings surface, opened from the header gear,
  * the mobile bottom navbar, or a reader summary chip.

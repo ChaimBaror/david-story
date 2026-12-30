@@ -245,7 +245,7 @@ export function Reader({ story, native, target }: ReaderProps) {
         key={i}
         className={
           playingUnit === unitIndex && i === currentWord
-            ? "rounded bg-amber-200 font-extrabold text-stone-900"
+            ? "rounded bg-amber-200 text-stone-900 shadow-[0_0_0_3px_rgb(253,230,138)]"
             : undefined
         }
       >
@@ -497,7 +497,27 @@ export function Reader({ story, native, target }: ReaderProps) {
           goTo(pageIndex + (forward ? 1 : -1));
         }}
       >
-        <div className="relative aspect-[4/3] w-full bg-amber-50">
+        <div
+          className={`relative aspect-[4/3] w-full bg-amber-50 ${page === undefined ? "cursor-pointer" : ""}`}
+          {...(page === undefined
+            ? {
+                role: "button",
+                tabIndex: 0,
+                "aria-label": t.listen,
+                onClick: () => {
+                  setPageIndex(0);
+                  startUnit(0);
+                },
+                onKeyDown: (event: React.KeyboardEvent) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setPageIndex(0);
+                    startUnit(0);
+                  }
+                },
+              }
+            : {})}
+        >
           <Image
             key={page?.image ?? story.coverImage}
             src={page?.image ?? story.coverImage ?? ""}
@@ -514,6 +534,16 @@ export function Reader({ story, native, target }: ReaderProps) {
             sizes="(max-width: 640px) 100vw, 768px"
             className="object-contain"
           />
+          {page === undefined && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/90 text-4xl text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105">
+                ▶
+              </span>
+            </span>
+          )}
         </div>
 
         <div className="space-y-4 p-5 sm:p-7">

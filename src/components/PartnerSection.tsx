@@ -1,19 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { LoadMore } from "@/components/LoadMore";
 import { PartnerImage } from "@/components/PartnerImage";
 import { useMemo, useState } from "react";
 import { trackActivity, useLearnedPrefs } from "@/components/useLearnedPrefs";
+import { useModeration } from "@/components/useModeration";
 import { usePartnerBooks } from "@/components/usePartnerBooks";
 import {
   usePartnerFeedback,
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
 import { fill } from "@/lib/i18n/dict";
+import { formatRelativeDate } from "@/lib/relative-date";
+import { isVisible, partnerKey } from "@/lib/moderation";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import {
   applyFeedback,
-  rankPartnerBooks,
+  rankPartnerBooksPaged,
   type PartnerBook,
   type RankedBook,
   type Reason,
@@ -69,16 +73,29 @@ function PartnerCover({ book }: { book: PartnerBook }) {
 }
 
 export function PartnerSection() {
-  const { t } = useUiLang();
+  const { t, uiLang } = useUiLang();
   const [profile] = usePartnerProfile();
   const [feedback, setFeedback] = usePartnerFeedback();
   const [learned] = useLearnedPrefs();
-  const books = usePartnerBooks();
+  const allBooks = usePartnerBooks();
+  const moderation = useModeration();
+  const books = useMemo(
+    () =>
+      allBooks.filter((book) => isVisible(moderation, partnerKey(book.slug))),
+    [allBooks, moderation],
+  );
 
   const [now] = useState(() => Date.now());
+  // Scroll pagination: each page appends 6 more cards per rail.
+  // Keyed by profile so changing filters restarts from page 1.
+  const profileKey = JSON.stringify(profile);
+  const [pageState, setPageState] = useState({ key: profileKey, pages: 1 });
+  const pages = pageState.key === profileKey ? pageState.pages : 1;
+  const loadMore = () =>
+    setPageState({ key: profileKey, pages: pages + 1 });
   const rails = useMemo(
-    () => rankPartnerBooks(books, profile, feedback, now, 6, learned),
-    [books, profile, feedback, now, learned],
+    () => rankPartnerBooksPaged(books, profile, feedback, now, pages, learned),
+    [books, profile, feedback, now, pages, learned],
   );
 
   function track(book: PartnerBook, kind: "open" | "favorite" | "notInterested") {
@@ -116,6 +133,7 @@ export function PartnerSection() {
   function card({ book, reasons }: RankedBook) {
     const isFavorite = feedback.favorites.includes(book.slug);
     const isRead = feedback.read.includes(book.slug);
+    const publishedLabel = formatRelativeDate(book.publishedAt, uiLang, now);
     return (
       <article
         key={book.slug}
@@ -134,6 +152,17 @@ export function PartnerSection() {
                 : ""}
             </p>
           )}
+          <p className="mt-1 text-xs text-stone-500">
+            {[
+              book.ages.length > 0 ? book.ages.join(" · ") : undefined,
+              book.minutes
+                ? fill(t.minutes, { minutes: book.minutes })
+                : undefined,
+              publishedLabel ? `📅 ${publishedLabel}` : undefined,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
           <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-medium">
             {reasons.map((reason, i) => (
               <span
@@ -227,6 +256,10 @@ export function PartnerSection() {
             {rails.recommended.map(card)}
           </div>
         </section>
+      )}
+
+      {rails.hasMore && (
+        <LoadMore onLoadMore={loadMore} />
       )}
     </div>
   );

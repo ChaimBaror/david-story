@@ -46,8 +46,6 @@ export interface MixedLine {
   text: LocalizedStoryText;
   /** Greeting-word version shown/spoken in target at dosage 1. */
   short?: LocalizedStoryText;
-  /** What is actually recorded, when text contains {reader}. */
-  audioText?: LocalizedStoryText;
 }
 
 export interface MixedPage {
@@ -89,36 +87,9 @@ const TRANSLITERATION = content.transliteration as unknown as Record<
   { he?: string; latin?: string }
 >;
 
-const READER_NAMES = content.readerNames.names as unknown as LocalizedStoryText[];
-export const READER_NAME_FALLBACK = content.readerNames
-  .fallback as unknown as LocalizedStoryText;
-
-/**
- * The reader's first name in every story language. Known names get their
- * customary form per language (חיים / Chaim / Jaime / Haïm / حاييم);
- * unknown names keep the reader's own spelling everywhere — the UI lets
- * the reader edit each form. Empty name = generic friendly address.
- */
-export function readerNameForms(name: string): LocalizedStoryText {
-  const trimmed = name.trim();
-  if (!trimmed) return { ...READER_NAME_FALLBACK };
-  const known = READER_NAMES.find((forms) =>
-    STORY_LANGS.some(
-      (lang) => forms[lang].toLowerCase() === trimmed.toLowerCase(),
-    ),
-  );
-  if (known) return { ...known };
-  return { he: trimmed, en: trimmed, es: trimmed, fr: trimmed, ar: trimmed };
-}
-
-/** Replace {character}, {character!} (vocative) and {reader} placeholders. */
-export function substituteNames(
-  text: string,
-  lang: StoryLang,
-  readerForms: LocalizedStoryText,
-): string {
+/** Replace {character} and {character!} (vocative) placeholders. */
+export function substituteNames(text: string, lang: StoryLang): string {
   return text.replace(/\{(\w+)(!)?\}/g, (match, key: string, voc: string) => {
-    if (key === "reader") return readerForms[lang];
     const character = CHARACTERS[key];
     if (!character) return match;
     return voc ? character.vocative[lang] : character.names[lang];
@@ -134,7 +105,7 @@ export interface RenderedLine {
   /** True when the dosage-1 short greeting version is used. */
   isShort: boolean;
   text: string;
-  /** Recorded text (may omit the reader's name); token-aligned prefix of text. */
+  /** Text actually spoken; same as text (kept for the player). */
   audioText: string;
   concepts: string[];
 }
@@ -151,7 +122,6 @@ export function composePage(
   base: StoryLang,
   target: StoryLang,
   dosage: Dosage,
-  readerForms: LocalizedStoryText,
 ): RenderedLine[] {
   return page.lines.map((line) => {
     let lang: StoryLang = base;
@@ -163,17 +133,15 @@ export function composePage(
       isShort = true;
     }
     const raw = isShort && line.short ? line.short[lang] : line.text[lang];
-    const rawAudio = isShort
-      ? raw
-      : (line.audioText?.[lang] ?? line.text[lang]);
+    const rawAudio = raw;
     return {
       lineId: line.id,
       speaker: line.speaker,
       lang,
       isTarget: lang === target && base !== target,
       isShort,
-      text: substituteNames(raw, lang, readerForms),
-      audioText: substituteNames(rawAudio, lang, readerForms),
+      text: substituteNames(raw, lang),
+      audioText: substituteNames(rawAudio, lang),
       concepts: line.concepts,
     };
   });

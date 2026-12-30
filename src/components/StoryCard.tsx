@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useReadStatus } from "@/components/useReadStatus";
 import { fill, term } from "@/lib/i18n/dict";
+import { formatRelativeDate } from "@/lib/relative-date";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
 import { SPEECH_LANG, isRtl, type Lang, type Story } from "@/lib/types";
@@ -18,7 +19,8 @@ interface StoryCardProps {
 
 export function StoryCard({ story, native, target, learnedReason }: StoryCardProps) {
   const isRead = useReadStatus(story.slug);
-  const { t } = useUiLang();
+  const { t, uiLang } = useUiLang();
+  const publishedLabel = formatRelativeDate(story.publishedAt, uiLang);
   return (
     <Link
       href={`/story/${story.slug}?${langQuery(native, target)}`}
@@ -71,6 +73,11 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
           {fill(t.minutes, { minutes: story.minutes })}
         </span>
+        {publishedLabel && (
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
+            📅 {publishedLabel}
+          </span>
+        )}
         {learnedReason && (
           <span className="rounded-full bg-rose-50 px-2 py-0.5 text-rose-800">
             {learnedReason}

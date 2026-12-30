@@ -92,9 +92,18 @@ export const StorySchema = z.object({
   ageGroup: AgeGroupSchema,
   /** Estimated reading time in minutes. */
   minutes: z.number().int().positive(),
+  /** ISO publish date (YYYY-MM-DD), shown relatively ("היום", "לפני שבוע"). */
+  publishedAt: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   /** Story of the week. */
   featured: z.boolean().default(false),
   topics: z.array(z.string().min(1)).default([]),
+  /** Free-form tags (e.g. series / word-topic tags), as in the source standard. */
+  tags: z.array(z.string().min(1)).default([]),
+  /** Short summary (2–3 sentences) in every language, when authored. */
+  summaries: LocalizedText.optional(),
   /** Values / themes to talk about after the story. */
   values: z.array(z.string().min(1)).default([]),
   titles: LocalizedText,

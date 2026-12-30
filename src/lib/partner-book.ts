@@ -117,6 +117,51 @@ function parseWordTimings(value: unknown): PartnerWordTiming[] | undefined {
   return timings.length > 0 ? timings : undefined;
 }
 
+/**
+ * Estimated word timings for a page whose source timings are missing or
+ * do not match the displayed text (many partner books ship an empty
+ * wordTimings array). Word starts are distributed over the audio
+ * duration by word length with punctuation pauses — the same estimate
+ * our own narration uses — so highlighting still works.
+ */
+export function estimateWordTimings(
+  text: string,
+  durationSeconds: number,
+): PartnerWordTiming[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length === 0 || !(durationSeconds > 0)) return [];
+  const weights = words.map(
+    (w) =>
+      w.replace(/[^\p{L}\p{N}]/gu, "").length +
+      2 +
+      (/[.!?؟،,;:]$/.test(w) ? 2 : 0),
+  );
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const start0 = Math.min(0.12, durationSeconds * 0.05);
+  const usable = Math.max(durationSeconds - start0 - 0.1, durationSeconds * 0.8);
+  let acc = 0;
+  return words.map((word, i) => {
+    const start = start0 + (acc / sum) * usable;
+    acc += weights[i];
+    const end = start0 + (acc / sum) * usable;
+    return { word, start, end };
+  });
+}
+
+/**
+ * Timings to highlight with: the source's when they align word-for-word
+ * with the displayed text, otherwise an estimate from the duration.
+ */
+export function resolveWordTimings(
+  text: string,
+  timings: PartnerWordTiming[] | undefined,
+  durationSeconds: number,
+): PartnerWordTiming[] {
+  const wordCount = text.split(/\s+/).filter(Boolean).length;
+  if (timings && timings.length === wordCount) return timings;
+  return estimateWordTimings(text, durationSeconds);
+}
+
 interface RawCredits {
   translator?: unknown;
   attributionLine?: unknown;

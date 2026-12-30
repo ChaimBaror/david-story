@@ -7,6 +7,7 @@ import {
   DEFAULT_PROFILE,
   EMPTY_FEEDBACK,
   rankPartnerBooks,
+  rankPartnerBooksPaged,
   recencyScore,
   type PartnerBook,
   type PreferenceProfile,
@@ -226,5 +227,45 @@ describe("search", () => {
     expect(searchPartnerBooks(books, "דב").map((b) => b.slug)).toEqual(["x"]);
     expect(searchPartnerBooks(books, "לילה").map((b) => b.slug)).toEqual(["x"]);
     expect(searchPartnerBooks(books, "ה")).toEqual([]);
+  });
+});
+
+describe("paged rails (scroll pagination)", () => {
+  const many = Array.from({ length: 40 }, (_, i) =>
+    book({ slug: `b-${i}`, publishedAt: daysAgo(i + 1) }),
+  );
+
+  it("page 1 shows 6 per rail, no overlap, hasMore", () => {
+    const rails = rankPartnerBooksPaged(many, profile, EMPTY_FEEDBACK, NOW, 1);
+    expect(rails.newestForYou).toHaveLength(6);
+    expect(rails.recommended).toHaveLength(6);
+    expect(rails.hasMore).toBe(true);
+    const slugs = [...rails.newestForYou, ...rails.recommended].map(
+      (r) => r.book.slug,
+    );
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("growing pages only appends — shown cards never move or repeat", () => {
+    const p1 = rankPartnerBooksPaged(many, profile, EMPTY_FEEDBACK, NOW, 1);
+    const p2 = rankPartnerBooksPaged(many, profile, EMPTY_FEEDBACK, NOW, 2);
+    const p3 = rankPartnerBooksPaged(many, profile, EMPTY_FEEDBACK, NOW, 3);
+    for (const key of ["newestForYou", "recommended"] as const) {
+      expect(p2[key].slice(0, 6).map((r) => r.book.slug)).toEqual(
+        p1[key].map((r) => r.book.slug),
+      );
+      expect(p3[key].slice(0, 12).map((r) => r.book.slug)).toEqual(
+        p2[key].map((r) => r.book.slug),
+      );
+    }
+    expect(p2.newestForYou).toHaveLength(12);
+    const all = [...p3.newestForYou, ...p3.recommended].map((r) => r.book.slug);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it("exhausts the catalog and reports no more pages", () => {
+    const rails = rankPartnerBooksPaged(many, profile, EMPTY_FEEDBACK, NOW, 10);
+    expect(rails.hasMore).toBe(false);
+    expect(rails.newestForYou.length + rails.recommended.length).toBe(40);
   });
 });

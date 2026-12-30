@@ -16,6 +16,22 @@
     "he": "ענן רך"
    }
   },
+  "david": {
+   "names": {
+    "ar": "داود",
+    "en": "David",
+    "es": "David",
+    "fr": "David",
+    "he": "דוד"
+   },
+   "vocative": {
+    "ar": "داود",
+    "en": "David",
+    "es": "David",
+    "fr": "David",
+    "he": "דוד"
+   }
+  },
   "moon": {
    "names": {
     "ar": "القمر المستدير",
@@ -32,6 +48,22 @@
     "he": "ירח עגול"
    }
   },
+  "omar": {
+   "names": {
+    "ar": "ابن العم عمر",
+    "en": "Cousin Omar",
+    "es": "primo Omar",
+    "fr": "cousin Omar",
+    "he": "בן דוד עומר"
+   },
+   "vocative": {
+    "ar": "يا ابن العم عمر",
+    "en": "Cousin Omar",
+    "es": "primo Omar",
+    "fr": "cousin Omar",
+    "he": "בן דוד עומר"
+   }
+  },
   "owl": {
    "names": {
     "ar": "البومة المستيقظة",
@@ -46,6 +78,38 @@
     "es": "búho despierto",
     "fr": "hibou éveillé",
     "he": "ינשוף ער"
+   }
+  },
+  "salma": {
+   "names": {
+    "ar": "العمة سلمى",
+    "en": "Aunt Salma",
+    "es": "tía Salma",
+    "fr": "tante Salma",
+    "he": "דודה סלמה"
+   },
+   "vocative": {
+    "ar": "يا عمة سلمى",
+    "en": "Aunt Salma",
+    "es": "tía Salma",
+    "fr": "tante Salma",
+    "he": "דודה סלמה"
+   }
+  },
+  "sam": {
+   "names": {
+    "ar": "ابن العم سام",
+    "en": "Cousin Sam",
+    "es": "primo Sam",
+    "fr": "cousin Sam",
+    "he": "בן דוד סאם"
+   },
+   "vocative": {
+    "ar": "يا ابن العم سام",
+    "en": "Cousin Sam",
+    "es": "primo Sam",
+    "fr": "cousin Sam",
+    "he": "בן דוד סאם"
    }
   },
   "star": {
@@ -65,7 +129,7 @@
    }
   }
  },
- "comment": "Mixed-language story content. Each line exists in all five story languages (he/en/es/fr/ar); the reader composes a page from the reader's base language, target language and dosage level. {character} placeholders use the character's localized name, {character!} the vocative (greeting) form, {reader} the reader's own name adapted per language. audioText is what is actually recorded when the displayed text contains {reader} (a personal name cannot be pre-recorded); short is the greeting-word version shown/spoken at dosage 1.",
+ "comment": "Mixed-language story content. Each line exists in all five story languages (he/en/es/fr/ar); the reader composes a page from the reader's base language, target language and dosage level. {character} placeholders use the character's localized name, {character!} the vocative (greeting) form, short is the greeting-word version shown/spoken at dosage 1.",
  "concepts": [
   {
    "forms": {
@@ -251,105 +315,2271 @@
      "לישון"
     ]
    }
+  },
+  {
+   "forms": {
+    "ar": "صباح الخير",
+    "en": "good morning",
+    "es": "buenos días",
+    "fr": "bonjour",
+    "he": "בוקר טוב"
+   },
+   "id": "good-morning",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "صباح",
+     "الخير"
+    ],
+    "en": [
+     "good",
+     "morning"
+    ],
+    "es": [
+     "buenos",
+     "días"
+    ],
+    "fr": [
+     "bonjour"
+    ],
+    "he": [
+     "בוקר",
+     "טוב"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "كيف حالك؟",
+    "en": "how are you?",
+    "es": "¿cómo estás?",
+    "fr": "comment vas-tu ?",
+    "he": "מה שלומך?"
+   },
+   "id": "how-are-you",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "كيف",
+     "حالك"
+    ],
+    "en": [
+     "how",
+     "are",
+     "you"
+    ],
+    "es": [
+     "cómo",
+     "estás"
+    ],
+    "fr": [
+     "comment",
+     "vas-tu"
+    ],
+    "he": [
+     "מה",
+     "שלומך"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "أنا بخير",
+    "en": "I'm fine",
+    "es": "estoy bien",
+    "fr": "je vais bien",
+    "he": "אני בסדר"
+   },
+   "id": "im-fine",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "أنا",
+     "بخير"
+    ],
+    "en": [
+     "i'm",
+     "fine"
+    ],
+    "es": [
+     "estoy",
+     "bien"
+    ],
+    "fr": [
+     "je",
+     "vais",
+     "bien"
+    ],
+    "he": [
+     "אני",
+     "בסדר"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "من فضلك",
+    "en": "please",
+    "es": "por favor",
+    "fr": "s'il te plaît",
+    "he": "בבקשה"
+   },
+   "id": "please",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "من",
+     "فضلك"
+    ],
+    "en": [
+     "please"
+    ],
+    "es": [
+     "por",
+     "favor"
+    ],
+    "fr": [
+     "s'il",
+     "plaît"
+    ],
+    "he": [
+     "בבקשה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "شكرا",
+    "en": "thank you",
+    "es": "gracias",
+    "fr": "merci",
+    "he": "תודה"
+   },
+   "id": "thank-you",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "شكرا"
+    ],
+    "en": [
+     "thank",
+     "you"
+    ],
+    "es": [
+     "gracias"
+    ],
+    "fr": [
+     "merci"
+    ],
+    "he": [
+     "תודה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "إلى اللقاء",
+    "en": "goodbye",
+    "es": "adiós",
+    "fr": "au revoir",
+    "he": "להתראות"
+   },
+   "id": "goodbye",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "إلى",
+     "اللقاء"
+    ],
+    "en": [
+     "goodbye"
+    ],
+    "es": [
+     "adiós"
+    ],
+    "fr": [
+     "au",
+     "revoir"
+    ],
+    "he": [
+     "להתראות"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "ابن العم",
+    "en": "cousin",
+    "es": "primo",
+    "fr": "cousin",
+    "he": "בן דוד"
+   },
+   "id": "cousin",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "ابن العم",
+     "ابن عم"
+    ],
+    "en": [
+     "cousin",
+     "cousins"
+    ],
+    "es": [
+     "primo",
+     "primos"
+    ],
+    "fr": [
+     "cousin",
+     "cousins"
+    ],
+    "he": [
+     "בן דוד",
+     "בני דודים"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "تفاحة",
+    "en": "apple",
+    "es": "manzana",
+    "fr": "pomme",
+    "he": "תפוח"
+   },
+   "id": "apple",
+   "topic": "food",
+   "variants": {
+    "ar": [
+     "تفاحة",
+     "تفاح",
+     "التفاح"
+    ],
+    "en": [
+     "apple",
+     "apples"
+    ],
+    "es": [
+     "manzana",
+     "manzanas"
+    ],
+    "fr": [
+     "pomme",
+     "pommes"
+    ],
+    "he": [
+     "תפוח",
+     "תפוחים",
+     "התפוח"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "خبز",
+    "en": "bread",
+    "es": "pan",
+    "fr": "pain",
+    "he": "לחם"
+   },
+   "id": "bread",
+   "topic": "food",
+   "variants": {
+    "ar": [
+     "خبز",
+     "الخبز"
+    ],
+    "en": [
+     "bread",
+     "breads"
+    ],
+    "es": [
+     "pan",
+     "panes"
+    ],
+    "fr": [
+     "pain",
+     "pains"
+    ],
+    "he": [
+     "לחם",
+     "הלחם",
+     "לחמים"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "جبنة",
+    "en": "cheese",
+    "es": "queso",
+    "fr": "fromage",
+    "he": "גבינה"
+   },
+   "id": "cheese",
+   "topic": "food",
+   "variants": {
+    "ar": [
+     "جبنة",
+     "الجبنة"
+    ],
+    "en": [
+     "cheese"
+    ],
+    "es": [
+     "queso"
+    ],
+    "fr": [
+     "fromage"
+    ],
+    "he": [
+     "גבינה",
+     "הגבינה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "واحد، اثنان، ثلاثة، أربعة، خمسة",
+    "en": "one, two, three, four, five",
+    "es": "uno, dos, tres, cuatro, cinco",
+    "fr": "un, deux, trois, quatre, cinq",
+    "he": "אחד, שתיים, שלוש, ארבע, חמש"
+   },
+   "id": "numbers",
+   "topic": "numbers",
+   "variants": {
+    "ar": [
+     "واحد",
+     "اثنان",
+     "ثلاثة",
+     "أربعة",
+     "خمسة",
+     "خمس",
+     "ثلاث"
+    ],
+    "en": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ],
+    "es": [
+     "uno",
+     "dos",
+     "tres",
+     "cuatro",
+     "cinco"
+    ],
+    "fr": [
+     "un",
+     "deux",
+     "trois",
+     "quatre",
+     "cinq"
+    ],
+    "he": [
+     "אחד",
+     "שתיים",
+     "שלוש",
+     "ארבע",
+     "חמש",
+     "שלושה",
+     "חמישה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "كم السعر؟",
+    "en": "how much?",
+    "es": "¿cuánto cuesta?",
+    "fr": "combien ça coûte ?",
+    "he": "כמה עולה?"
+   },
+   "id": "how-much",
+   "topic": "market",
+   "variants": {
+    "ar": [
+     "كم",
+     "السعر",
+     "سعر"
+    ],
+    "en": [
+     "how",
+     "much"
+    ],
+    "es": [
+     "cuánto",
+     "cuesta"
+    ],
+    "fr": [
+     "combien",
+     "coûte"
+    ],
+    "he": [
+     "כמה",
+     "עולה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "لذيذ",
+    "en": "tasty",
+    "es": "rico",
+    "fr": "délicieux",
+    "he": "טעים"
+   },
+   "id": "tasty",
+   "topic": "food",
+   "variants": {
+    "ar": [
+     "لذيذ",
+     "لذيذة"
+    ],
+    "en": [
+     "tasty"
+    ],
+    "es": [
+     "rico",
+     "rica"
+    ],
+    "fr": [
+     "délicieux"
+    ],
+    "he": [
+     "טעים",
+     "טעימה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "المزيد",
+    "en": "more",
+    "es": "más",
+    "fr": "encore",
+    "he": "עוד"
+   },
+   "id": "more",
+   "topic": "market",
+   "variants": {
+    "ar": [
+     "المزيد"
+    ],
+    "en": [
+     "more"
+    ],
+    "es": [
+     "más"
+    ],
+    "fr": [
+     "encore"
+    ],
+    "he": [
+     "עוד"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "سوق",
+    "en": "market",
+    "es": "mercado",
+    "fr": "marché",
+    "he": "שוק"
+   },
+   "id": "market",
+   "topic": "market",
+   "variants": {
+    "ar": [
+     "سوق",
+     "السوق"
+    ],
+    "en": [
+     "market"
+    ],
+    "es": [
+     "mercado"
+    ],
+    "fr": [
+     "marché"
+    ],
+    "he": [
+     "שוק",
+     "השוק",
+     "לשוק",
+     "בשוק"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "أحمر",
+    "en": "red",
+    "es": "rojo",
+    "fr": "rouge",
+    "he": "אדום"
+   },
+   "id": "red",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "أحمر",
+     "حمراء"
+    ],
+    "en": [
+     "red"
+    ],
+    "es": [
+     "rojo",
+     "roja",
+     "rojas"
+    ],
+    "fr": [
+     "rouge",
+     "rouges"
+    ],
+    "he": [
+     "אדום",
+     "אדומה",
+     "אדומים"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "أزرق",
+    "en": "blue",
+    "es": "azul",
+    "fr": "bleu",
+    "he": "כחול"
+   },
+   "id": "blue",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "أزرق",
+     "زرقاء"
+    ],
+    "en": [
+     "blue"
+    ],
+    "es": [
+     "azul",
+     "azules"
+    ],
+    "fr": [
+     "bleu",
+     "bleus"
+    ],
+    "he": [
+     "כחול",
+     "כחולים",
+     "כחולה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "أخضر",
+    "en": "green",
+    "es": "verde",
+    "fr": "vert",
+    "he": "ירוק"
+   },
+   "id": "green",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "أخضر",
+     "خضراء",
+     "بالأخضر"
+    ],
+    "en": [
+     "green"
+    ],
+    "es": [
+     "verde",
+     "verdes"
+    ],
+    "fr": [
+     "vert",
+     "verte"
+    ],
+    "he": [
+     "ירוק",
+     "ירוקים",
+     "ירוקה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "أصفر",
+    "en": "yellow",
+    "es": "amarillo",
+    "fr": "jaune",
+    "he": "צהוב"
+   },
+   "id": "yellow",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "أصفر",
+     "صفراء"
+    ],
+    "en": [
+     "yellow"
+    ],
+    "es": [
+     "amarillo",
+     "amarilla"
+    ],
+    "fr": [
+     "jaune"
+    ],
+    "he": [
+     "צהוב",
+     "צהובה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "أبيض",
+    "en": "white",
+    "es": "blanco",
+    "fr": "blanc",
+    "he": "לבן"
+   },
+   "id": "white",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "أبيض",
+     "بيضاء"
+    ],
+    "en": [
+     "white"
+    ],
+    "es": [
+     "blanco",
+     "blanca"
+    ],
+    "fr": [
+     "blanc",
+     "blanche"
+    ],
+    "he": [
+     "לבן",
+     "לבנה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "أسود",
+    "en": "black",
+    "es": "negro",
+    "fr": "noir",
+    "he": "שחור"
+   },
+   "id": "black",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "أسود",
+     "سوداء"
+    ],
+    "en": [
+     "black"
+    ],
+    "es": [
+     "negro",
+     "negra"
+    ],
+    "fr": [
+     "noir",
+     "noire"
+    ],
+    "he": [
+     "שחור",
+     "שחורה"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "لون",
+    "en": "color",
+    "es": "color",
+    "fr": "couleur",
+    "he": "צבע"
+   },
+   "id": "color",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "لون",
+     "ألوان",
+     "الألوان",
+     "بالألوان"
+    ],
+    "en": [
+     "color",
+     "colors"
+    ],
+    "es": [
+     "color",
+     "colores"
+    ],
+    "fr": [
+     "couleur",
+     "couleurs"
+    ],
+    "he": [
+     "צבע",
+     "צבעים",
+     "הצבעים"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "قوس قزح",
+    "en": "rainbow",
+    "es": "arcoíris",
+    "fr": "arc-en-ciel",
+    "he": "קשת"
+   },
+   "id": "rainbow",
+   "topic": "colors",
+   "variants": {
+    "ar": [
+     "قوس",
+     "قزح"
+    ],
+    "en": [
+     "rainbow"
+    ],
+    "es": [
+     "arcoíris"
+    ],
+    "fr": [
+     "arc-en-ciel"
+    ],
+    "he": [
+     "קשת",
+     "הקשת"
+    ]
+   }
   }
  ],
- "readerNames": {
-  "comment": "Known first names with their customary form per language. Lookup matches any form, case-insensitive. Unknown names keep the reader's own spelling in every language (editable in the UI).",
-  "fallback": {
-   "ar": "صديقي",
-   "en": "friend",
-   "es": "amigo",
-   "fr": "ami",
-   "he": "חבר"
-  },
-  "names": [
-   {
-    "ar": "حاييم",
-    "en": "Chaim",
-    "es": "Jaime",
-    "fr": "Haïm",
-    "he": "חיים"
-   },
-   {
-    "ar": "داود",
-    "en": "David",
-    "es": "David",
-    "fr": "David",
-    "he": "דוד"
-   },
-   {
-    "ar": "تمارا",
-    "en": "Tamar",
-    "es": "Tamara",
-    "fr": "Tamara",
-    "he": "תמר"
-   },
-   {
-    "ar": "موسى",
-    "en": "Moses",
-    "es": "Moisés",
-    "fr": "Moïse",
-    "he": "משה"
-   },
-   {
-    "ar": "نوعا",
-    "en": "Noa",
-    "es": "Noa",
-    "fr": "Noa",
-    "he": "נועה"
-   },
-   {
-    "ar": "يوسف",
-    "en": "Joseph",
-    "es": "José",
-    "fr": "Joseph",
-    "he": "יוסף"
-   },
-   {
-    "ar": "مريم",
-    "en": "Miriam",
-    "es": "María",
-    "fr": "Marie",
-    "he": "מרים"
-   },
-   {
-    "ar": "إبراهيم",
-    "en": "Abraham",
-    "es": "Abraham",
-    "fr": "Abraham",
-    "he": "אברהם"
-   },
-   {
-    "ar": "سارة",
-    "en": "Sarah",
-    "es": "Sara",
-    "fr": "Sarah",
-    "he": "שרה"
-   },
-   {
-    "ar": "يعقوب",
-    "en": "Jacob",
-    "es": "Jacobo",
-    "fr": "Jacob",
-    "he": "יעקב"
-   },
-   {
-    "ar": "راحيل",
-    "en": "Rachel",
-    "es": "Raquel",
-    "fr": "Rachel",
-    "he": "רחל"
-   },
-   {
-    "ar": "ليا",
-    "en": "Leah",
-    "es": "Lea",
-    "fr": "Léa",
-    "he": "לאה"
-   }
-  ]
- },
  "stories": {
+  "davids-guest-1-hello": {
+   "concepts": [
+    "hello",
+    "good-morning",
+    "how-are-you",
+    "im-fine",
+    "please",
+    "thank-you",
+    "goodbye",
+    "cousin"
+   ],
+   "pages": [
+    {
+     "image": "/stories/davids-guest-1-hello/page-01.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p1-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "طق طق! شخص ما يطرق باب {david}. يسأل {david}: من جاء؟",
+        "en": "Knock knock! Someone is knocking on {david}'s door. {david} asks: Who's there?",
+        "es": "¡Toc, toc! Alguien llama a la puerta de {david}. {david} pregunta: ¿Quién viene?",
+        "fr": "Toc toc ! Quelqu'un frappe à la porte de {david}. {david} demande : Qui vient ?",
+        "he": "טוק טוק! מישהו דופק בדלת של {david}. {david} שואל: מי בא?"
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "good-morning"
+       ],
+       "id": "p1-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "مرحبا! صباح الخير!",
+        "en": "Hello! Good morning!",
+        "es": "¡Hola! ¡Buenos días!",
+        "fr": "Bonjour ! Bonjour !",
+        "he": "שלום! בוקר טוב!"
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "good-morning"
+       ],
+       "id": "p1-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "شخص ما يقول مرحبا وصباح الخير خلف الباب.",
+        "en": "Someone is saying hello and good morning behind the door.",
+        "es": "Alguien dice hola y buenos días detrás de la puerta.",
+        "fr": "Quelqu'un dit bonjour derrière la porte.",
+        "he": "מישהו אומר שלום ובוקר טוב מאחורי הדלת."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-1-hello/page-02.svg",
+     "lines": [
+      {
+       "concepts": [
+        "hello",
+        "good-morning"
+       ],
+       "id": "p2-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يفتح {david} الباب ويبتسم ابتسامة كبيرة. يقول {david}: مرحبا! صباح الخير!",
+        "en": "{david} opens the door and smiles a big smile. {david} says: Hello! Good morning!",
+        "es": "{david} abre la puerta y sonríe con una gran sonrisa. {david} dice: ¡Hola! ¡Buenos días!",
+        "fr": "{david} ouvre la porte et fait un grand sourire. {david} dit : Bonjour ! Bonjour !",
+        "he": "{david} פותח את הדלת ומחייך חיוך גדול. {david} אומר: שלום! בוקר טוב!"
+       }
+      },
+      {
+       "concepts": [
+        "hello"
+       ],
+       "id": "p2-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "مرحبا، {david}! مرحبا!",
+        "en": "Hello, {david}! Hello!",
+        "es": "¡Hola, {david}! ¡Hola!",
+        "fr": "Bonjour, {david} ! Bonjour !",
+        "he": "שלום, {david}! שלום!"
+       }
+      },
+      {
+       "concepts": [
+        "hello"
+       ],
+       "id": "p2-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "الضيف يقول مرحبا ل{david}، ومرحبا لك أيضا.",
+        "en": "The guest says hello to {david}, and hello to you too.",
+        "es": "El invitado dice hola a {david}, y hola a ti también.",
+        "fr": "L'invité dit bonjour à {david}, et bonjour à toi aussi.",
+        "he": "האורח אומר שלום ל{david}, ושלום גם לך."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-1-hello/page-03.svg",
+     "lines": [
+      {
+       "concepts": [
+        "cousin"
+       ],
+       "id": "p3-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يدخل الضيف إلى البيت. هو ابن عم {david}.",
+        "en": "The guest comes into the house. He is {david}'s cousin.",
+        "es": "El invitado entra en la casa. Es el primo de {david}.",
+        "fr": "L'invité entre dans la maison. C'est le cousin de {david}.",
+        "he": "האורח נכנס הביתה. הוא בן דוד של {david}."
+       }
+      },
+      {
+       "concepts": [
+        "cousin"
+       ],
+       "id": "p3-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "ابن العم!",
+        "en": "Cousin!",
+        "es": "¡Primo!",
+        "fr": "Cousin !",
+        "he": "בן דוד!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "أنا {omar}. أنا ابن عم {david}.",
+        "en": "I am {omar}. I am {david}'s cousin.",
+        "es": "Soy {omar}. Soy el primo de {david}.",
+        "fr": "Je suis {omar}. Je suis le cousin de {david}.",
+        "he": "אני {omar}. אני בן דוד של {david}."
+       }
+      },
+      {
+       "concepts": [
+        "cousin"
+       ],
+       "id": "p3-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "{omar} ابن عم طيب ل{david}.",
+        "en": "{omar} is a good cousin of {david}.",
+        "es": "{omar} es un buen primo de {david}.",
+        "fr": "{omar} est un bon cousin de {david}.",
+        "he": "{omar} הוא בן דוד טוב של {david}."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-1-hello/page-04.svg",
+     "lines": [
+      {
+       "concepts": [
+        "how-are-you"
+       ],
+       "id": "p4-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يسأل {david} {omar}: كيف حالك؟",
+        "en": "{david} asks {omar}: How are you?",
+        "es": "{david} pregunta a {omar}: ¿Cómo estás?",
+        "fr": "{david} demande à {omar} : Comment vas-tu ?",
+        "he": "{david} שואל את {omar}: מה שלומך?"
+       }
+      },
+      {
+       "concepts": [
+        "im-fine",
+        "how-are-you"
+       ],
+       "id": "p4-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "أنا بخير!",
+        "en": "I'm fine!",
+        "es": "¡Estoy bien!",
+        "fr": "Je vais bien !",
+        "he": "אני בסדר!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "أنا بخير! كيف حالك؟",
+        "en": "I'm fine! How are you?",
+        "es": "¡Estoy bien! ¿Cómo estás?",
+        "fr": "Je vais bien ! Comment vas-tu ?",
+        "he": "אני בסדר! מה שלומך?"
+       }
+      },
+      {
+       "concepts": [
+        "im-fine",
+        "how-are-you"
+       ],
+       "id": "p4-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "{omar} بخير، وهو يسأل: كيف حالك؟",
+        "en": "{omar} is fine, and he asks: How are you?",
+        "es": "{omar} está bien, y pregunta: ¿Cómo estás?",
+        "fr": "{omar} va bien, et il demande : Comment vas-tu ?",
+        "he": "{omar} בסדר, והוא שואל: מה שלומך?"
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-1-hello/page-05.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p5-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يحضر {david} الماء والشاي الساخن إلى الطاولة.",
+        "en": "{david} brings water and hot tea to the table.",
+        "es": "{david} trae agua y té caliente a la mesa.",
+        "fr": "{david} apporte de l'eau et du thé chaud à table.",
+        "he": "{david} מביא מים ותה חם לשולחן."
+       }
+      },
+      {
+       "concepts": [
+        "please",
+        "thank-you"
+       ],
+       "id": "p5-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "من فضلك!",
+        "en": "Please!",
+        "es": "¡Por favor!",
+        "fr": "S'il te plaît !",
+        "he": "בבקשה!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "شاي، من فضلك. شكرا جزيلا، {david}!",
+        "en": "Tea, please. Thank you very much, {david}!",
+        "es": "Té, por favor. ¡Muchas gracias, {david}!",
+        "fr": "Du thé, s'il te plaît. Merci beaucoup, {david} !",
+        "he": "תה, בבקשה. תודה רבה, {david}!"
+       }
+      },
+      {
+       "concepts": [
+        "please",
+        "thank-you"
+       ],
+       "id": "p5-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يقول {omar} من فضلك، ثم يقول شكرا.",
+        "en": "{omar} says please, and then he says thank you.",
+        "es": "{omar} dice por favor, y luego dice gracias.",
+        "fr": "{omar} dit s'il te plaît, puis il dit merci.",
+        "he": "{omar} אומר בבקשה, ואז אומר תודה."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-1-hello/page-06.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p6-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "الآن دورك. هل تريد ماء؟",
+        "en": "Now it's your turn. Do you want water?",
+        "es": "Ahora te toca a ti. ¿Quieres agua?",
+        "fr": "À toi maintenant. Tu veux de l'eau ?",
+        "he": "עכשיו תורך. אתה רוצה מים?"
+       }
+      },
+      {
+       "concepts": [
+        "thank-you",
+        "please"
+       ],
+       "id": "p6-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "من فضلك!",
+        "en": "Please!",
+        "es": "¡Por favor!",
+        "fr": "S'il te plaît !",
+        "he": "בבקשה!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "ها ها! ليس شكرا، بل من فضلك! ماء، من فضلك.",
+        "en": "Ha ha! Not thank you — please! Water, please.",
+        "es": "¡Ja, ja! No gracias: ¡por favor! Agua, por favor.",
+        "fr": "Ha ha ! Pas merci : s'il te plaît ! De l'eau, s'il te plaît.",
+        "he": "חה חה! לא תודה — בבקשה! מים, בבקשה."
+       }
+      },
+      {
+       "concepts": [
+        "thank-you",
+        "please"
+       ],
+       "id": "p6-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "قلت شكرا بدل من فضلك، والجميع يضحك. الآن: من فضلك!",
+        "en": "You said thank you instead of please, and everyone laughs. Now: please!",
+        "es": "Dijiste gracias en vez de por favor, y todos se ríen. Ahora: ¡por favor!",
+        "fr": "Tu as dit merci au lieu de s'il te plaît, et tout le monde rit. Maintenant : s'il te plaît !",
+        "he": "אמרת תודה במקום בבקשה, וכולם צוחקים. עכשיו: בבקשה!"
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-1-hello/page-07.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p7-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "الجميع يحيي بعضهم بعضا، مرة بعد مرة، مثل لعبة.",
+        "en": "Everyone greets each other, again and again, like a game.",
+        "es": "Todos se saludan, una y otra vez, como un juego.",
+        "fr": "Tout le monde se salue, encore et encore, comme un jeu.",
+        "he": "כולם מברכים זה את זה, שוב ושוב, כמו משחק."
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "good-morning",
+        "how-are-you",
+        "im-fine",
+        "please",
+        "thank-you",
+        "goodbye"
+       ],
+       "id": "p7-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "مرحبا! صباح الخير! كيف حالك؟ أنا بخير! من فضلك! شكرا! إلى اللقاء!",
+        "en": "Hello! Good morning! How are you? I'm fine! Please! Thank you! Goodbye!",
+        "es": "¡Hola! ¡Buenos días! ¿Cómo estás? ¡Estoy bien! ¡Por favor! ¡Gracias! ¡Adiós!",
+        "fr": "Bonjour ! Bonjour ! Comment vas-tu ? Je vais bien ! S'il te plaît ! Merci ! Au revoir !",
+        "he": "שלום! בוקר טוב! מה שלומך? אני בסדר! בבקשה! תודה! להתראות!"
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "good-morning",
+        "how-are-you",
+        "im-fine"
+       ],
+       "id": "p7-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "مرحبا وصباح الخير، كيف حالك وأنا بخير، الجميع يبتسم.",
+        "en": "Hello and good morning, how are you and I'm fine — everyone smiles.",
+        "es": "Hola y buenos días, cómo estás y estoy bien: todos sonríen.",
+        "fr": "Bonjour et bonjour, comment vas-tu et je vais bien : tout le monde sourit.",
+        "he": "שלום ובוקר טוב, מה שלומך ואני בסדר — כולם מחייכים."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-1-hello/page-08.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p8-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "بعد الظهر يذهب {omar} إلى البيت، ويلوح {david} بيده.",
+        "en": "In the afternoon, {omar} goes home, and {david} waves his hand.",
+        "es": "Por la tarde, {omar} se va a casa, y {david} saluda con la mano.",
+        "fr": "L'après-midi, {omar} rentre à la maison, et {david} fait un signe de la main.",
+        "he": "אחר הצהריים {omar} הולך הביתה, ו{david} מנופף ביד."
+       }
+      },
+      {
+       "concepts": [
+        "goodbye",
+        "cousin"
+       ],
+       "id": "p8-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "إلى اللقاء!",
+        "en": "Goodbye!",
+        "es": "¡Adiós!",
+        "fr": "Au revoir !",
+        "he": "להתראות!"
+       },
+       "speaker": "omar",
+       "text": {
+        "ar": "إلى اللقاء، {david}! إلى اللقاء! أنت ابن عم طيب.",
+        "en": "Goodbye, {david}! Goodbye! You are a good cousin.",
+        "es": "¡Adiós, {david}! ¡Adiós! Eres un buen primo.",
+        "fr": "Au revoir, {david} ! Au revoir ! Tu es un bon cousin.",
+        "he": "להתראות, {david}! להתראות! אתה בן דוד טוב."
+       }
+      },
+      {
+       "concepts": [
+        "goodbye",
+        "cousin"
+       ],
+       "id": "p8-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "إلى اللقاء، {omar}! أنت ابن عم طيب. إلى اللقاء!",
+        "en": "Goodbye, {omar}! You are a good cousin. Goodbye!",
+        "es": "¡Adiós, {omar}! Eres un buen primo. ¡Adiós!",
+        "fr": "Au revoir, {omar} ! Tu es un bon cousin. Au revoir !",
+        "he": "להתראות, {omar}! אתה בן דוד טוב. להתראות!"
+       }
+      }
+     ]
+    }
+   ],
+   "titles": {
+    "ar": "مرحبا، من جاء؟",
+    "en": "Hello, Who's There?",
+    "es": "¡Hola! ¿Quién viene?",
+    "fr": "Bonjour, qui vient ?",
+    "he": "אהלן, מי בא?"
+   },
+   "topic": "greetings"
+  },
+  "davids-guest-2-market": {
+   "concepts": [
+    "apple",
+    "bread",
+    "cheese",
+    "numbers",
+    "how-much",
+    "tasty",
+    "more",
+    "market"
+   ],
+   "pages": [
+    {
+     "image": "/stories/davids-guest-2-market/page-01.svg",
+     "lines": [
+      {
+       "concepts": [
+        "market"
+       ],
+       "id": "p1-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "طق طق! في الصباح جاء {sam} لزيارة {david}. اليوم نذهب إلى السوق!",
+        "en": "Knock knock! In the morning, {sam} comes to visit {david}. Today we go to the market!",
+        "es": "¡Toc, toc! Por la mañana, {sam} viene a visitar a {david}. ¡Hoy vamos al mercado!",
+        "fr": "Toc toc ! Le matin, {sam} vient rendre visite à {david}. Aujourd'hui, on va au marché !",
+        "he": "טוק טוק! בבוקר {sam} בא לבקר את {david}. היום הולכים לשוק!"
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "market"
+       ],
+       "id": "p1-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "مرحبا، {david}! مرحبا! هيا إلى السوق!",
+        "en": "Hello, {david}! Hello! Let's go to the market!",
+        "es": "¡Hola, {david}! ¡Hola! ¡Vamos al mercado!",
+        "fr": "Bonjour, {david} ! Bonjour ! Allons au marché !",
+        "he": "שלום, {david}! שלום! בואו לשוק!"
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "market"
+       ],
+       "id": "p1-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يقول {sam} مرحبا، والجميع يذهب إلى السوق.",
+        "en": "{sam} says hello, and everyone goes to the market.",
+        "es": "{sam} dice hola, y todos van al mercado.",
+        "fr": "{sam} dit bonjour, et tout le monde va au marché.",
+        "he": "{sam} אומר שלום, וכולם הולכים לשוק."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-2-market/page-02.svg",
+     "lines": [
+      {
+       "concepts": [
+        "market",
+        "apple"
+       ],
+       "id": "p2-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "في السوق كشك فيه تفاح أحمر جميل.",
+        "en": "At the market there is a stall with red, pretty apples.",
+        "es": "En el mercado hay un puesto con manzanas rojas y bonitas.",
+        "fr": "Au marché, il y a un étal avec de belles pommes rouges.",
+        "he": "בשוק יש דוכן עם תפוחים אדומים ויפים."
+       }
+      },
+      {
+       "concepts": [
+        "apple",
+        "numbers"
+       ],
+       "id": "p2-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "تفاحة!",
+        "en": "Apple!",
+        "es": "¡Manzana!",
+        "fr": "Pomme !",
+        "he": "תפוח!"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "تفاحة! واحد، اثنان، ثلاثة، ثلاث تفاحات!",
+        "en": "An apple! One, two, three — three apples!",
+        "es": "¡Una manzana! Uno, dos, tres: ¡tres manzanas!",
+        "fr": "Une pomme ! Un, deux, trois : trois pommes !",
+        "he": "תפוח! אחד, שתיים, שלוש — שלושה תפוחים!"
+       }
+      },
+      {
+       "concepts": [
+        "market",
+        "apple",
+        "numbers"
+       ],
+       "id": "p2-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "في السوق، يعد {sam} التفاح: واحد، اثنان، ثلاثة.",
+        "en": "At the market, {sam} counts apples: one, two, three.",
+        "es": "En el mercado, {sam} cuenta manzanas: uno, dos, tres.",
+        "fr": "Au marché, {sam} compte les pommes : un, deux, trois.",
+        "he": "בשוק, {sam} סופר תפוחים: אחד, שתיים, שלוש."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-2-market/page-03.svg",
+     "lines": [
+      {
+       "concepts": [
+        "apple",
+        "bread",
+        "cheese"
+       ],
+       "id": "p3-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "بجانب التفاح خبز ساخن وجبنة بيضاء.",
+        "en": "Next to the apples there is warm bread and white cheese.",
+        "es": "Junto a las manzanas hay pan caliente y queso blanco.",
+        "fr": "À côté des pommes, il y a du pain chaud et du fromage blanc.",
+        "he": "ליד התפוחים יש לחם חם וגבינה לבנה."
+       }
+      },
+      {
+       "concepts": [
+        "bread",
+        "cheese",
+        "please",
+        "how-much"
+       ],
+       "id": "p3-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "كم السعر؟",
+        "en": "How much?",
+        "es": "¿Cuánto cuesta?",
+        "fr": "Combien ça coûte ?",
+        "he": "כמה עולה?"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "خبز وجبنة، من فضلك. كم السعر؟",
+        "en": "Bread and cheese, please. How much is it?",
+        "es": "Pan y queso, por favor. ¿Cuánto cuesta?",
+        "fr": "Du pain et du fromage, s'il te plaît. Combien ça coûte ?",
+        "he": "לחם וגבינה, בבקשה. כמה עולה?"
+       }
+      },
+      {
+       "concepts": [
+        "how-much",
+        "bread",
+        "cheese"
+       ],
+       "id": "p3-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يسأل {sam} كم سعر الخبز، وكم سعر الجبنة.",
+        "en": "{sam} asks how much the bread is, and how much the cheese is.",
+        "es": "{sam} pregunta cuánto cuesta el pan y cuánto cuesta el queso.",
+        "fr": "{sam} demande combien coûte le pain et combien coûte le fromage.",
+        "he": "{sam} שואל כמה עולה הלחם, וכמה עולה הגבינה."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-2-market/page-04.svg",
+     "lines": [
+      {
+       "concepts": [
+        "apple"
+       ],
+       "id": "p4-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يعد {david} التفاح في السلة، ببطء.",
+        "en": "{david} counts the apples in the basket, slowly.",
+        "es": "{david} cuenta las manzanas de la cesta, despacio.",
+        "fr": "{david} compte les pommes dans le panier, lentement.",
+        "he": "{david} סופר את התפוחים בסל, לאט לאט."
+       }
+      },
+      {
+       "concepts": [
+        "numbers",
+        "more",
+        "apple",
+        "please",
+        "how-much"
+       ],
+       "id": "p4-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "المزيد!",
+        "en": "More!",
+        "es": "¡Más!",
+        "fr": "Encore !",
+        "he": "עוד!"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "أربعة، خمسة! أريد المزيد: تفاحة أخرى، من فضلك. كم السعر؟",
+        "en": "Four, five! One more apple, please. How much is it?",
+        "es": "¡Cuatro, cinco! Una manzana más, por favor. ¿Cuánto cuesta?",
+        "fr": "Quatre, cinq ! Encore une pomme, s'il te plaît. Combien ça coûte ?",
+        "he": "ארבע, חמש! עוד תפוח אחד, בבקשה. כמה עולה?"
+       }
+      },
+      {
+       "concepts": [
+        "more",
+        "apple",
+        "numbers"
+       ],
+       "id": "p4-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "المزيد! تفاحة أخرى! نعد: واحد، اثنان، ثلاثة، أربعة، خمسة.",
+        "en": "One more apple! We count: one, two, three, four, five.",
+        "es": "¡Una manzana más! Contamos: uno, dos, tres, cuatro, cinco.",
+        "fr": "Encore une pomme ! On compte : un, deux, trois, quatre, cinq.",
+        "he": "עוד תפוח אחד! סופרים: אחד, שתיים, שלוש, ארבע, חמש."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-2-market/page-05.svg",
+     "lines": [
+      {
+       "concepts": [
+        "cheese"
+       ],
+       "id": "p5-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يتذوق {sam} قطعة جبنة صغيرة ويبتسم.",
+        "en": "{sam} tastes a little piece of cheese and smiles.",
+        "es": "{sam} prueba un trocito de queso y sonríe.",
+        "fr": "{sam} goûte un petit morceau de fromage et sourit.",
+        "he": "{sam} טועם חתיכת גבינה קטנה ומחייך."
+       }
+      },
+      {
+       "concepts": [
+        "tasty",
+        "cheese",
+        "bread"
+       ],
+       "id": "p5-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "لذيذ!",
+        "en": "Tasty!",
+        "es": "¡Rico!",
+        "fr": "Délicieux !",
+        "he": "טעים!"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "لذيذ! الجبنة لذيذة، والخبز لذيذ!",
+        "en": "Tasty! The cheese is tasty, and the bread is tasty!",
+        "es": "¡Rico! El queso está rico y el pan está rico.",
+        "fr": "Délicieux ! Le fromage est délicieux et le pain est délicieux.",
+        "he": "טעים! הגבינה טעימה, והלחם טעים!"
+       }
+      },
+      {
+       "concepts": [
+        "tasty"
+       ],
+       "id": "p5-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "لذيذ، لذيذ! الجميع يتذوق ويبتسم.",
+        "en": "Tasty, tasty! Everyone tastes and smiles.",
+        "es": "¡Rico, rico! Todos prueban y sonríen.",
+        "fr": "Délicieux, délicieux ! Tout le monde goûte et sourit.",
+        "he": "טעים, טעים! כולם טועמים ומחייכים."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-2-market/page-06.svg",
+     "lines": [
+      {
+       "concepts": [
+        "numbers",
+        "apple",
+        "bread"
+       ],
+       "id": "p6-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يطلب {sam} خمس تفاحات، لكنه يحصل على خمسة أرغفة خبز!",
+        "en": "{sam} asks for five apples, but he gets five breads!",
+        "es": "{sam} pide cinco manzanas, ¡pero recibe cinco panes!",
+        "fr": "{sam} demande cinq pommes, mais il reçoit cinq pains !",
+        "he": "{sam} מבקש חמישה תפוחים, אבל מקבל חמישה לחמים!"
+       }
+      },
+      {
+       "concepts": [
+        "numbers",
+        "bread",
+        "apple",
+        "more",
+        "please"
+       ],
+       "id": "p6-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "تفاحة!",
+        "en": "Apple!",
+        "es": "¡Manzana!",
+        "fr": "Pomme !",
+        "he": "תפוח!"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "ها ها! خمسة أرغفة خبز؟ أريد تفاحا! المزيد من التفاح، من فضلك.",
+        "en": "Ha ha! Five breads? I want apples! One more apple, please.",
+        "es": "¡Ja, ja! ¿Cinco panes? ¡Quiero manzanas! Una manzana más, por favor.",
+        "fr": "Ha ha ! Cinq pains ? Je veux des pommes ! Encore une pomme, s'il te plaît.",
+        "he": "חה חה! חמישה לחמים? אני רוצה תפוחים! עוד תפוח, בבקשה."
+       }
+      },
+      {
+       "concepts": [
+        "numbers",
+        "bread",
+        "apple"
+       ],
+       "id": "p6-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "خمسة أرغفة خبز بدل التفاح، الجميع يضحك ويبدلها.",
+        "en": "Five breads instead of apples — everyone laughs and swaps them.",
+        "es": "Cinco panes en vez de manzanas: todos se ríen y los cambian.",
+        "fr": "Cinq pains au lieu de pommes : tout le monde rit et on les échange.",
+        "he": "חמישה לחמים במקום תפוחים — כולם צוחקים ומחליפים."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-2-market/page-07.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p7-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "في البيت، يطبخ {david} و{sam} معا في المطبخ.",
+        "en": "At home, {david} and {sam} cook together in the kitchen.",
+        "es": "En casa, {david} y {sam} cocinan juntos en la cocina.",
+        "fr": "À la maison, {david} et {sam} cuisinent ensemble dans la cuisine.",
+        "he": "בבית, {david} ו{sam} מבשלים ביחד במטבח."
+       }
+      },
+      {
+       "concepts": [
+        "apple",
+        "bread",
+        "cheese",
+        "more",
+        "please"
+       ],
+       "id": "p7-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "المزيد!",
+        "en": "More!",
+        "es": "¡Más!",
+        "fr": "Encore !",
+        "he": "עוד!"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "تفاح وخبز وجبنة، المزيد من الجبنة، من فضلك!",
+        "en": "Apple, bread and cheese — a little more cheese, please!",
+        "es": "Manzana, pan y queso: un poco más de queso, por favor.",
+        "fr": "Pomme, pain et fromage : encore un peu de fromage, s'il te plaît !",
+        "he": "תפוח, לחם וגבינה — עוד קצת גבינה, בבקשה!"
+       }
+      },
+      {
+       "concepts": [
+        "apple",
+        "bread",
+        "cheese",
+        "tasty"
+       ],
+       "id": "p7-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "نطبخ بالتفاح والخبز والجبنة. كم هو لذيذ!",
+        "en": "We cook with apple, bread and cheese. How tasty!",
+        "es": "Cocinamos con manzana, pan y queso. ¡Qué rico!",
+        "fr": "On cuisine avec de la pomme, du pain et du fromage. Comme c'est délicieux !",
+        "he": "מבשלים עם תפוח, לחם וגבינה. כמה טעים!"
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-2-market/page-08.svg",
+     "lines": [
+      {
+       "concepts": [
+        "tasty"
+       ],
+       "id": "p8-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "الجميع يجلس ويأكل معا. يا لها من وجبة لذيذة!",
+        "en": "Everyone sits and eats together. What a tasty meal!",
+        "es": "Todos se sientan y comen juntos. ¡Qué comida tan rica!",
+        "fr": "Tout le monde s'assoit et mange ensemble. Quel repas délicieux !",
+        "he": "כולם יושבים ואוכלים ביחד. איזו ארוחה טעימה!"
+       }
+      },
+      {
+       "concepts": [
+        "thank-you",
+        "goodbye"
+       ],
+       "id": "p8-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "شكرا!",
+        "en": "Thank you!",
+        "es": "¡Gracias!",
+        "fr": "Merci !",
+        "he": "תודה!"
+       },
+       "speaker": "sam",
+       "text": {
+        "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
+        "en": "Thank you, {david}! Thank you! Goodbye!",
+        "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
+        "fr": "Merci, {david} ! Merci ! Au revoir !",
+        "he": "תודה, {david}! תודה! להתראות!"
+       }
+      },
+      {
+       "concepts": [
+        "apple",
+        "bread",
+        "cheese",
+        "thank-you",
+        "goodbye"
+       ],
+       "id": "p8-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تفاح وخبز وجبنة، شكرا وإلى اللقاء، {sam}!",
+        "en": "Apple, bread, cheese — thank you and goodbye, {sam}!",
+        "es": "Manzana, pan, queso: ¡gracias y adiós, {sam}!",
+        "fr": "Pomme, pain, fromage : merci et au revoir, {sam} !",
+        "he": "תפוח, לחם, גבינה — תודה ולהתראות, {sam}!"
+       }
+      }
+     ]
+    }
+   ],
+   "titles": {
+    "ar": "في السوق مع داود",
+    "en": "At the Market with David",
+    "es": "En el mercado con David",
+    "fr": "Au marché avec David",
+    "he": "בשוק עם דוד"
+   },
+   "topic": "food+numbers"
+  },
+  "davids-guest-3-colors": {
+   "concepts": [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "white",
+    "black",
+    "color",
+    "rainbow"
+   ],
+   "pages": [
+    {
+     "image": "/stories/davids-guest-3-colors/page-01.svg",
+     "lines": [
+      {
+       "concepts": [
+        "color"
+       ],
+       "id": "p1-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "طق طق! في الصباح جاءت {salma} للزيارة، مع حقيبة مليئة بالألوان.",
+        "en": "Knock knock! In the morning, {salma} comes to visit, with a bag full of colors.",
+        "es": "¡Toc, toc! Por la mañana, {salma} viene de visita, con una bolsa llena de colores.",
+        "fr": "Toc toc ! Le matin, {salma} vient en visite, avec un sac plein de couleurs.",
+        "he": "טוק טוק! בבוקר {salma} באה לבקר, עם תיק מלא צבעים."
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "color"
+       ],
+       "id": "p1-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "مرحبا، {david}! مرحبا! عندي ألوان!",
+        "en": "Hello, {david}! Hello! I have colors!",
+        "es": "¡Hola, {david}! ¡Hola! ¡Tengo colores!",
+        "fr": "Bonjour, {david} ! Bonjour ! J'ai des couleurs !",
+        "he": "שלום, {david}! שלום! יש לי צבעים!"
+       }
+      },
+      {
+       "concepts": [
+        "hello",
+        "color"
+       ],
+       "id": "p1-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تقول {salma} مرحبا وتظهر الألوان.",
+        "en": "{salma} says hello and shows the colors.",
+        "es": "{salma} dice hola y muestra los colores.",
+        "fr": "{salma} dit bonjour et montre les couleurs.",
+        "he": "{salma} אומרת שלום ומראה את הצבעים."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-3-colors/page-02.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p2-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "نرسم بيت {david}. أولا السطح.",
+        "en": "We draw {david}'s house. First the roof.",
+        "es": "Dibujamos la casa de {david}. Primero el tejado.",
+        "fr": "On dessine la maison de {david}. D'abord le toit.",
+        "he": "מציירים את הבית של {david}. קודם הגג."
+       }
+      },
+      {
+       "concepts": [
+        "red",
+        "color"
+       ],
+       "id": "p2-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "أحمر!",
+        "en": "Red!",
+        "es": "¡Rojo!",
+        "fr": "Rouge !",
+        "he": "אדום!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "السطح أحمر! يا له من لون جميل، أحمر!",
+        "en": "The roof is red! What a pretty color — red!",
+        "es": "¡El tejado es rojo! Qué color tan bonito: ¡rojo!",
+        "fr": "Le toit est rouge ! Quelle belle couleur : rouge !",
+        "he": "הגג אדום! איזה צבע יפה — אדום!"
+       }
+      },
+      {
+       "concepts": [
+        "red"
+       ],
+       "id": "p2-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "سطح أحمر على بيت {david}.",
+        "en": "A red roof on {david}'s house.",
+        "es": "Un tejado rojo en la casa de {david}.",
+        "fr": "Un toit rouge sur la maison de {david}.",
+        "he": "גג אדום על הבית של {david}."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-3-colors/page-03.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p3-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "الآن نرسم السماء وشجرة كبيرة بجانب البيت.",
+        "en": "Now we draw the sky and a big tree next to the house.",
+        "es": "Ahora dibujamos el cielo y un árbol grande junto a la casa.",
+        "fr": "Maintenant, on dessine le ciel et un grand arbre à côté de la maison.",
+        "he": "עכשיו מציירים שמיים ועץ גדול ליד הבית."
+       }
+      },
+      {
+       "concepts": [
+        "blue",
+        "green"
+       ],
+       "id": "p3-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "أزرق!",
+        "en": "Blue!",
+        "es": "¡Azul!",
+        "fr": "Bleu !",
+        "he": "כחול!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "السماء زرقاء، والشجرة خضراء!",
+        "en": "The sky is blue, and the tree is green!",
+        "es": "¡El cielo es azul y el árbol es verde!",
+        "fr": "Le ciel est bleu et l'arbre est vert !",
+        "he": "השמיים כחולים, והעץ ירוק!"
+       }
+      },
+      {
+       "concepts": [
+        "blue",
+        "green",
+        "color"
+       ],
+       "id": "p3-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "سماء زرقاء وشجرة خضراء، يا لها من ألوان جميلة!",
+        "en": "A blue sky and a green tree — what pretty colors!",
+        "es": "Un cielo azul y un árbol verde: ¡qué colores tan bonitos!",
+        "fr": "Un ciel bleu et un arbre vert : quelles belles couleurs !",
+        "he": "שמיים כחולים ועץ ירוק — איזה צבעים יפים!"
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-3-colors/page-04.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p4-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يرسم {david} شمسا كبيرة وغيمة صغيرة.",
+        "en": "{david} draws a big sun and a little cloud.",
+        "es": "{david} dibuja un sol grande y una nube pequeña.",
+        "fr": "{david} dessine un grand soleil et un petit nuage.",
+        "he": "{david} מצייר שמש גדולה וענן קטן."
+       }
+      },
+      {
+       "concepts": [
+        "yellow",
+        "white"
+       ],
+       "id": "p4-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "أصفر!",
+        "en": "Yellow!",
+        "es": "¡Amarillo!",
+        "fr": "Jaune !",
+        "he": "צהוב!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "الشمس صفراء، والغيمة بيضاء!",
+        "en": "The sun is yellow, and the cloud is white!",
+        "es": "¡El sol es amarillo y la nube es blanca!",
+        "fr": "Le soleil est jaune et le nuage est blanc !",
+        "he": "השמש צהובה, והענן לבן!"
+       }
+      },
+      {
+       "concepts": [
+        "yellow",
+        "white",
+        "blue"
+       ],
+       "id": "p4-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "شمس صفراء وغيمة بيضاء في السماء الزرقاء.",
+        "en": "A yellow sun and a white cloud in the blue sky.",
+        "es": "Un sol amarillo y una nube blanca en el cielo azul.",
+        "fr": "Un soleil jaune et un nuage blanc dans le ciel bleu.",
+        "he": "שמש צהובה וענן לבן בשמיים הכחולים."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-3-colors/page-05.svg",
+     "lines": [
+      {
+       "concepts": [
+        "green"
+       ],
+       "id": "p5-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "من يختبئ في الرسم، خلف الشجرة الخضراء؟",
+        "en": "Who is hiding in the drawing, behind the green tree?",
+        "es": "¿Quién se esconde en el dibujo, detrás del árbol verde?",
+        "fr": "Qui se cache dans le dessin, derrière l'arbre vert ?",
+        "he": "מי מתחבא בציור, מאחורי העץ הירוק?"
+       }
+      },
+      {
+       "concepts": [
+        "black"
+       ],
+       "id": "p5-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "أسود!",
+        "en": "Black!",
+        "es": "¡Negro!",
+        "fr": "Noir !",
+        "he": "שחור!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "قطة سوداء! القطة السوداء تختبئ!",
+        "en": "A black cat! The black cat is hiding!",
+        "es": "¡Un gato negro! ¡El gato negro se esconde!",
+        "fr": "Un chat noir ! Le chat noir se cache !",
+        "he": "חתול שחור! החתול השחור מתחבא!"
+       }
+      },
+      {
+       "concepts": [
+        "black"
+       ],
+       "id": "p5-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "قطة سوداء صغيرة تختبئ خلف الشجرة.",
+        "en": "A little black cat hides behind the tree.",
+        "es": "Un gatito negro se esconde detrás del árbol.",
+        "fr": "Un petit chat noir se cache derrière l'arbre.",
+        "he": "חתול שחור קטן מתחבא מאחורי העץ."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-3-colors/page-06.svg",
+     "lines": [
+      {
+       "concepts": [
+        "green"
+       ],
+       "id": "p6-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "يا للعجب! يلون {david} السماء بالأخضر، مثل شجرة!",
+        "en": "Oh no! {david} paints the sky green, like a tree!",
+        "es": "¡Ay! {david} pinta el cielo de verde, ¡como un árbol!",
+        "fr": "Oh là là ! {david} peint le ciel en vert, comme un arbre !",
+        "he": "אוי! {david} צובע את השמיים בירוק, כמו עץ!"
+       }
+      },
+      {
+       "concepts": [
+        "green",
+        "color",
+        "blue"
+       ],
+       "id": "p6-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "أزرق!",
+        "en": "Blue!",
+        "es": "¡Azul!",
+        "fr": "Bleu !",
+        "he": "כחול!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "ها ها! سماء خضراء؟ ما لون السماء؟ أزرق!",
+        "en": "Ha ha! A green sky? What color is the sky — blue!",
+        "es": "¡Ja, ja! ¿Un cielo verde? ¿De qué color es el cielo? ¡Azul!",
+        "fr": "Ha ha ! Un ciel vert ? De quelle couleur est le ciel ? Bleu !",
+        "he": "חה חה! שמיים ירוקים? איזה צבע השמיים — כחול!"
+       }
+      },
+      {
+       "concepts": [
+        "green",
+        "blue"
+       ],
+       "id": "p6-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "السماء الخضراء مضحكة. السماء زرقاء!",
+        "en": "A green sky is funny. The sky is blue!",
+        "es": "Un cielo verde es divertido. ¡El cielo es azul!",
+        "fr": "Un ciel vert, c'est drôle. Le ciel est bleu !",
+        "he": "שמיים ירוקים זה מצחיק. השמיים כחולים!"
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-3-colors/page-07.svg",
+     "lines": [
+      {
+       "concepts": [
+        "rainbow"
+       ],
+       "id": "p7-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "الآن نرسم قوس قزح كبيرا فوق البيت.",
+        "en": "Now we draw a big rainbow over the house.",
+        "es": "Ahora dibujamos un gran arcoíris sobre la casa.",
+        "fr": "Maintenant, on dessine un grand arc-en-ciel au-dessus de la maison.",
+        "he": "עכשיו מציירים קשת גדולה מעל הבית."
+       }
+      },
+      {
+       "concepts": [
+        "rainbow",
+        "red",
+        "yellow",
+        "green",
+        "blue",
+        "color"
+       ],
+       "id": "p7-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "قوس قزح!",
+        "en": "Rainbow!",
+        "es": "¡Arcoíris!",
+        "fr": "Arc-en-ciel !",
+        "he": "קשת!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "قوس قزح! أحمر، أصفر، أخضر، أزرق، كل الألوان!",
+        "en": "A rainbow! Red, yellow, green, blue — all the colors!",
+        "es": "¡Un arcoíris! Rojo, amarillo, verde, azul: ¡todos los colores!",
+        "fr": "Un arc-en-ciel ! Rouge, jaune, vert, bleu : toutes les couleurs !",
+        "he": "קשת! אדום, צהוב, ירוק, כחול — כל הצבעים!"
+       }
+      },
+      {
+       "concepts": [
+        "rainbow",
+        "color",
+        "red",
+        "yellow",
+        "green",
+        "blue",
+        "white",
+        "black"
+       ],
+       "id": "p7-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "قوس قزح بكل الألوان: أحمر وأصفر، أخضر وأزرق، أبيض وأسود.",
+        "en": "A rainbow in all the colors: red and yellow, green and blue, white and black.",
+        "es": "Un arcoíris con todos los colores: rojo y amarillo, verde y azul, blanco y negro.",
+        "fr": "Un arc-en-ciel de toutes les couleurs : rouge et jaune, vert et bleu, blanc et noir.",
+        "he": "קשת בכל הצבעים: אדום וצהוב, ירוק וכחול, לבן ושחור."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/davids-guest-3-colors/page-08.svg",
+     "lines": [
+      {
+       "concepts": [],
+       "id": "p8-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "نعلق الرسم على الحائط. بيت {david} يبتسم.",
+        "en": "We hang the drawing on the wall. {david}'s house smiles.",
+        "es": "Colgamos el dibujo en la pared. La casa de {david} sonríe.",
+        "fr": "On accroche le dessin au mur. La maison de {david} sourit.",
+        "he": "תולים את הציור על הקיר. הבית של {david} מחייך."
+       }
+      },
+      {
+       "concepts": [
+        "thank-you",
+        "goodbye"
+       ],
+       "id": "p8-guest",
+       "minDosage": 2,
+       "short": {
+        "ar": "إلى اللقاء!",
+        "en": "Goodbye!",
+        "es": "¡Adiós!",
+        "fr": "Au revoir !",
+        "he": "להתראות!"
+       },
+       "speaker": "salma",
+       "text": {
+        "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
+        "en": "Thank you, {david}! Thank you! Goodbye!",
+        "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
+        "fr": "Merci, {david} ! Merci ! Au revoir !",
+        "he": "תודה, {david}! תודה! להתראות!"
+       }
+      },
+      {
+       "concepts": [
+        "goodbye",
+        "rainbow"
+       ],
+       "id": "p8-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "إلى اللقاء، {salma}! الرسم مع قوس قزح يبقى على الحائط.",
+        "en": "Goodbye, {salma}! The drawing with the rainbow stays on the wall.",
+        "es": "¡Adiós, {salma}! El dibujo con el arcoíris se queda en la pared.",
+        "fr": "Au revoir, {salma} ! Le dessin avec l'arc-en-ciel reste sur le mur.",
+        "he": "להתראות, {salma}! הציור עם הקשת נשאר על הקיר."
+       }
+      }
+     ]
+    }
+   ],
+   "titles": {
+    "ar": "ما هذا اللون؟",
+    "en": "What Color?",
+    "es": "¿Qué color?",
+    "fr": "Quelle couleur ?",
+    "he": "איזה צבע?"
+   },
+   "topic": "colors"
+  },
   "little-star-goes-to-sleep": {
    "concepts": [
     "hello",
@@ -380,13 +2610,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "مرحبا!",
-        "en": "Hello!",
-        "es": "¡Hola!",
-        "fr": "Bonjour !",
-        "he": "שלום!"
-       },
        "concepts": [
         "hello"
        ],
@@ -401,21 +2624,14 @@
        },
        "speaker": "star",
        "text": {
-        "ar": "مرحبا، {reader}!",
-        "en": "Hello, {reader}!",
-        "es": "¡Hola, {reader}!",
-        "fr": "Bonjour, {reader} !",
-        "he": "שלום, {reader}!"
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
        }
       },
       {
-       "audioText": {
-        "ar": "النجمة تقول لك مرحبا.",
-        "en": "The star is saying hello to you.",
-        "es": "La estrella te dice hola.",
-        "fr": "L'étoile te dit bonjour.",
-        "he": "הכוכב אומר לך שלום."
-       },
        "concepts": [
         "hello",
         "star"
@@ -424,11 +2640,11 @@
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "النجمة تقول لك مرحبا، {reader}.",
-        "en": "The star is saying hello to you, {reader}.",
-        "es": "La estrella te dice hola, {reader}.",
-        "fr": "L'étoile te dit bonjour, {reader}.",
-        "he": "הכוכב אומר לך שלום, {reader}."
+        "ar": "النجمة تقول لك مرحبا.",
+        "en": "The star is saying hello to you.",
+        "es": "La estrella te dice hola.",
+        "fr": "L'étoile te dit bonjour.",
+        "he": "הכוכב אומר לך שלום."
        }
       }
      ]
@@ -743,13 +2959,6 @@
        }
       },
       {
-       "audioText": {
-        "ar": "ليلة سعيدة!",
-        "en": "Good night!",
-        "es": "¡Buenas noches!",
-        "fr": "Bonne nuit !",
-        "he": "לילה טוב!"
-       },
        "concepts": [
         "good-night"
        ],
@@ -764,21 +2973,14 @@
        },
        "speaker": "star",
        "text": {
-        "ar": "ليلة سعيدة، {reader}!",
-        "en": "Good night, {reader}!",
-        "es": "¡Buenas noches, {reader}!",
-        "fr": "Bonne nuit, {reader} !",
-        "he": "לילה טוב, {reader}!"
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
        }
       },
       {
-       "audioText": {
-        "ar": "الآن حان وقت نومك أيضا. ليلة سعيدة.",
-        "en": "Now it is time for you to sleep too. Good night.",
-        "es": "Ahora también es hora de que duermas. Buenas noches.",
-        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi. Bonne nuit.",
-        "he": "עכשיו זמן לישון גם בשבילך. לילה טוב."
-       },
        "concepts": [
         "sleep",
         "good-night"
@@ -787,48 +2989,126 @@
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "الآن حان وقت نومك أيضا، {reader}. ليلة سعيدة.",
-        "en": "Now it is time for you to sleep too, {reader}. Good night.",
-        "es": "Ahora también es hora de que duermas, {reader}. Buenas noches.",
-        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi, {reader}. Bonne nuit.",
-        "he": "עכשיו זמן לישון גם בשבילך, {reader}. לילה טוב."
+        "ar": "الآن حان وقت نومك أيضا. ليلة سعيدة.",
+        "en": "Now it is time for you to sleep too. Good night.",
+        "es": "Ahora también es hora de que duermas. Buenas noches.",
+        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi. Bonne nuit.",
+        "he": "עכשיו זמן לישון גם בשבילך. לילה טוב."
        }
       }
      ]
     }
    ],
-   "topic": "night+greetings",
    "titles": {
-    "he": "הכוכב הקטן הולך לישון",
+    "ar": "النجمة الصغيرة تذهب إلى النوم",
     "en": "The Little Star Goes to Sleep",
     "es": "La estrellita se va a dormir",
     "fr": "La petite étoile va dormir",
-    "ar": "النجمة الصغيرة تذهب إلى النوم"
-   }
+    "he": "הכוכב הקטן הולך לישון"
+   },
+   "topic": "night+greetings"
   }
  },
  "transliteration": {
+  "apple": {
+   "he": "אפל"
+  },
+  "apples": {
+   "he": "אפלז"
+  },
+  "are": {
+   "he": "אר"
+  },
+  "black": {
+   "he": "בלק"
+  },
+  "blue": {
+   "he": "בלו"
+  },
+  "bread": {
+   "he": "ברד"
+  },
+  "cheese": {
+   "he": "צ'יז"
+  },
   "cloud": {
    "he": "קלאוד"
   },
+  "color": {
+   "he": "קאלר"
+  },
+  "colors": {
+   "he": "קאלרז"
+  },
   "comment": "Token -> how it is read in Hebrew letters (he) and Latin letters (latin). Used only when base and target use different scripts.",
+  "cousin": {
+   "he": "קאזן"
+  },
+  "fine": {
+   "he": "פיין"
+  },
+  "five": {
+   "he": "פאיב"
+  },
+  "four": {
+   "he": "פור"
+  },
   "good": {
    "he": "גוד"
+  },
+  "goodbye": {
+   "he": "גודביי"
+  },
+  "green": {
+   "he": "גרין"
   },
   "hello": {
    "he": "הלו"
   },
+  "how": {
+   "he": "האו"
+  },
+  "i'm": {
+   "he": "איים"
+  },
   "little": {
    "he": "ליטל"
+  },
+  "market": {
+   "he": "מרקט"
   },
   "moon": {
    "he": "מון"
   },
+  "more": {
+   "he": "מור"
+  },
+  "morning": {
+   "he": "מורנינג"
+  },
+  "much": {
+   "he": "מאץ'"
+  },
   "night": {
    "he": "נייט"
   },
+  "one": {
+   "he": "וואן"
+  },
   "owl": {
    "he": "אאול"
+  },
+  "please": {
+   "he": "פליז"
+  },
+  "primo": {
+   "he": "פרימו"
+  },
+  "rainbow": {
+   "he": "ריינבו"
+  },
+  "red": {
+   "he": "רד"
   },
   "round": {
    "he": "ראונד"
@@ -842,11 +3122,74 @@
   "star": {
    "he": "סטאר"
   },
+  "tasty": {
+   "he": "טייסטי"
+  },
+  "thank": {
+   "he": "ת'נק"
+  },
+  "three": {
+   "he": "ת'רי"
+  },
+  "two": {
+   "he": "טו"
+  },
+  "white": {
+   "he": "וייט"
+  },
+  "yellow": {
+   "he": "ילו"
+  },
+  "you": {
+   "he": "יו"
+  },
+  "אדום": {
+   "latin": "adom"
+  },
+  "אחד": {
+   "latin": "echad"
+  },
+  "אני": {
+   "latin": "ani"
+  },
+  "ארבע": {
+   "latin": "arba"
+  },
+  "בבקשה": {
+   "latin": "bevakasha"
+  },
+  "בוקר": {
+   "latin": "boker"
+  },
+  "בן": {
+   "latin": "ben"
+  },
+  "בסדר": {
+   "latin": "beseder"
+  },
+  "בשוק": {
+   "latin": "ba-shuk"
+  },
+  "גבינה": {
+   "latin": "gvina"
+  },
+  "דוד": {
+   "latin": "dod"
+  },
+  "הגבינה": {
+   "latin": "ha-gvina"
+  },
+  "החברה": {
+   "latin": "ha-chavera"
+  },
   "הירח": {
    "latin": "ha-yareach"
   },
   "הכוכב": {
    "latin": "ha-kokhav"
+  },
+  "הלחם": {
+   "latin": "ha-lechem"
   },
   "הענן": {
    "latin": "he-anan"
@@ -854,11 +3197,35 @@
   "הקטן": {
    "latin": "ha-katan"
   },
+  "הקשת": {
+   "latin": "ha-keshet"
+  },
+  "השוק": {
+   "latin": "ha-shuk"
+  },
+  "התפוח": {
+   "latin": "ha-tapuach"
+  },
+  "חמש": {
+   "latin": "chamesh"
+  },
   "טוב": {
    "latin": "tov"
   },
+  "טעים": {
+   "latin": "taim"
+  },
+  "טעימה": {
+   "latin": "te'ima"
+  },
   "ינשוף": {
    "latin": "yanshuf"
+  },
+  "ירוק": {
+   "latin": "yarok"
+  },
+  "ירוקים": {
+   "latin": "yerukim"
   },
   "ירח": {
    "latin": "yareach"
@@ -866,31 +3233,171 @@
   "כוכב": {
    "latin": "kokhav"
   },
+  "כחול": {
+   "latin": "kachol"
+  },
+  "כחולים": {
+   "latin": "kchulim"
+  },
+  "כמה": {
+   "latin": "kama"
+  },
+  "לבן": {
+   "latin": "lavan"
+  },
+  "להתראות": {
+   "latin": "lehitraot"
+  },
+  "לחם": {
+   "latin": "lechem"
+  },
+  "לחמים": {
+   "latin": "lechamim"
+  },
   "לילה": {
    "latin": "layla"
   },
   "לישון": {
    "latin": "lishon"
   },
+  "לשוק": {
+   "latin": "la-shuk"
+  },
+  "מה": {
+   "latin": "ma"
+  },
   "עגול": {
    "latin": "agol"
+  },
+  "עוד": {
+   "latin": "od"
+  },
+  "עולה": {
+   "latin": "ole"
   },
   "ענן": {
    "latin": "anan"
   },
+  "צבע": {
+   "latin": "tzeva"
+  },
+  "צבעים": {
+   "latin": "tzva'im"
+  },
+  "צהוב": {
+   "latin": "tzahov"
+  },
+  "צהובה": {
+   "latin": "tzehuba"
+  },
+  "קשת": {
+   "latin": "keshet"
+  },
   "רך": {
    "latin": "rakh"
   },
+  "שוק": {
+   "latin": "shuk"
+  },
+  "שחור": {
+   "latin": "shachor"
+  },
   "שלום": {
    "latin": "shalom"
+  },
+  "שלומך": {
+   "latin": "shlomkha"
+  },
+  "שלוש": {
+   "latin": "shalosh"
+  },
+  "שתיים": {
+   "latin": "shtayim"
+  },
+  "תודה": {
+   "latin": "toda"
+  },
+  "תפוח": {
+   "latin": "tapuach"
+  },
+  "תפוחים": {
+   "latin": "tapuchim"
+  },
+  "أبيض": {
+   "he": "אביד",
+   "latin": "abyad"
+  },
+  "أحمر": {
+   "he": "אחמר",
+   "latin": "ahmar"
+  },
+  "أخضر": {
+   "he": "אח'דר",
+   "latin": "akhdar"
+  },
+  "أربعة": {
+   "he": "ארבעה",
+   "latin": "arba'a"
+  },
+  "أزرق": {
+   "he": "אזרק",
+   "latin": "azraq"
+  },
+  "أسود": {
+   "he": "אסוד",
+   "latin": "aswad"
+  },
+  "أصفر": {
+   "he": "אספר",
+   "latin": "asfar"
+  },
+  "ألوان": {
+   "he": "אלואן",
+   "latin": "alwan"
+  },
+  "أنا": {
+   "he": "אנא",
+   "latin": "ana"
+  },
+  "إلى": {
+   "he": "אילא",
+   "latin": "ila"
+  },
+  "ابن": {
+   "he": "אבן",
+   "latin": "ibn"
+  },
+  "اثنان": {
+   "he": "אית'נאן",
+   "latin": "ithnan"
   },
   "البومة": {
    "he": "אל־בומה",
    "latin": "al-buma"
   },
+  "الخير": {
+   "he": "אלח'יר",
+   "latin": "al-khayr"
+  },
+  "السعر": {
+   "he": "אססע'ר",
+   "latin": "as-si'r"
+  },
+  "السوق": {
+   "he": "א־סוק",
+   "latin": "as-suq"
+  },
   "الصغيرة": {
    "he": "א־סע'ירה",
    "latin": "as-saghira"
+  },
+  "العم": {
+   "he": "אלעם",
+   "latin": "al-amm"
+  },
+  "العمة": {
+   "he": "אלעמה",
+   "latin": "al-amma"
   },
   "الغيمة": {
    "he": "אל־ע'ימה",
@@ -899,6 +3406,14 @@
   "القمر": {
    "he": "אל־קמר",
    "latin": "al-qamar"
+  },
+  "اللقاء": {
+   "he": "אלליקאא",
+   "latin": "al-liqa"
+  },
+  "المزيد": {
+   "he": "אלמזיד",
+   "latin": "al-mazid"
   },
   "المستدير": {
    "he": "אל־מוסתדיר",
@@ -916,9 +3431,117 @@
    "he": "א־נום",
    "latin": "an-nawm"
   },
+  "بخير": {
+   "he": "בח'יר",
+   "latin": "bi-khayr"
+  },
+  "بيضاء": {
+   "he": "בידאא",
+   "latin": "bayda"
+  },
+  "تفاح": {
+   "he": "תופאח",
+   "latin": "tuffah"
+  },
+  "تفاحة": {
+   "he": "תופאחה",
+   "latin": "tuffaha"
+  },
+  "ثلاثة": {
+   "he": "ת'לאת'ה",
+   "latin": "thalatha"
+  },
+  "جبنة": {
+   "he": "ג'ובנה",
+   "latin": "jubna"
+  },
+  "حالك": {
+   "he": "חאלכ",
+   "latin": "halak"
+  },
+  "خبز": {
+   "he": "ח'ובז",
+   "latin": "khubz"
+  },
+  "خضراء": {
+   "he": "ח'דראא",
+   "latin": "khadra"
+  },
+  "خمسة": {
+   "he": "ח'מסה",
+   "latin": "khamsa"
+  },
+  "زرقاء": {
+   "he": "זרקאא",
+   "latin": "zarqa"
+  },
+  "سام": {
+   "he": "סאם",
+   "latin": "Sam"
+  },
   "سعيدة": {
    "he": "סעידה",
    "latin": "sa'ida"
+  },
+  "سلمى": {
+   "he": "סלמה",
+   "latin": "Salma"
+  },
+  "سوداء": {
+   "he": "סודאא",
+   "latin": "sawda"
+  },
+  "سوق": {
+   "he": "סוק",
+   "latin": "suq"
+  },
+  "شكرا": {
+   "he": "שוכראן",
+   "latin": "shukran"
+  },
+  "صباح": {
+   "he": "סבאח",
+   "latin": "sabah"
+  },
+  "صفراء": {
+   "he": "ספראא",
+   "latin": "safra"
+  },
+  "عمر": {
+   "he": "עומר",
+   "latin": "Omar"
+  },
+  "فضلك": {
+   "he": "פדלכ",
+   "latin": "fadlak"
+  },
+  "قزح": {
+   "he": "קזח",
+   "latin": "quzah"
+  },
+  "قوس": {
+   "he": "קוס",
+   "latin": "qaws"
+  },
+  "كم": {
+   "he": "כם",
+   "latin": "kam"
+  },
+  "كيف": {
+   "he": "כיף",
+   "latin": "kayf"
+  },
+  "لذيذ": {
+   "he": "לד'יד'",
+   "latin": "ladhidh"
+  },
+  "لذيذة": {
+   "he": "לד'יד'ה",
+   "latin": "ladhidha"
+  },
+  "لون": {
+   "he": "לון",
+   "latin": "lawn"
   },
   "ليلة": {
    "he": "לילה",
@@ -928,9 +3551,17 @@
    "he": "מרחבא",
    "latin": "marhaba"
   },
+  "من": {
+   "he": "מן",
+   "latin": "min"
+  },
   "نجمة": {
    "he": "נג'מה",
    "latin": "najma"
+  },
+  "واحد": {
+   "he": "ואחד",
+   "latin": "wahid"
   }
  }
 }
