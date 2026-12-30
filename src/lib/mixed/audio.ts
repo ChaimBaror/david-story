@@ -925,8 +925,8 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p1-guest.mp3.b64",
     "starts": [
      0.12,
-     0.58,
-     0.88
+     0.61,
+     0.93
     ]
    },
    "ar": {
@@ -963,15 +963,15 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p1-echo.mp3.b64",
     "starts": [
      0.12,
-     0.67,
-     0.91,
-     1.4,
-     1.83,
-     2.13,
-     2.5,
-     3.05,
-     3.53,
-     3.84
+     0.68,
+     0.93,
+     1.43,
+     1.86,
+     2.17,
+     2.55,
+     3.11,
+     3.61,
+     3.92
     ]
    },
    "he": {
@@ -979,11 +979,11 @@ export const MIXED_SEGMENTS: Record<
     "starts": [
      0.12,
      0.69,
-     1.26,
-     1.74,
-     2.31,
-     2.72,
-     3.37
+     1.18,
+     1.68,
+     2.25,
+     2.66,
+     3.31
     ]
    },
    "ar": {
@@ -1005,19 +1005,19 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p2-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.55,
-     0.99,
-     1.3,
-     1.67,
-     1.98,
-     2.47,
-     2.66,
-     2.97,
-     3.52,
-     3.96,
-     4.45,
-     5.01,
-     5.38
+     0.57,
+     1.02,
+     1.34,
+     1.72,
+     2.05,
+     2.56,
+     2.75,
+     3.07,
+     3.65,
+     4.1,
+     4.61,
+     5.19,
+     5.58
     ]
    },
    "he": {
@@ -1105,12 +1105,12 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p2-echo.mp3.b64",
     "starts": [
      0.12,
-     0.9,
-     1.58,
-     2.16,
-     2.94,
-     3.62,
-     4.01
+     0.71,
+     1.22,
+     1.72,
+     2.4,
+     2.99,
+     3.33
     ]
    },
    "en": {
@@ -1147,41 +1147,41 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p3-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.84,
-     1.46,
-     2.27,
-     2.72,
-     3.25,
-     3.61
+     0.77,
+     1.32,
+     2.15,
+     2.61,
+     2.98,
+     3.44,
+     3.81
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p3-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.71,
-     1.51,
-     2,
-     2.89,
-     3.29,
-     3.98
+     0.66,
+     1.3,
+     1.75,
+     2.56,
+     2.92,
+     3.37,
+     3.74
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p3-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.36,
-     0.7,
-     1.04,
-     1.33,
-     1.58,
-     2.01,
-     2.26,
-     2.45,
-     2.6,
-     2.98,
-     3.18
+     0.4,
+     0.8,
+     1.19,
+     1.53,
+     1.81,
+     2.32,
+     2.55,
+     2.78,
+     3.23
     ]
    }
   },
@@ -1190,33 +1190,40 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p3-guest.mp3.b64",
     "starts": [
      0.12,
-     0.61,
-     1.39,
-     1.88,
-     2.57
+     0.49,
+     0.87,
+     1.32,
+     1.84,
+     2.21,
+     2.58,
+     2.88
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p3-guest.mp3.b64",
     "starts": [
      0.12,
-     0.56,
-     1.25,
-     1.69,
-     2.21,
-     2.56
+     0.5,
+     0.8,
+     1.17,
+     1.78,
+     2.15,
+     2.45,
+     2.83,
+     3.13
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p3-guest.mp3.b64",
     "starts": [
      0.12,
-     0.35,
-     0.66,
-     1.36,
-     1.6,
-     1.91,
-     2.53
+     0.32,
+     0.58,
+     1.1,
+     1.62,
+     1.82,
+     2.08,
+     2.61
     ]
    }
   },
@@ -1224,7 +1231,8 @@ export const MIXED_SEGMENTS: Record<
    "he": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p3-guest-short.mp3.b64",
     "starts": [
-     0.12
+     0.12,
+     0.58
     ]
    },
    "en": {
@@ -1236,7 +1244,8 @@ export const MIXED_SEGMENTS: Record<
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p3-guest-short.mp3.b64",
     "starts": [
-     0.12
+     0.12,
+     0.42
     ]
    }
   },
@@ -1245,32 +1254,39 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p3-echo.mp3.b64",
     "starts": [
      0.12,
-     0.62,
-     1.03,
-     1.53,
+     0.44,
+     0.84,
+     1.31,
+     1.71,
      2.03,
-     2.37
+     2.43,
+     2.83,
+     3.15
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p3-echo.mp3.b64",
     "starts": [
      0.12,
-     0.61,
-     0.89,
-     1.1,
-     1.52,
-     2.08,
-     2.36
+     0.69,
+     1.11,
+     1.4,
+     1.61,
+     2.04,
+     2.6,
+     2.89
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p3-echo.mp3.b64",
     "starts": [
      0.12,
-     0.75,
-     1.49,
-     2.13
+     0.57,
+     1.11,
+     1.55,
+     2,
+     2.36,
+     2.81
     ]
    }
   },
@@ -1279,32 +1295,37 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p4-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.66,
-     1.12,
-     1.82,
-     2.2,
-     2.59
+     0.58,
+     0.98,
+     1.51,
+     2.04,
+     2.37,
+     2.71
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p4-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.56,
-     1.09,
-     1.45,
-     2.15,
-     2.51
+     0.5,
+     0.95,
+     1.26,
+     1.56,
+     1.94,
+     2.54,
+     2.84
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p4-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.69,
-     1.26,
-     2.02,
-     2.5
+     0.64,
+     1.16,
+     1.59,
+     2.11,
+     2.71,
+     3.15
     ]
    }
   },
@@ -1366,36 +1387,41 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p4-echo.mp3.b64",
     "starts": [
      0.12,
-     0.57,
-     1.18,
-     1.64,
-     2.32,
-     2.62
+     0.47,
+     0.91,
+     1.44,
+     2.14,
+     2.66,
+     3.36,
+     3.71
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p4-echo.mp3.b64",
     "starts": [
      0.12,
-     0.67,
-     1.41,
-     1.86,
-     2.6,
-     3.06
+     0.57,
+     1.11,
+     1.57,
+     2.29,
+     2.74,
+     3.46,
+     3.91
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p4-echo.mp3.b64",
     "starts": [
      0.12,
-     0.52,
-     0.75,
-     1.21,
-     1.5,
-     1.78,
-     2.24,
-     2.53,
-     2.81
+     0.62,
+     1,
+     1.25,
+     1.75,
+     2.06,
+     2.31,
+     2.82,
+     3.13,
+     3.44
     ]
    }
   },
@@ -1499,37 +1525,42 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p5-echo.mp3.b64",
     "starts": [
      0.12,
-     0.48,
-     0.78,
-     1.29,
-     1.55,
-     1.85,
-     2.11,
-     2.41,
-     2.77
+     0.51,
+     0.81,
+     1.1,
+     1.59,
+     1.83,
+     2.13,
+     2.32,
+     2.62,
+     2.96
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p5-echo.mp3.b64",
     "starts": [
      0.12,
-     0.71,
-     1.41,
-     2.3,
-     2.8,
-     3.49
+     0.52,
+     1.01,
+     1.61,
+     2.21,
+     3.1,
+     3.6,
+     4.2
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p5-echo.mp3.b64",
     "starts": [
      0.12,
-     0.73,
-     1.35,
-     1.76,
-     2.57,
-     2.98,
-     3.6
+     0.72,
+     1.23,
+     1.83,
+     2.33,
+     2.73,
+     3.54,
+     3.94,
+     4.54
     ]
    }
   },
@@ -1745,17 +1776,17 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p7-guest.mp3.b64",
     "starts": [
      0.12,
-     0.71,
-     1.1,
-     1.82,
-     2.15,
-     2.48,
-     2.94,
-     3.2,
-     3.72,
-     4.38,
-     4.84,
-     5.29
+     0.62,
+     0.95,
+     1.57,
+     1.84,
+     2.12,
+     2.51,
+     2.73,
+     3.18,
+     3.74,
+     4.12,
+     4.51
     ]
    },
    "ar": {
@@ -1816,18 +1847,18 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p7-echo.mp3.b64",
     "starts": [
      0.12,
-     0.55,
-     0.85,
-     1.22,
-     1.9,
-     2.2,
-     2.51,
-     2.81,
-     3.12,
-     3.37,
-     3.73,
-     3.86,
-     4.47
+     0.56,
+     0.87,
+     1.25,
+     1.94,
+     2.26,
+     2.57,
+     2.89,
+     3.2,
+     3.45,
+     3.83,
+     3.96,
+     4.59
     ]
    },
    "ar": {
@@ -1850,44 +1881,48 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p8-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.44,
-     0.75,
-     1.13,
-     1.64,
-     2.08,
-     2.46,
-     2.97,
-     3.28,
-     3.73,
-     4.17,
-     4.49
+     0.36,
+     0.65,
+     1.43,
+     1.9,
+     2.26,
+     2.62,
+     3.09,
+     3.39,
+     3.8,
+     4.22,
+     4.52
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p8-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.67,
-     1.49,
-     2.04,
-     2.59,
-     3.05,
-     3.87,
-     4.51,
-     5.06
+     0.52,
+     1.08,
+     1.56,
+     1.97,
+     2.45,
+     2.85,
+     3.25,
+     3.97,
+     4.54,
+     5.02
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p8-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.72,
-     1.61,
-     2.21,
-     2.91,
-     3.8,
-     4.4,
-     5.1
+     0.54,
+     1.28,
+     1.62,
+     2.03,
+     2.53,
+     3.03,
+     3.78,
+     4.27,
+     4.86
     ]
    }
   },
@@ -1896,37 +1931,39 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p8-guest.mp3.b64",
     "starts": [
      0.12,
-     0.77,
-     1.3,
-     1.95,
-     2.24,
-     2.54,
-     2.72,
-     3.07
+     0.79,
+     1.33,
+     1.99,
+     2.3,
+     2.6,
+     2.78,
+     3.14
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p8-guest.mp3.b64",
     "starts": [
      0.12,
-     0.97,
-     1.5,
-     2.35,
-     2.74,
-     3.12
+     1.06,
+     1.67,
+     2.61,
+     3.04,
+     3.38,
+     3.81
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p8-guest.mp3.b64",
     "starts": [
      0.12,
-     0.56,
-     1.44,
-     2.14,
-     2.58,
-     3.46,
-     3.9,
-     4.42
+     0.54,
+     1.39,
+     2.07,
+     2.5,
+     3.34,
+     3.77,
+     4.19,
+     4.53
     ]
    }
   },
@@ -1956,37 +1993,44 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-1-hello/audio/mixed/en/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.71,
-     1.2,
-     1.46,
-     1.73,
-     1.9,
-     2.22,
-     2.76
+     0.82,
+     1.33,
+     1.83,
+     2.15,
+     2.47,
+     2.66,
+     3.04,
+     3.67
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/he/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.91,
-     1.49,
-     1.77,
-     2.2,
-     2.78
+     0.97,
+     1.28,
+     1.67,
+     2.29,
+     2.68,
+     2.99,
+     3.38,
+     3.92
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.51,
-     1.29,
-     1.91,
-     2.3,
-     2.85,
-     3.47,
-     3.86
+     0.52,
+     1.33,
+     1.74,
+     2.22,
+     2.79,
+     3.19,
+     3.6,
+     3.92,
+     4.49,
+     4.89
     ]
    }
   }
@@ -1997,33 +2041,40 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p1-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.51,
-     1.07,
-     1.46,
-     1.78,
-     2.25,
-     2.57,
-     3.12,
-     3.6,
-     4.23
+     0.54,
+     1.13,
+     1.73,
+     2.07,
+     2.49,
+     2.91,
+     3.25,
+     3.76,
+     4.1,
+     4.69,
+     5.19,
+     5.87
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p1-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.51,
-     1.01,
-     1.29,
-     1.68,
-     1.9,
-     2.29,
-     2.79,
-     3.18,
-     3.4,
-     3.62,
-     3.85,
-     4.12
+     0.5,
+     0.98,
+     1.19,
+     1.46,
+     2.05,
+     2.48,
+     2.75,
+     3.12,
+     3.34,
+     3.71,
+     4.19,
+     4.57,
+     4.78,
+     5,
+     5.21,
+     5.48
     ]
    },
    "ar": {
@@ -2032,13 +2083,17 @@ export const MIXED_SEGMENTS: Record<
      0.12,
      0.47,
      1,
-     1.44,
-     1.88,
-     2.58,
-     3.29,
-     3.9,
-     4.43,
-     4.87
+     1.35,
+     2.06,
+     2.5,
+     2.94,
+     3.47,
+     3.91,
+     4.62,
+     5.32,
+     5.94,
+     6.47,
+     6.91
     ]
    }
   },
@@ -2103,37 +2158,42 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p1-echo.mp3.b64",
     "starts": [
      0.12,
-     0.4,
-     0.73,
-     1.23,
-     1.5,
-     2.05,
-     2.39,
-     2.61,
-     2.88
+     0.55,
+     0.82,
+     1.15,
+     1.63,
+     1.9,
+     2.44,
+     2.77,
+     2.98,
+     3.25
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p1-echo.mp3.b64",
     "starts": [
      0.12,
-     0.51,
-     0.99,
-     1.62,
-     2.17,
-     2.81
+     0.46,
+     0.89,
+     1.32,
+     1.84,
+     2.53,
+     3.13,
+     3.82
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/ar/p1-echo.mp3.b64",
     "starts": [
      0.12,
-     0.65,
-     1.08,
-     1.87,
-     2.66,
-     3.19,
-     3.63
+     0.61,
+     1.01,
+     1.5,
+     1.91,
+     2.64,
+     3.37,
+     3.86,
+     4.26
     ]
    }
   },
@@ -2242,39 +2302,44 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p2-echo.mp3.b64",
     "starts": [
      0.12,
-     0.81,
-     1.24,
-     1.76,
-     2.62,
-     3.22,
-     3.99
+     0.79,
+     1.13,
+     1.55,
+     1.98,
+     2.48,
+     3.32,
+     3.91,
+     4.67
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p2-echo.mp3.b64",
     "starts": [
      0.12,
-     0.42,
-     0.79,
-     1.54,
-     1.92,
-     2.52,
+     0.37,
+     0.69,
+     1.32,
+     1.82,
+     2.14,
+     2.64,
      3.27,
-     3.79,
-     4.32
+     3.72,
+     4.16
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/ar/p2-echo.mp3.b64",
     "starts": [
      0.12,
-     0.46,
-     1.23,
-     1.66,
-     2.09,
-     2.94,
-     3.63,
-     4.4
+     0.47,
+     1.26,
+     1.69,
+     2.13,
+     2.65,
+     3.09,
+     3.96,
+     4.66,
+     5.45
     ]
    }
   },
@@ -2383,44 +2448,49 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/ar/p3-echo.mp3.b64",
     "starts": [
      0.12,
-     0.67,
-     1.13,
-     1.5,
+     0.62,
+     1.04,
+     1.54,
      1.96,
-     2.79,
-     3.25,
-     3.71
+     2.29,
+     2.71,
+     3.46,
+     3.87,
+     4.29
     ]
    },
    "he": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p3-echo.mp3.b64",
     "starts": [
      0.12,
-     0.53,
-     1.02,
-     1.43,
-     1.92,
-     2.57,
-     3.06,
-     3.55
+     0.46,
+     0.89,
+     1.32,
+     1.83,
+     2.26,
+     2.78,
+     3.46,
+     3.98,
+     4.49
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p3-echo.mp3.b64",
     "starts": [
      0.12,
-     0.43,
-     0.8,
-     1.1,
-     1.47,
-     1.78,
-     2.21,
-     2.58,
-     2.88,
-     3.19,
-     3.56,
-     3.87,
-     4.36
+     0.59,
+     0.88,
+     1.24,
+     1.53,
+     1.88,
+     2.17,
+     2.59,
+     2.94,
+     3.23,
+     3.52,
+     3.88,
+     4.17,
+     4.64
     ]
    }
   },
@@ -2577,36 +2647,41 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p5-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.56,
-     1.08,
-     1.69,
-     2.31,
-     2.83
+     0.45,
+     0.86,
+     1.27,
+     1.77,
+     2.34,
+     2.92,
+     3.41
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p5-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.4,
-     0.84,
-     1.01,
-     1.46,
-     1.85,
-     2.07,
-     2.51,
-     2.79
+     0.59,
+     0.89,
+     1.36,
+     1.54,
+     2.01,
+     2.42,
+     2.66,
+     3.13,
+     3.42
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/ar/p5-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.75,
-     1.19,
-     1.73,
-     2.27,
-     2.9
+     0.79,
+     1.26,
+     1.84,
+     2.31,
+     2.89,
+     3.46,
+     4.13
     ]
    }
   },
@@ -2705,42 +2780,47 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p6-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.59,
-     1.16,
-     1.82,
-     2.76,
-     3.23,
-     3.8,
-     4.46
+     0.47,
+     0.91,
+     1.35,
+     1.88,
+     2.49,
+     3.37,
+     3.81,
+     4.34,
+     4.96
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/ar/p6-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.67,
-     1.13,
-     1.58,
-     2.5,
-     3.05,
-     3.6,
-     4.05,
-     4.6,
-     5.24
+     0.63,
+     1.05,
+     1.56,
+     1.98,
+     2.4,
+     3.25,
+     3.75,
+     4.26,
+     4.68,
+     5.19,
+     5.78
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p6-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.47,
-     0.89,
-     1.23,
-     1.65,
-     2.35,
-     2.69,
-     2.97,
-     3.39,
+     0.6,
+     0.91,
+     1.27,
+     1.57,
+     1.93,
+     2.54,
+     2.84,
+     3.08,
+     3.45,
      3.81
     ]
    }
@@ -2864,39 +2944,44 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p7-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.99,
-     1.53,
-     2.18,
-     3.05,
-     3.7
+     0.94,
+     1.45,
+     1.97,
+     2.48,
+     2.99,
+     3.81,
+     4.43
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p7-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.34,
-     0.77,
-     1.15,
-     1.43,
-     1.7,
-     2.03,
-     2.57,
-     2.79,
-     3.06
+     0.36,
+     0.83,
+     1.24,
+     1.53,
+     2,
+     2.3,
+     2.65,
+     3.24,
+     3.47,
+     3.77
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/ar/p7-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.48,
-     1.28,
-     1.82,
-     2.36,
-     2.89,
-     3.34,
-     3.7
+     0.46,
+     1.22,
+     1.72,
+     2.23,
+     2.73,
+     3.24,
+     3.66,
+     4.08,
+     4.42
     ]
    }
   },
@@ -3103,38 +3188,43 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-2-market/audio/mixed/he/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.84,
-     1.46,
-     2.09,
-     2.27,
-     2.8,
-     3.88
+     0.77,
+     1.35,
+     1.92,
+     2.08,
+     2.57,
+     3.55,
+     3.88,
+     4.29
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/en/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.7,
-     1.28,
-     1.8,
-     1.93,
-     2.38,
-     2.71,
-     3.03,
-     3.74
+     0.68,
+     1.24,
+     1.74,
+     1.87,
+     2.3,
+     2.61,
+     2.93,
+     3.61,
+     4.11
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-2-market/audio/mixed/ar/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.65,
-     1.18,
-     1.98,
-     2.51,
-     3.04,
-     3.93
+     0.63,
+     1.13,
+     1.89,
+     2.39,
+     2.9,
+     3.74,
+     4.16,
+     4.67
     ]
    }
   }
@@ -3145,45 +3235,54 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-3-colors/audio/mixed/he/p1-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.54,
-     1.13,
-     1.55,
-     1.98,
-     2.65,
-     2.99,
-     3.41,
-     3.83
+     0.56,
+     1.17,
+     1.78,
+     2.3,
+     2.83,
+     3.26,
+     3.96,
+     4.31,
+     4.75,
+     5.18
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-3-colors/audio/mixed/en/p1-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.54,
-     1.08,
-     1.38,
-     1.81,
-     2.05,
-     2.59,
-     2.95,
-     3.13,
-     3.43,
-     3.79,
-     4.03
+     0.5,
+     0.99,
+     1.21,
+     1.49,
+     2.09,
+     2.41,
+     2.8,
+     3.18,
+     3.4,
+     3.89,
+     4.22,
+     4.38,
+     4.66,
+     4.98,
+     5.2
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-3-colors/audio/mixed/ar/p1-narrator.mp3.b64",
     "starts": [
      0.12,
-     0.45,
-     0.93,
-     1.42,
-     1.83,
-     2.73,
-     3.05,
-     3.62,
-     4.19
+     0.47,
+     1,
+     1.35,
+     2.06,
+     2.59,
+     3.21,
+     3.73,
+     4.7,
+     5.06,
+     5.67,
+     6.29
     ]
    }
   },
@@ -3247,32 +3346,35 @@ export const MIXED_SEGMENTS: Record<
     "starts": [
      0.12,
      0.61,
-     1.29,
-     1.88,
-     2.56,
-     2.95
+     1.1,
+     1.67,
+     2.16,
+     2.74,
+     3.06
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-3-colors/audio/mixed/en/p1-echo.mp3.b64",
     "starts": [
      0.12,
-     0.46,
+     0.47,
      0.88,
-     1.36,
-     1.7,
-     2.18,
-     2.53
+     1.23,
+     1.64,
+     1.93,
+     2.34,
+     2.63
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-3-colors/audio/mixed/ar/p1-echo.mp3.b64",
     "starts": [
      0.12,
-     0.69,
-     1.16,
-     1.82,
-     2.49
+     0.72,
+     1.42,
+     2.01,
+     2.71,
+     3.41
     ]
    }
   },
@@ -4217,44 +4319,47 @@ export const MIXED_SEGMENTS: Record<
     "audio": "/stories/davids-guest-3-colors/audio/mixed/he/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     1.06,
-     1.65,
-     2.25,
-     2.59,
-     3.1,
-     3.61,
-     3.96
+     0.95,
+     1.4,
+     2,
+     2.53,
+     2.83,
+     3.28,
+     3.73,
+     4.03
     ]
    },
    "en": {
     "audio": "/stories/davids-guest-3-colors/audio/mixed/en/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.76,
-     1.17,
-     1.46,
-     1.98,
-     2.33,
-     2.63,
-     3.15,
-     3.56,
-     3.79,
-     4.08
+     0.74,
+     1.08,
+     1.59,
+     1.87,
+     2.38,
+     2.72,
+     3,
+     3.51,
+     3.9,
+     4.13,
+     4.41
     ]
    },
    "ar": {
     "audio": "/stories/davids-guest-3-colors/audio/mixed/ar/p8-echo.mp3.b64",
     "starts": [
      0.12,
-     0.51,
-     1.29,
-     1.84,
-     2.39,
-     2.7,
-     3.09,
-     3.48,
-     3.95,
-     4.34
+     0.54,
+     1.37,
+     1.95,
+     2.61,
+     3.19,
+     3.53,
+     3.94,
+     4.36,
+     4.86,
+     5.27
     ]
    }
   }
@@ -4516,26 +4621,6 @@ export const CONCEPT_AUDIO: Record<
   },
   "he": {
    "audio": "/stories/davids-guest-1-hello/audio/mixed/he/concept-goodbye.mp3.b64",
-   "starts": [
-    0.12
-   ]
-  }
- },
- "friend": {
-  "ar": {
-   "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/concept-friend.mp3.b64",
-   "starts": [
-    0.12
-   ]
-  },
-  "he": {
-   "audio": "/stories/davids-guest-1-hello/audio/mixed/he/concept-friend.mp3.b64",
-   "starts": [
-    0.12
-   ]
-  },
-  "en": {
-   "audio": "/stories/davids-guest-1-hello/audio/mixed/en/concept-friend.mp3.b64",
    "starts": [
     0.12
    ]
@@ -4874,6 +4959,28 @@ export const CONCEPT_AUDIO: Record<
    "starts": [
     0.12,
     0.76
+   ]
+  }
+ },
+ "cousin": {
+  "he": {
+   "audio": "/stories/davids-guest-1-hello/audio/mixed/he/concept-cousin.mp3.b64",
+   "starts": [
+    0.12,
+    0.57
+   ]
+  },
+  "ar": {
+   "audio": "/stories/davids-guest-1-hello/audio/mixed/ar/concept-cousin.mp3.b64",
+   "starts": [
+    0.12,
+    0.46
+   ]
+  },
+  "en": {
+   "audio": "/stories/davids-guest-1-hello/audio/mixed/en/concept-cousin.mp3.b64",
+   "starts": [
+    0.12
    ]
   }
  }

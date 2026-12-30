@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  estimateWordTimings,
   parsePartnerBookJson,
   parsePartnerBookMarkdown,
   partnerMediaUrl,
+  resolveWordTimings,
 } from "./partner-book";
 
 // Synthetic fixture only — no partner story text is copied into this repo.
@@ -146,5 +148,29 @@ describe("parsePartnerBookMarkdown", () => {
 
   it("returns null without story pages", () => {
     expect(parsePartnerBookMarkdown("# כותרת\n", "x")).toBeNull();
+  });
+});
+
+describe("partner word timings", () => {
+  it("estimates timings covering every word within the duration", () => {
+    const timings = estimateWordTimings("אחד שתיים שלושה ארבעה", 4);
+    expect(timings).toHaveLength(4);
+    expect(timings[0].start).toBeGreaterThanOrEqual(0);
+    expect(timings[3].end).toBeLessThanOrEqual(4);
+    for (let i = 1; i < timings.length; i++) {
+      expect(timings[i].start).toBeGreaterThan(timings[i - 1].start);
+    }
+  });
+
+  it("keeps source timings when they align, estimates otherwise", () => {
+    const source = [
+      { word: "אחד", start: 0, end: 0.5 },
+      { word: "שתיים", start: 0.5, end: 1 },
+    ];
+    expect(resolveWordTimings("אחד שתיים", source, 2)).toBe(source);
+    // Empty/mismatched source timings (common at the partner) estimate.
+    expect(resolveWordTimings("אחד שתיים", [], 2)).toHaveLength(2);
+    expect(resolveWordTimings("אחד שתיים", undefined, 2)).toHaveLength(2);
+    expect(resolveWordTimings("אחד שתיים שלושה", source, 3)).toHaveLength(3);
   });
 });

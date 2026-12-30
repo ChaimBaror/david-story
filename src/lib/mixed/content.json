@@ -32,22 +32,6 @@
     "he": "דוד"
    }
   },
-  "layla": {
-   "names": {
-    "ar": "ليلى",
-    "en": "Layla",
-    "es": "Laila",
-    "fr": "Leïla",
-    "he": "לילהּ"
-   },
-   "vocative": {
-    "ar": "ليلى",
-    "en": "Layla",
-    "es": "Laila",
-    "fr": "Leïla",
-    "he": "לילהּ"
-   }
-  },
   "moon": {
    "names": {
     "ar": "القمر المستدير",
@@ -64,20 +48,20 @@
     "he": "ירח עגול"
    }
   },
-  "nur": {
+  "omar": {
    "names": {
-    "ar": "نور",
-    "en": "Nur",
-    "es": "Nur",
-    "fr": "Nour",
-    "he": "נור"
+    "ar": "ابن العم عمر",
+    "en": "Cousin Omar",
+    "es": "primo Omar",
+    "fr": "cousin Omar",
+    "he": "בן דוד עומר"
    },
    "vocative": {
-    "ar": "نور",
-    "en": "Nur",
-    "es": "Nur",
-    "fr": "Nour",
-    "he": "נור"
+    "ar": "يا ابن العم عمر",
+    "en": "Cousin Omar",
+    "es": "primo Omar",
+    "fr": "cousin Omar",
+    "he": "בן דוד עומר"
    }
   },
   "owl": {
@@ -96,20 +80,36 @@
     "he": "ינשוף ער"
    }
   },
-  "sam": {
+  "salma": {
    "names": {
-    "ar": "سام",
-    "en": "Sam",
-    "es": "Sam",
-    "fr": "Sam",
-    "he": "סאם"
+    "ar": "العمة سلمى",
+    "en": "Aunt Salma",
+    "es": "tía Salma",
+    "fr": "tante Salma",
+    "he": "דודה סלמה"
    },
    "vocative": {
-    "ar": "سام",
-    "en": "Sam",
-    "es": "Sam",
-    "fr": "Sam",
-    "he": "סאם"
+    "ar": "يا عمة سلمى",
+    "en": "Aunt Salma",
+    "es": "tía Salma",
+    "fr": "tante Salma",
+    "he": "דודה סלמה"
+   }
+  },
+  "sam": {
+   "names": {
+    "ar": "ابن العم سام",
+    "en": "Cousin Sam",
+    "es": "primo Sam",
+    "fr": "cousin Sam",
+    "he": "בן דוד סאם"
+   },
+   "vocative": {
+    "ar": "يا ابن العم سام",
+    "en": "Cousin Sam",
+    "es": "primo Sam",
+    "fr": "cousin Sam",
+    "he": "בן דוד סאם"
    }
   },
   "star": {
@@ -508,34 +508,34 @@
   },
   {
    "forms": {
-    "ar": "صديق",
-    "en": "friend",
-    "es": "amigo",
-    "fr": "ami",
-    "he": "חבר"
+    "ar": "ابن العم",
+    "en": "cousin",
+    "es": "primo",
+    "fr": "cousin",
+    "he": "בן דוד"
    },
-   "id": "friend",
+   "id": "cousin",
    "topic": "greetings",
    "variants": {
     "ar": [
-     "صديق",
-     "صديقة"
+     "ابن العم",
+     "ابن عم"
     ],
     "en": [
-     "friend",
-     "friends"
+     "cousin",
+     "cousins"
     ],
     "es": [
-     "amigo",
-     "amiga"
+     "primo",
+     "primos"
     ],
     "fr": [
-     "ami",
-     "amie"
+     "cousin",
+     "cousins"
     ],
     "he": [
-     "חבר",
-     "חברה"
+     "בן דוד",
+     "בני דודים"
     ]
    }
   },
@@ -1088,7 +1088,7 @@
     "please",
     "thank-you",
     "goodbye",
-    "friend"
+    "cousin"
    ],
    "pages": [
     {
@@ -1121,7 +1121,7 @@
         "fr": "Bonjour !",
         "he": "שלום!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
         "ar": "مرحبا! صباح الخير!",
         "en": "Hello! Good morning!",
@@ -1143,7 +1143,7 @@
         "en": "Someone is saying hello and good morning behind the door.",
         "es": "Alguien dice hola y buenos días detrás de la puerta.",
         "fr": "Quelqu'un dit bonjour derrière la porte.",
-        "he": "מישהי אומרת שלום ובוקר טוב מאחורי הדלת."
+        "he": "מישהו אומר שלום ובוקר טוב מאחורי הדלת."
        }
       }
      ]
@@ -1180,7 +1180,7 @@
         "fr": "Bonjour !",
         "he": "שלום!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
         "ar": "مرحبا، {david}! مرحبا!",
         "en": "Hello, {david}! Hello!",
@@ -1197,11 +1197,11 @@
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "الضيفة تقول مرحبا ل{david}، ومرحبا لك أيضا.",
+        "ar": "الضيف يقول مرحبا ل{david}، ومرحبا لك أيضا.",
         "en": "The guest says hello to {david}, and hello to you too.",
-        "es": "La invitada dice hola a {david}, y hola a ti también.",
-        "fr": "L'invitée dit bonjour à {david}, et bonjour à toi aussi.",
-        "he": "האורחת אומרת שלום ל{david}, ושלום גם לך."
+        "es": "El invitado dice hola a {david}, y hola a ti también.",
+        "fr": "L'invité dit bonjour à {david}, et bonjour à toi aussi.",
+        "he": "האורח אומר שלום ל{david}, ושלום גם לך."
        }
       }
      ]
@@ -1211,54 +1211,54 @@
      "lines": [
       {
        "concepts": [
-        "friend"
+        "cousin"
        ],
        "id": "p3-narrator",
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "تدخل الضيفة إلى البيت. هي صديقة {david}.",
-        "en": "The guest comes into the house. She is a friend of {david}.",
-        "es": "La invitada entra en la casa. Es amiga de {david}.",
-        "fr": "L'invitée entre dans la maison. C'est une amie de {david}.",
-        "he": "האורחת נכנסת הביתה. היא חברה של {david}."
+        "ar": "يدخل الضيف إلى البيت. هو ابن عم {david}.",
+        "en": "The guest comes into the house. He is {david}'s cousin.",
+        "es": "El invitado entra en la casa. Es el primo de {david}.",
+        "fr": "L'invité entre dans la maison. C'est le cousin de {david}.",
+        "he": "האורח נכנס הביתה. הוא בן דוד של {david}."
        }
       },
       {
        "concepts": [
-        "friend"
+        "cousin"
        ],
        "id": "p3-guest",
        "minDosage": 2,
        "short": {
-        "ar": "صديقة!",
-        "en": "Friend!",
-        "es": "¡Amiga!",
-        "fr": "Amie !",
-        "he": "חברה!"
+        "ar": "ابن العم!",
+        "en": "Cousin!",
+        "es": "¡Primo!",
+        "fr": "Cousin !",
+        "he": "בן דוד!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
-        "ar": "أنا {layla}. أنا صديقة {david}.",
-        "en": "I am {layla}. I am {david}'s friend.",
-        "es": "Soy {layla}. Soy amiga de {david}.",
-        "fr": "Je suis {layla}. Je suis l'amie de {david}.",
-        "he": "אני {layla}. אני חברה של {david}."
+        "ar": "أنا {omar}. أنا ابن عم {david}.",
+        "en": "I am {omar}. I am {david}'s cousin.",
+        "es": "Soy {omar}. Soy el primo de {david}.",
+        "fr": "Je suis {omar}. Je suis le cousin de {david}.",
+        "he": "אני {omar}. אני בן דוד של {david}."
        }
       },
       {
        "concepts": [
-        "friend"
+        "cousin"
        ],
        "id": "p3-echo",
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "{layla} صديقة طيبة ل{david}.",
-        "en": "{layla} is a good friend of {david}.",
-        "es": "{layla} es una buena amiga de {david}.",
-        "fr": "{layla} est une bonne amie de {david}.",
-        "he": "{layla} היא חברה טובה של {david}."
+        "ar": "{omar} ابن عم طيب ل{david}.",
+        "en": "{omar} is a good cousin of {david}.",
+        "es": "{omar} es un buen primo de {david}.",
+        "fr": "{omar} est un bon cousin de {david}.",
+        "he": "{omar} הוא בן דוד טוב של {david}."
        }
       }
      ]
@@ -1274,11 +1274,11 @@
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "يسأل {david} {layla}: كيف حالك؟",
-        "en": "{david} asks {layla}: How are you?",
-        "es": "{david} pregunta a {layla}: ¿Cómo estás?",
-        "fr": "{david} demande à {layla} : Comment vas-tu ?",
-        "he": "{david} שואל את {layla}: מה שלומך?"
+        "ar": "يسأل {david} {omar}: كيف حالك؟",
+        "en": "{david} asks {omar}: How are you?",
+        "es": "{david} pregunta a {omar}: ¿Cómo estás?",
+        "fr": "{david} demande à {omar} : Comment vas-tu ?",
+        "he": "{david} שואל את {omar}: מה שלומך?"
        }
       },
       {
@@ -1295,7 +1295,7 @@
         "fr": "Je vais bien !",
         "he": "אני בסדר!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
         "ar": "أنا بخير! كيف حالك؟",
         "en": "I'm fine! How are you?",
@@ -1313,11 +1313,11 @@
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "{layla} بخير، وهي تسأل: كيف حالك؟",
-        "en": "{layla} is fine, and she asks: How are you?",
-        "es": "{layla} está bien, y pregunta: ¿Cómo estás?",
-        "fr": "{layla} va bien, et elle demande : Comment vas-tu ?",
-        "he": "{layla} בסדר, והיא שואלת: מה שלומך?"
+        "ar": "{omar} بخير، وهو يسأل: كيف حالك؟",
+        "en": "{omar} is fine, and he asks: How are you?",
+        "es": "{omar} está bien, y pregunta: ¿Cómo estás?",
+        "fr": "{omar} va bien, et il demande : Comment vas-tu ?",
+        "he": "{omar} בסדר, והוא שואל: מה שלומך?"
        }
       }
      ]
@@ -1352,7 +1352,7 @@
         "fr": "S'il te plaît !",
         "he": "בבקשה!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
         "ar": "شاي، من فضلك. شكرا جزيلا، {david}!",
         "en": "Tea, please. Thank you very much, {david}!",
@@ -1370,11 +1370,11 @@
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "تقول {layla} من فضلك، ثم تقول شكرا.",
-        "en": "{layla} says please, and then she says thank you.",
-        "es": "{layla} dice por favor, y luego dice gracias.",
-        "fr": "{layla} dit s'il te plaît, puis elle dit merci.",
-        "he": "{layla} אומרת בבקשה, ואז אומרת תודה."
+        "ar": "يقول {omar} من فضلك، ثم يقول شكرا.",
+        "en": "{omar} says please, and then he says thank you.",
+        "es": "{omar} dice por favor, y luego dice gracias.",
+        "fr": "{omar} dit s'il te plaît, puis il dit merci.",
+        "he": "{omar} אומר בבקשה, ואז אומר תודה."
        }
       }
      ]
@@ -1409,7 +1409,7 @@
         "fr": "S'il te plaît !",
         "he": "בבקשה!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
         "ar": "ها ها! ليس شكرا، بل من فضلك! ماء، من فضلك.",
         "en": "Ha ha! Not thank you — please! Water, please.",
@@ -1471,7 +1471,7 @@
         "fr": "Bonjour !",
         "he": "שלום!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
         "ar": "مرحبا! صباح الخير! كيف حالك؟ أنا بخير! من فضلك! شكرا! إلى اللقاء!",
         "en": "Hello! Good morning! How are you? I'm fine! Please! Thank you! Goodbye!",
@@ -1509,17 +1509,17 @@
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "تغرب الشمس. تذهب {layla} إلى البيت، ويلوح {david} بيده.",
-        "en": "The sun goes down. {layla} goes home, and {david} waves his hand.",
-        "es": "El sol baja. {layla} se va a casa, y {david} saluda con la mano.",
-        "fr": "Le soleil descend. {layla} rentre à la maison, et {david} fait un signe de la main.",
-        "he": "השמש יורדת. {layla} הולכת הביתה, ו{david} מנופף ביד."
+        "ar": "بعد الظهر يذهب {omar} إلى البيت، ويلوح {david} بيده.",
+        "en": "In the afternoon, {omar} goes home, and {david} waves his hand.",
+        "es": "Por la tarde, {omar} se va a casa, y {david} saluda con la mano.",
+        "fr": "L'après-midi, {omar} rentre à la maison, et {david} fait un signe de la main.",
+        "he": "אחר הצהריים {omar} הולך הביתה, ו{david} מנופף ביד."
        }
       },
       {
        "concepts": [
         "goodbye",
-        "friend"
+        "cousin"
        ],
        "id": "p8-guest",
        "minDosage": 2,
@@ -1530,29 +1530,29 @@
         "fr": "Au revoir !",
         "he": "להתראות!"
        },
-       "speaker": "layla",
+       "speaker": "omar",
        "text": {
-        "ar": "إلى اللقاء، {david}! إلى اللقاء! أنت صديق طيب.",
-        "en": "Goodbye, {david}! Goodbye! You are a good friend.",
-        "es": "¡Adiós, {david}! ¡Adiós! Eres un buen amigo.",
-        "fr": "Au revoir, {david} ! Au revoir ! Tu es un bon ami.",
-        "he": "להתראות, {david}! להתראות! אתה חבר טוב."
+        "ar": "إلى اللقاء، {david}! إلى اللقاء! أنت ابن عم طيب.",
+        "en": "Goodbye, {david}! Goodbye! You are a good cousin.",
+        "es": "¡Adiós, {david}! ¡Adiós! Eres un buen primo.",
+        "fr": "Au revoir, {david} ! Au revoir ! Tu es un bon cousin.",
+        "he": "להתראות, {david}! להתראות! אתה בן דוד טוב."
        }
       },
       {
        "concepts": [
         "goodbye",
-        "friend"
+        "cousin"
        ],
        "id": "p8-echo",
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "إلى اللقاء، {layla}! أنت صديقة طيبة. إلى اللقاء!",
-        "en": "Goodbye, {layla}! You are a good friend. Goodbye!",
-        "es": "¡Adiós, {layla}! Eres una buena amiga. ¡Adiós!",
-        "fr": "Au revoir, {layla} ! Tu es une bonne amie. Au revoir !",
-        "he": "להתראות, {layla}! את חברה טובה. להתראות!"
+        "ar": "إلى اللقاء، {omar}! أنت ابن عم طيب. إلى اللقاء!",
+        "en": "Goodbye, {omar}! You are a good cousin. Goodbye!",
+        "es": "¡Adiós, {omar}! Eres un buen primo. ¡Adiós!",
+        "fr": "Au revoir, {omar} ! Tu es un bon cousin. Au revoir !",
+        "he": "להתראות, {omar}! אתה בן דוד טוב. להתראות!"
        }
       }
      ]
@@ -1590,11 +1590,11 @@
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "طق طق! جاء {sam} لزيارة {david}. اليوم نذهب إلى السوق!",
-        "en": "Knock knock! {sam} comes to visit {david}. Today we go to the market!",
-        "es": "¡Toc, toc! {sam} viene a visitar a {david}. ¡Hoy vamos al mercado!",
-        "fr": "Toc toc ! {sam} vient rendre visite à {david}. Aujourd'hui, on va au marché !",
-        "he": "טוק טוק! {sam} בא לבקר את {david}. היום הולכים לשוק!"
+        "ar": "طق طق! في الصباح جاء {sam} لزيارة {david}. اليوم نذهب إلى السوق!",
+        "en": "Knock knock! In the morning, {sam} comes to visit {david}. Today we go to the market!",
+        "es": "¡Toc, toc! Por la mañana, {sam} viene a visitar a {david}. ¡Hoy vamos al mercado!",
+        "fr": "Toc toc ! Le matin, {sam} vient rendre visite à {david}. Aujourd'hui, on va au marché !",
+        "he": "טוק טוק! בבוקר {sam} בא לבקר את {david}. היום הולכים לשוק!"
        }
       },
       {
@@ -2107,11 +2107,11 @@
        "minDosage": 4,
        "speaker": "narrator",
        "text": {
-        "ar": "طق طق! جاءت {nur} للزيارة، مع حقيبة مليئة بالألوان.",
-        "en": "Knock knock! {nur} comes to visit, with a bag full of colors.",
-        "es": "¡Toc, toc! {nur} viene de visita, con una bolsa llena de colores.",
-        "fr": "Toc toc ! {nur} vient en visite, avec un sac plein de couleurs.",
-        "he": "טוק טוק! {nur} באה לבקר, עם תיק מלא צבעים."
+        "ar": "طق طق! في الصباح جاءت {salma} للزيارة، مع حقيبة مليئة بالألوان.",
+        "en": "Knock knock! In the morning, {salma} comes to visit, with a bag full of colors.",
+        "es": "¡Toc, toc! Por la mañana, {salma} viene de visita, con una bolsa llena de colores.",
+        "fr": "Toc toc ! Le matin, {salma} vient en visite, avec un sac plein de couleurs.",
+        "he": "טוק טוק! בבוקר {salma} באה לבקר, עם תיק מלא צבעים."
        }
       },
       {
@@ -2128,7 +2128,7 @@
         "fr": "Bonjour !",
         "he": "שלום!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "مرحبا، {david}! مرحبا! عندي ألوان!",
         "en": "Hello, {david}! Hello! I have colors!",
@@ -2146,11 +2146,11 @@
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "تقول {nur} مرحبا وتظهر الألوان.",
-        "en": "{nur} says hello and shows the colors.",
-        "es": "{nur} dice hola y muestra los colores.",
-        "fr": "{nur} dit bonjour et montre les couleurs.",
-        "he": "{nur} אומרת שלום ומראה את הצבעים."
+        "ar": "تقول {salma} مرحبا وتظهر الألوان.",
+        "en": "{salma} says hello and shows the colors.",
+        "es": "{salma} dice hola y muestra los colores.",
+        "fr": "{salma} dit bonjour et montre les couleurs.",
+        "he": "{salma} אומרת שלום ומראה את הצבעים."
        }
       }
      ]
@@ -2185,7 +2185,7 @@
         "fr": "Rouge !",
         "he": "אדום!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "السطح أحمر! يا له من لون جميل، أحمر!",
         "en": "The roof is red! What a pretty color — red!",
@@ -2241,7 +2241,7 @@
         "fr": "Bleu !",
         "he": "כחול!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "السماء زرقاء، والشجرة خضراء!",
         "en": "The sky is blue, and the tree is green!",
@@ -2299,7 +2299,7 @@
         "fr": "Jaune !",
         "he": "צהוב!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "الشمس صفراء، والغيمة بيضاء!",
         "en": "The sun is yellow, and the cloud is white!",
@@ -2358,7 +2358,7 @@
         "fr": "Noir !",
         "he": "שחור!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "قطة سوداء! القطة السوداء تختبئ!",
         "en": "A black cat! The black cat is hiding!",
@@ -2417,7 +2417,7 @@
         "fr": "Bleu !",
         "he": "כחול!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "ها ها! سماء خضراء؟ ما لون السماء؟ أزرق!",
         "en": "Ha ha! A green sky? What color is the sky — blue!",
@@ -2480,7 +2480,7 @@
         "fr": "Arc-en-ciel !",
         "he": "קשת!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "قوس قزح! أحمر، أصفر، أخضر، أزرق، كل الألوان!",
         "en": "A rainbow! Red, yellow, green, blue — all the colors!",
@@ -2543,7 +2543,7 @@
         "fr": "Au revoir !",
         "he": "להתראות!"
        },
-       "speaker": "nur",
+       "speaker": "salma",
        "text": {
         "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
         "en": "Thank you, {david}! Thank you! Goodbye!",
@@ -2561,11 +2561,11 @@
        "minDosage": 3,
        "speaker": "narrator",
        "text": {
-        "ar": "إلى اللقاء، {nur}! الرسم مع قوس قزح يبقى على الحائط.",
-        "en": "Goodbye, {nur}! The drawing with the rainbow stays on the wall.",
-        "es": "¡Adiós, {nur}! El dibujo con el arcoíris se queda en la pared.",
-        "fr": "Au revoir, {nur} ! Le dessin avec l'arc-en-ciel reste sur le mur.",
-        "he": "להתראות, {nur}! הציור עם הקשת נשאר על הקיר."
+        "ar": "إلى اللقاء، {salma}! الرسم مع قوس قزح يبقى على الحائط.",
+        "en": "Goodbye, {salma}! The drawing with the rainbow stays on the wall.",
+        "es": "¡Adiós, {salma}! El dibujo con el arcoíris se queda en la pared.",
+        "fr": "Au revoir, {salma} ! Le dessin avec l'arc-en-ciel reste sur le mur.",
+        "he": "להתראות, {salma}! הציור עם הקשת נשאר על הקיר."
        }
       }
      ]
@@ -3041,6 +3041,9 @@
    "he": "קאלרז"
   },
   "comment": "Token -> how it is read in Hebrew letters (he) and Latin letters (latin). Used only when base and target use different scripts.",
+  "cousin": {
+   "he": "קאזן"
+  },
   "fine": {
    "he": "פיין"
   },
@@ -3049,9 +3052,6 @@
   },
   "four": {
    "he": "פור"
-  },
-  "friend": {
-   "he": "פרנד"
   },
   "good": {
    "he": "גוד"
@@ -3100,6 +3100,9 @@
   },
   "please": {
    "he": "פליז"
+  },
+  "primo": {
+   "he": "פרימו"
   },
   "rainbow": {
    "he": "ריינבו"
@@ -3158,6 +3161,9 @@
   "בוקר": {
    "latin": "boker"
   },
+  "בן": {
+   "latin": "ben"
+  },
   "בסדר": {
    "latin": "beseder"
   },
@@ -3166,6 +3172,9 @@
   },
   "גבינה": {
    "latin": "gvina"
+  },
+  "דוד": {
+   "latin": "dod"
   },
   "הגבינה": {
    "latin": "ha-gvina"
@@ -3196,12 +3205,6 @@
   },
   "התפוח": {
    "latin": "ha-tapuach"
-  },
-  "חבר": {
-   "latin": "chaver"
-  },
-  "חברה": {
-   "latin": "chavera"
   },
   "חמש": {
    "latin": "chamesh"
@@ -3360,6 +3363,10 @@
    "he": "אילא",
    "latin": "ila"
   },
+  "ابن": {
+   "he": "אבן",
+   "latin": "ibn"
+  },
   "اثنان": {
    "he": "אית'נאן",
    "latin": "ithnan"
@@ -3383,6 +3390,14 @@
   "الصغيرة": {
    "he": "א־סע'ירה",
    "latin": "as-saghira"
+  },
+  "العم": {
+   "he": "אלעם",
+   "latin": "al-amm"
+  },
+  "العمة": {
+   "he": "אלעמה",
+   "latin": "al-amma"
   },
   "الغيمة": {
    "he": "אל־ע'ימה",
@@ -3460,9 +3475,17 @@
    "he": "זרקאא",
    "latin": "zarqa"
   },
+  "سام": {
+   "he": "סאם",
+   "latin": "Sam"
+  },
   "سعيدة": {
    "he": "סעידה",
    "latin": "sa'ida"
+  },
+  "سلمى": {
+   "he": "סלמה",
+   "latin": "Salma"
   },
   "سوداء": {
    "he": "סודאא",
@@ -3480,17 +3503,13 @@
    "he": "סבאח",
    "latin": "sabah"
   },
-  "صديق": {
-   "he": "סדיק",
-   "latin": "sadiq"
-  },
-  "صديقة": {
-   "he": "סדיקה",
-   "latin": "sadiqa"
-  },
   "صفراء": {
    "he": "ספראא",
    "latin": "safra"
+  },
+  "عمر": {
+   "he": "עומר",
+   "latin": "Omar"
   },
   "فضلك": {
    "he": "פדלכ",

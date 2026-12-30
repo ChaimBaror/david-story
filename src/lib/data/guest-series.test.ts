@@ -6,7 +6,7 @@ import {
 import { CONCEPTS, MIXED_STORIES, STORY_LANGS } from "@/lib/mixed/core";
 import { LANGS, StorySchema } from "@/lib/types";
 
-const GUEST_SPEAKERS = ["layla", "sam", "nur"];
+const GUEST_SPEAKERS = ["omar", "sam", "salma"];
 
 describe("guest series books (האורח של דוד, episodes 1-3)", () => {
   it("has 3 schema-valid books with 8 pages each", () => {

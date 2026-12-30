@@ -13,9 +13,9 @@ CHEEK = "#FFB3A7"
 
 CHARS = {
     "david": dict(skin="#FFD9B3", hair="#7A4A21", top="#F08A24", bottom="#3E6FB0", kind="pants"),
-    "layla": dict(skin="#C68863", hair="#3B2A20", top="#1FA8A0", bottom="#1FA8A0", kind="dress", scarf="#FFF3D6"),
+    "omar":  dict(skin="#C68863", hair="#3B2A20", top="#1FA8A0", bottom="#5B4A3A", kind="pants"),  # cousin Omar, modest
     "sam":   dict(skin="#FFE0BD", hair="#F2C94C", top="#4CAF50", bottom="#8A6D4B", kind="pants"),
-    "nur":   dict(skin="#A9714B", hair="#2E211C", top="#8E5BB5", bottom="#8E5BB5", kind="dress", scarf="#E9D8F5"),
+    "salma": dict(skin="#A9714B", hair="#2E211C", top="#8E5BB5", bottom="#8E5BB5", kind="dress", scarf="#E9D8F5"),  # aunt Salma
 }
 
 POSES = {  # (left hand, right hand) in local coords, feet at origin, head cy=-188
@@ -412,10 +412,10 @@ def cover(label, inner):
 def ep1():
     out = {}
     # cover: house + David + Layla + door/heart
-    out["cover"] = cover("דוד ולילהּ מנופפים לפני הבית עם גג אדום וניצוצות מעל הדלת",
+    out["cover"] = cover("דוד ובן דוד עומר מנופפים לפני הבית עם גג אדום וניצוצות מעל הדלת",
         outdoor(600, 800, 600, (88, 100), ((452, 104, 0.85), (300, 176, 0.6)))
         + house(300, 618, 1.18, "open") + sparkles([(300, 196)])
-        + person("david", 168, 748, 1.12, "wave") + person("layla", 428, 748, 1.12, "wave", flip=True)
+        + person("david", 168, 748, 1.12, "wave") + person("omar", 428, 748, 1.12, "wave", flip=True)
         + sparkles([(96, 330), (508, 320), (300, 170)]))
     # 1 knock at door
     out["page-01"] = page("דוד שומע דפיקה בדלת הבית",
@@ -424,30 +424,30 @@ def ep1():
         + knock(588, 438)
         + person("david", 238, 548, 1.12, "listen", mouth="o"))
     # 2 Layla at open door waving
-    out["page-02"] = page("לילהּ עומדת בדלת הפתוחה ומנופפת לדוד",
+    out["page-02"] = page("בן דוד עומר עומדת בדלת הפתוחה ומנופפת לדוד",
         outdoor(800, 600, 462, (92, 96), ((660, 88, 0.75),))
         + house(478, 548, 1.28, "open")
-        + person("layla", 566, 548, 1.1, "wave")
+        + person("omar", 566, 548, 1.1, "wave")
         + person("david", 222, 548, 1.12, "wave", flip=True)
         + sparkles([(338, 196), (394, 130)]))
     # 3 introducing herself
-    out["page-03"] = page("לילהּ מציגה את עצמה ודוד מחייך",
+    out["page-03"] = page("בן דוד עומר מציג את עצמו ודוד מחייך",
         outdoor(800, 600, 462, (706, 92), ((150, 96, 0.8),))
         + house(196, 520, 0.92, "open")
-        + person("layla", 430, 552, 1.18, "intro")
+        + person("omar", 430, 552, 1.18, "intro")
         + person("david", 622, 552, 1.18, "stand", flip=True)
         + bubble(430, 196, "dots"))
     # 4 bubbles hearts/sun morning
-    out["page-04"] = page("דוד ולילהּ מברכים זה את זה בבוקר שמשי",
+    out["page-04"] = page("דוד ובן דוד עומר מברכים זה את זה בבוקר שמשי",
         outdoor(800, 600, 462, (400, 110), ((128, 110, 0.75), (672, 110, 0.75)))
         + person("david", 272, 552, 1.18, "wave", flip=True)
-        + person("layla", 528, 552, 1.18, "wave")
+        + person("omar", 528, 552, 1.18, "wave")
         + bubble(212, 252, "sun") + bubble(592, 252, "dots"))
     # 5 tea cups on table
-    out["page-05"] = page("דוד ולילהּ שותים תה ליד השולחן",
+    out["page-05"] = page("דוד ובן דוד עומר שותים תה ליד השולחן",
         indoor(800, 600)
         + person("david", 196, 548, 1.12, "hold")
-        + person("layla", 604, 548, 1.12, "hold", flip=True)
+        + person("omar", 604, 548, 1.12, "hold", flip=True)
         + table(400, 428, 360)
         + teapot(400, 392, 0.95) + cup(296, 428, "#7FB3E8") + cup(504, 428, "#FF8FA3")
         + sparkles([(400, 196)]))
@@ -455,7 +455,7 @@ def ep1():
     out["page-06"] = page("דוד מחזיק את הקומקום הפוך ושניהם צוחקים",
         indoor(800, 600)
         + person("david", 252, 548, 1.14, "laugh", mouth="laugh")
-        + person("layla", 566, 548, 1.14, "laugh", mouth="laugh", flip=True)
+        + person("omar", 566, 548, 1.14, "laugh", mouth="laugh", flip=True)
         + table(408, 452, 320)
         + teapot(392, 300, 1.05, rot=168) + drops(392, 356)
         + cup(300, 452, "#7FB3E8") + cup(516, 452, "#FF8FA3")
@@ -464,24 +464,24 @@ def ep1():
     garden = "".join(flower(x, 512 + (i % 2) * 36, c, 1.25)
                      for i, (x, c) in enumerate(zip(range(60, 770, 72),
                      ["#FF8FA3", "#FFD93D", "#C39BD3", "#FFFFFF"] * 3)))
-    out["page-07"] = page("דוד ולילהּ מנופפים בגינה מלאת פרחים",
+    out["page-07"] = page("דוד ובן דוד עומר מנופפים בגינה מלאת פרחים",
         outdoor(800, 600, 448, (706, 96), ((170, 100, 0.85),), flowers=False)
         + tree(96, 500, 0.78)
         + person("david", 318, 540, 1.16, "both_wave")
-        + person("layla", 512, 540, 1.16, "both_wave")
+        + person("omar", 512, 540, 1.16, "both_wave")
         + garden + sparkles([(415, 196), (330, 140), (502, 140)]))
     # 8 goodbye on path
-    out["page-08"] = page("לילהּ הולכת בשביל ומנופפת להתראות לדוד",
+    out["page-08"] = page("בן דוד עומר הולך בשביל ומנופפת להתראות לדוד",
         outdoor(800, 600, 462, (92, 96), ((520, 92, 0.8),))
         + '<path d="M252 548 Q430 520 800 600 L800 600 L300 600 Q268 572 252 548 Z" fill="#EBD9AE"/>'
         + house(210, 528, 1.02, "open")
         + person("david", 330, 548, 1.1, "wave")
-        + person("layla", 622, 566, 1.14, "wave", flip=True)
+        + person("omar", 622, 566, 1.14, "wave", flip=True)
         + sparkles([(478, 252), (540, 196)]))
     return out
 
 # =====================================================================
-# EPISODE 2 — Sam, market
+# EPISODE 2 — cousin Sam, market
 # =====================================================================
 def ep2():
     out = {}
@@ -568,12 +568,12 @@ def ep2():
 def ep3():
     out = {}
     full = dict(roof=True, sky=True, tree=True, suncloud=True, rainbow=True)
-    out["cover"] = cover("דוד ונור לפני הבית עם קשת בענן וצבעים",
+    out["cover"] = cover("דוד ודודה סלמה לפני הבית עם קשת בענן וצבעים",
         outdoor(600, 800, 600, (88, 100), ((470, 110, 0.7),))
         + rainbow(300, 470, 248)
         + house(300, 618, 1.18, "open")
         + person("david", 158, 748, 1.12, "wave")
-        + person("nur", 442, 748, 1.12, "wave", flip=True)
+        + person("salma", 442, 748, 1.12, "wave", flip=True)
         + paint_pot(252, 782, "#E94F4F", 1.05) + paint_pot(306, 786, "#FFD93D", 1.05)
         + paint_pot(360, 782, "#4A90D9", 1.05) + palette(442, 668, 0.8))
     # 1 Nur with bag of paints at door
@@ -582,17 +582,17 @@ def ep3():
            '<path d="M-30 -96 Q0 -140 30 -96" stroke="#7A5138" stroke-width="9" fill="none"/>'
            + paint_pot(-27, -116, "#4A90D9", 0.95) + paint_pot(25, -116, "#FFD93D", 0.95)
             + brush(0, -138, 18, "#57B87E", 0.95) + '</g>')
-    out["page-01"] = page("נור מגיעה לדלת עם תיק צבעים",
+    out["page-01"] = page("דודה סלמה מגיעה לדלת עם תיק צבעים",
         outdoor(800, 600, 462, (92, 96), ((660, 88, 0.75),))
         + house(400, 548, 1.28, "open")
         + person("david", 168, 548, 1.12, "wave")
-        + person("nur", 560, 552, 1.12, "carry")
+        + person("salma", 560, 552, 1.12, "carry")
         + bag + sparkles([(296, 142)]))
     # 2 painting red roof on big paper
-    out["page-02"] = page("נור צובעת את גג הבית באדום על נייר גדול",
+    out["page-02"] = page("דודה סלמה צובעת את גג הבית באדום על נייר גדול",
         outdoor(800, 600, 470, (92, 92), ((676, 92, 0.7),), flowers=False)
         + easel_paper(392, 96, 380, 320, dict(roof=True), 2)
-        + person("nur", 648, 556, 1.14, "paint", flip=True)
+        + person("salma", 648, 556, 1.14, "paint", flip=True)
         + brush(522, 322, 125, "#E94F4F", 0.95)
         + person("david", 140, 556, 1.14, "point")
         + paint_pot(392, 540, "#E94F4F", 1.1) + paint_pot(452, 540, "#4A90D9", 1.1))
@@ -600,7 +600,7 @@ def ep3():
     out["page-03"] = page("בציור שמיים כחולים ועץ ירוק",
         outdoor(800, 600, 470, (706, 92), ((130, 92, 0.7),), flowers=False)
         + easel_paper(392, 96, 380, 320, dict(roof=True, sky=True, tree=True), 3)
-        + person("nur", 648, 556, 1.14, "paint", flip=True)
+        + person("salma", 648, 556, 1.14, "paint", flip=True)
         + brush(528, 328, 125, "#57B87E", 0.95)
         + person("david", 140, 556, 1.14, "point")
         + paint_pot(362, 540, "#4A90D9", 1.1) + paint_pot(424, 540, "#57B87E", 1.1))
@@ -608,7 +608,7 @@ def ep3():
     out["page-04"] = page("בציור שמש צהובה וענן לבן",
         outdoor(800, 600, 470, (92, 92), ((676, 92, 0.7),), flowers=False)
         + easel_paper(392, 96, 380, 320, dict(roof=True, sky=True, tree=True, suncloud=True), 4)
-        + person("nur", 150, 556, 1.14, "paint")
+        + person("salma", 150, 556, 1.14, "paint")
         + brush(254, 336, -150, "#FFD93D", 1.0)
         + person("david", 650, 556, 1.14, "point", flip=True)
         + paint_pot(362, 540, "#FFD93D", 1.1) + paint_pot(424, 540, "#FFFFFF", 1.1))
@@ -617,14 +617,14 @@ def ep3():
         outdoor(800, 600, 470, (706, 92), ((130, 92, 0.7),), flowers=False)
         + easel_paper(392, 96, 380, 320, dict(roof=True, sky=True, tree=True, suncloud=True, cat=True), 5)
         + person("david", 140, 556, 1.14, "surprise", mouth="o")
-        + person("nur", 650, 556, 1.14, "point", flip=True)
+        + person("salma", 650, 556, 1.14, "point", flip=True)
         + sparkles([(262, 330), (392, 120)]))
     # 6 green sky mix-up, laughing
     out["page-06"] = page("השמיים בציור נצבעו בירוק ושניהם צוחקים",
         outdoor(800, 600, 470, (92, 92), ((676, 92, 0.7),), flowers=False)
         + easel_paper(392, 96, 380, 320, dict(roof=True, sky=True, tree=True, suncloud=True, cat=True, greensky=True), 6)
         + person("david", 140, 556, 1.14, "laugh", mouth="laugh")
-        + person("nur", 650, 556, 1.14, "laugh", mouth="laugh", flip=True)
+        + person("salma", 650, 556, 1.14, "laugh", mouth="laugh", flip=True)
         + paint_pot(392, 542, "#57B87E", 1.2)
         + '<ellipse cx="392" cy="548" rx="58" ry="12" fill="#57B87E" opacity="0.65"/>')
     # 7 rainbow over house painting
@@ -632,18 +632,18 @@ def ep3():
         outdoor(800, 600, 470, (706, 92), ((130, 92, 0.7),), flowers=False)
         + easel_paper(392, 96, 380, 320, dict(full, cat=True), 7)
         + person("david", 140, 556, 1.14, "both_wave")
-        + person("nur", 650, 556, 1.14, "paint", flip=True)
+        + person("salma", 650, 556, 1.14, "paint", flip=True)
         + brush(528, 328, 125, "#8E5BB5", 0.95)
         + sparkles([(216, 140), (574, 130)]))
     # 8 painting hung on wall, waving
     framed = (f'<rect x="238" y="86" width="324" height="264" rx="12" fill="{WOOD}"/>'
               f'<rect x="252" y="100" width="296" height="236" fill="#FFFFFF"/>'
               + painting_scene(252, 100, 296, 236, dict(full, cat=True), 8))
-    out["page-08"] = page("הציור תלוי על הקיר ודוד ונור מנופפים",
+    out["page-08"] = page("הציור תלוי על הקיר ודוד ודודה סלמה מנופפים",
         indoor(800, 600, window=False)
         + framed
         + person("david", 150, 552, 1.14, "wave")
-        + person("nur", 650, 552, 1.14, "wave", flip=True)
+        + person("salma", 650, 552, 1.14, "wave", flip=True)
         + sparkles([(400, 404)]))
     return out
 

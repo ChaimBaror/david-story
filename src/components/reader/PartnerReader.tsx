@@ -11,7 +11,11 @@ import { trackActivity } from "@/components/useLearnedPrefs";
 import { fill } from "@/lib/i18n/dict";
 import { partnerKey } from "@/lib/moderation";
 import { useUiLang } from "@/lib/i18n/UiLang";
-import type { PartnerBookContent } from "@/lib/partner-book";
+import {
+  resolveWordTimings,
+  type PartnerBookContent,
+  type PartnerWordTiming,
+} from "@/lib/partner-book";
 import { applyFeedback, type PartnerBook } from "@/lib/partner-ranking";
 import { isRtl } from "@/lib/types";
 
@@ -100,7 +104,20 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     if (target.audioUrl) {
       const audio = new Audio(target.audioUrl);
       audioRef.current = audio;
-      const timings = target.wordTimings;
+      // Source timings when they align; otherwise estimate from the
+      // audio duration (many partner books ship empty wordTimings).
+      let timings: PartnerWordTiming[] = resolveWordTimings(
+        target.textNikud ?? target.text,
+        target.wordTimings,
+        0,
+      );
+      audio.onloadedmetadata = () => {
+        timings = resolveWordTimings(
+          target.textNikud ?? target.text,
+          target.wordTimings,
+          audio.duration,
+        );
+      };
       const tick = () => {
         if (audioRef.current !== audio) return;
         if (timings) {
@@ -123,14 +140,41 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       return;
     }
 
-    // No narration at the source for this page: browser TTS fallback.
+    // No narration at the source for this page: browser TTS fallback,
+    // with word highlighting from boundary events when available and
+    // an estimated timer otherwise.
     if ("speechSynthesis" in window) {
-      const utterance = new SpeechSynthesisUtterance(target.text);
+      const text = target.textNikud ?? target.text;
+      const words = text.split(/\s+/).filter(Boolean);
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "he-IL";
       utterance.rate = 0.9;
+      let boundarySeen = false;
+      const startedAt = performance.now();
+      const estimated = resolveWordTimings(
+        text,
+        target.wordTimings,
+        Math.max(words.length * 0.45, 1),
+      );
+      const tick = () => {
+        if (boundarySeen) return;
+        const now = (performance.now() - startedAt) / 1000;
+        const word = estimated.findIndex(
+          (timing) => now >= timing.start && now < timing.end,
+        );
+        setCurrentWord(word);
+        rafRef.current = requestAnimationFrame(tick);
+      };
+      utterance.onboundary = (event) => {
+        if (typeof event.charIndex !== "number") return;
+        boundarySeen = true;
+        const upto = text.slice(0, event.charIndex);
+        setCurrentWord(upto.split(/\s+/).filter(Boolean).length);
+      };
       utterance.onend = finish;
       utterance.onerror = finish;
       window.speechSynthesis.speak(utterance);
+      rafRef.current = requestAnimationFrame(tick);
     } else {
       setSpeaking(false);
     }
@@ -159,20 +203,22 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
   function renderText() {
     if (!page) return null;
     const text = page.textNikud ?? page.text;
-    const timings = page.wordTimings;
-    if (!speaking || !timings || currentWord < 0) return text;
-    // Highlight by the source's word timings: timings align with the
-    // narrated (nikud) text word-for-word when counts match.
+    if (!speaking || currentWord < 0) return text;
     const words = text.split(/(\s+)/);
     const wordIndexes = words
       .map((part, i) => (part.trim() ? i : -1))
       .filter((i) => i >= 0);
-    if (wordIndexes.length !== timings.length) return text;
+    if (currentWord >= wordIndexes.length) return text;
+    // Background-only highlight (no bold, no padding) so the text
+    // never shifts while the current word moves.
     return words.map((part, i) =>
       wordIndexes[currentWord] === i ? (
-        <strong key={i} className="rounded bg-amber-200 px-0.5">
+        <span
+          key={i}
+          className="rounded bg-amber-200 shadow-[0_0_0_3px_rgb(253,230,138)]"
+        >
           {part}
-        </strong>
+        </span>
       ) : (
         <span key={i}>{part}</span>
       ),
@@ -217,7 +263,23 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           goTo(pageIndex + (delta > 0 ? 1 : -1));
         }}
       >
-        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50">
+        <div
+          className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50 ${page === undefined ? "cursor-pointer" : ""}`}
+          {...(page === undefined
+            ? {
+                role: "button",
+                tabIndex: 0,
+                "aria-label": t.listen,
+                onClick: () => playPage(0),
+                onKeyDown: (event: React.KeyboardEvent) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    playPage(0);
+                  }
+                },
+              }
+            : {})}
+        >
           {(() => {
             // Cover page shows the cover; story pages show their own
             // illustration. Books served via the Markdown fallback have
@@ -266,6 +328,16 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
               </div>
             );
           })()}
+          {page === undefined && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/90 text-4xl text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105">
+                ▶
+              </span>
+            </span>
+          )}
         </div>
 
         <div className="space-y-4 p-5 sm:p-7">
