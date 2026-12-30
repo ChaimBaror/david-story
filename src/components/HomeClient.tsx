@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { StoryCard } from "@/components/StoryCard";
+import { PartnerSection } from "@/components/PartnerSection";
 import { fill, term } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
@@ -236,6 +237,22 @@ export function HomeClient({
             ))}
           </div>
         )}
+      </section>
+
+      <section aria-label={t.sourceTitle}>
+        <h2 className="mb-1 text-2xl font-bold">{t.sourceTitle}</h2>
+        <p className="mb-1 text-sm text-stone-500">{t.sourceHint}</p>
+        <p className="mb-3 text-sm">
+          <a
+            href="https://my1story.top/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-amber-700 hover:underline"
+          >
+            {t.sourceHome}
+          </a>
+        </p>
+        <PartnerSection />
       </section>
     </div>
   );
