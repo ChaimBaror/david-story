@@ -1,0 +1,275 @@
+/**
+ * Partner display mechanism: newest partner stories, ranked by the
+ * reader's preferences. Pure logic (no fetch, no storage) so it is
+ * unit-testable; see docs/display-mechanism.md for the design.
+ *
+ * Metadata only — books live on the partner site (my1story.top) and are
+ * read there. Nothing here copies story content.
+ */
+
+export interface PartnerBook {
+  slug: string;
+  title: string;
+  url: string;
+  author?: string;
+  illustrator?: string;
+  /** Age ranges as marked at the source, e.g. ["6-8", "3-5"]. */
+  ages: string[];
+  minutes?: number;
+  categories: string[];
+  themes: string[];
+  collections: string[];
+  publishedAt?: string;
+  isNew: boolean;
+  viewCount?: number;
+  hasAudio?: boolean;
+}
+
+export type AgePref = "0-2" | "3-5" | "6-10" | "adult";
+
+export interface PreferenceProfile {
+  age?: AgePref;
+  /** Category/theme slugs the reader likes, e.g. "animals", "bedtime". */
+  topics: string[];
+  /** Preferred maximum reading time in minutes. */
+  maxMinutes?: number;
+  /** Calm bedtime mode: boosts bedtime/short, dampens humor/adventure. */
+  bedtime: boolean;
+}
+
+export const DEFAULT_PROFILE: PreferenceProfile = {
+  age: "3-5",
+  topics: [],
+  maxMinutes: 5,
+  bedtime: false,
+};
+
+export interface Feedback {
+  /** Slugs opened at the source. */
+  read: string[];
+  favorites: string[];
+  notInterested: string[];
+  /** Learned topic weights from favorites / not-interested. */
+  topicWeights: Record<string, number>;
+}
+
+export const EMPTY_FEEDBACK: Feedback = {
+  read: [],
+  favorites: [],
+  notInterested: [],
+  topicWeights: {},
+};
+
+/** Reason codes rendered as explanation chips in the UI language. */
+export type Reason =
+  | { kind: "new" }
+  | { kind: "age"; age: AgePref }
+  | { kind: "minutes"; minutes: number }
+  | { kind: "topic"; topic: string }
+  | { kind: "bedtime" }
+  | { kind: "favorite" };
+
+export interface RankedBook {
+  book: PartnerBook;
+  score: number;
+  recency: number;
+  match: number;
+  /** Personal novelty: unread boost, read dampening, favorite boost. */
+  novelty: number;
+  reasons: Reason[];
+}
+
+const DAY = 86_400_000;
+
+/** Recency decay: this week 1.0, a month ~0.6, 3 months ~0.35, floor 0.15. */
+export function recencyScore(publishedAt: string | undefined, now: number): number {
+  if (!publishedAt) return 0.15;
+  const t = Date.parse(publishedAt);
+  if (Number.isNaN(t)) return 0.15;
+  const ageDays = Math.max(0, (now - t) / DAY);
+  return Math.max(0.15, Math.exp(-ageDays / 55));
+}
+
+/** Numeric [min, max] for an age label like "3-5" or "6-8"; null if unknown. */
+export function ageRange(label: string): [number, number] | null {
+  const m = label.match(/^(\d+)-(\d+)$/);
+  if (m) return [Number(m[1]), Number(m[2])];
+  if (label === "adult" || label === "18+") return [18, 99];
+  return null;
+}
+
+/**
+ * Age fit 0..1. `hard` = far outside the reader's range: excluded from
+ * the main rails even if it is the newest book on the partner site.
+ */
+export function ageFit(
+  book: PartnerBook,
+  age: AgePref | undefined,
+): { fit: number; hard: boolean } {
+  if (!age || age === "adult") return { fit: 1, hard: false };
+  const want = ageRange(age);
+  if (!want) return { fit: 1, hard: false };
+  const ranges = book.ages
+    .map(ageRange)
+    .filter((r): r is [number, number] => r !== null);
+  if (ranges.length === 0) return { fit: 0.7, hard: false };
+  let best = 0;
+  for (const [lo, hi] of ranges) {
+    if (want[0] >= lo && want[1] <= hi + 2) best = Math.max(best, 1);
+    else if (want[1] >= lo - 1 && want[0] <= hi + 1) best = Math.max(best, 0.55);
+    else best = Math.max(best, 0.08);
+  }
+  return { fit: best, hard: best <= 0.08 };
+}
+
+function topicFit(book: PartnerBook, profile: PreferenceProfile, feedback: Feedback): number {
+  const bookTopics = new Set([...book.categories, ...book.themes]);
+  let fit = 1;
+  if (profile.topics.length > 0) {
+    const hits = profile.topics.filter((t) => bookTopics.has(t)).length;
+    fit = hits > 0 ? 1 + 0.6 * Math.min(hits, 2) : 0.65;
+  }
+  let learned = 0;
+  for (const t of bookTopics) learned += feedback.topicWeights[t] ?? 0;
+  fit *= Math.min(1.5, Math.max(0.5, 1 + learned * 0.12));
+  return fit;
+}
+
+function minutesFit(book: PartnerBook, profile: PreferenceProfile): number {
+  if (!profile.maxMinutes || !book.minutes) return 1;
+  if (book.minutes <= profile.maxMinutes) return 1.1;
+  if (book.minutes <= profile.maxMinutes + 2) return 0.85;
+  return 0.6;
+}
+
+function bedtimeFit(book: PartnerBook, profile: PreferenceProfile): number {
+  if (!profile.bedtime) return 1;
+  const topics = new Set([...book.categories, ...book.themes]);
+  let fit = 1;
+  if (topics.has("bedtime")) fit *= 1.45;
+  if (book.minutes !== undefined && book.minutes <= 3) fit *= 1.15;
+  if (topics.has("humor") || topics.has("adventures")) fit *= 0.8;
+  return fit;
+}
+
+export function scoreBook(
+  book: PartnerBook,
+  profile: PreferenceProfile,
+  feedback: Feedback,
+  now: number,
+): RankedBook {
+  const recency = recencyScore(book.publishedAt, now);
+  const age = ageFit(book, profile.age);
+  const match =
+    age.fit *
+    topicFit(book, profile, feedback) *
+    minutesFit(book, profile) *
+    bedtimeFit(book, profile);
+
+  let novelty = 1;
+  if (feedback.read.includes(book.slug)) novelty *= 0.55;
+  if (feedback.favorites.includes(book.slug)) novelty *= 1.25;
+
+  const score = recency * match * novelty;
+  const reasons: Reason[] = [];
+  if (book.isNew || recency > 0.85) reasons.push({ kind: "new" });
+  const bookTopics = new Set([...book.categories, ...book.themes]);
+  const likedTopic = profile.topics.find((t) => bookTopics.has(t));
+  if (likedTopic) reasons.push({ kind: "topic", topic: likedTopic });
+  if (profile.bedtime && bookTopics.has("bedtime")) reasons.push({ kind: "bedtime" });
+  if (profile.age && age.fit >= 1) reasons.push({ kind: "age", age: profile.age });
+  if (book.minutes) reasons.push({ kind: "minutes", minutes: book.minutes });
+  if (feedback.favorites.includes(book.slug)) reasons.push({ kind: "favorite" });
+
+  return { book, score, recency, match, novelty, reasons: reasons.slice(0, 3) };
+}
+
+/** Diversity pass: at most `maxPerKey` books sharing a category/collection. */
+export function diversify(ranked: RankedBook[], limit: number, maxPerKey = 2): RankedBook[] {
+  const picked: RankedBook[] = [];
+  const counts = new Map<string, number>();
+  const deferred: RankedBook[] = [];
+  for (const item of ranked) {
+    if (picked.length >= limit) break;
+    const keys = [...item.book.collections, ...item.book.categories];
+    if (keys.some((k) => (counts.get(k) ?? 0) >= maxPerKey)) {
+      deferred.push(item);
+      continue;
+    }
+    picked.push(item);
+    for (const k of keys) counts.set(k, (counts.get(k) ?? 0) + 1);
+  }
+  for (const item of deferred) {
+    if (picked.length >= limit) break;
+    picked.push(item);
+  }
+  return picked;
+}
+
+export interface PartnerRails {
+  /** "הכי חדש בשבילך" — recency-led, preference-filtered. */
+  newestForYou: RankedBook[];
+  /** "מומלץ בשבילך" — match-led, recency secondary. */
+  recommended: RankedBook[];
+  /** Chronological, unfiltered (transparency: nothing hidden). */
+  allNewest: RankedBook[];
+}
+
+export function rankPartnerBooks(
+  books: PartnerBook[],
+  profile: PreferenceProfile,
+  feedback: Feedback,
+  now: number = Date.now(),
+  railSize = 8,
+): PartnerRails {
+  const visible = books.filter((b) => !feedback.notInterested.includes(b.slug));
+  const scored = visible.map((b) => scoreBook(b, profile, feedback, now));
+  const inGate = scored.filter((r) => !ageFit(r.book, profile.age).hard);
+
+  const byNewest = [...inGate].sort(
+    (a, b) =>
+      b.recency * Math.sqrt(b.match) * b.novelty -
+      a.recency * Math.sqrt(a.match) * a.novelty,
+  );
+  const newestForYou = diversify(byNewest, railSize);
+
+  const newestSlugs = new Set(newestForYou.map((r) => r.book.slug));
+  const byMatch = [...inGate]
+    .filter((r) => !newestSlugs.has(r.book.slug))
+    .sort(
+      (a, b) =>
+        b.match * (0.5 + b.recency) * b.novelty -
+        a.match * (0.5 + a.recency) * a.novelty,
+    );
+  const recommended = diversify(byMatch, railSize);
+
+  const allNewest = [...scored].sort((a, b) =>
+    (b.book.publishedAt ?? "").localeCompare(a.book.publishedAt ?? ""),
+  );
+
+  return { newestForYou, recommended, allNewest };
+}
+
+/** Apply a feedback action, returning new feedback with learned weights. */
+export function applyFeedback(
+  feedback: Feedback,
+  book: PartnerBook,
+  action: "read" | "favorite" | "notInterested",
+): Feedback {
+  const next: Feedback = {
+    read: [...feedback.read],
+    favorites: [...feedback.favorites],
+    notInterested: [...feedback.notInterested],
+    topicWeights: { ...feedback.topicWeights },
+  };
+  const list =
+    action === "read" ? next.read : action === "favorite" ? next.favorites : next.notInterested;
+  if (!list.includes(book.slug)) list.push(book.slug);
+  if (action !== "read") {
+    const delta = action === "favorite" ? 1 : -1;
+    for (const t of [...book.categories, ...book.themes]) {
+      next.topicWeights[t] = Math.max(-3, Math.min(3, (next.topicWeights[t] ?? 0) + delta));
+    }
+  }
+  return next;
+}

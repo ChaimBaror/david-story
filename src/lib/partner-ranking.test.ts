@@ -1,0 +1,176 @@
+import { describe, expect, it } from "vitest";
+import {
+  ageFit,
+  applyFeedback,
+  DEFAULT_PROFILE,
+  EMPTY_FEEDBACK,
+  rankPartnerBooks,
+  recencyScore,
+  type PartnerBook,
+  type PreferenceProfile,
+} from "@/lib/partner-ranking";
+
+const NOW = Date.parse("2026-12-30T12:00:00Z");
+const daysAgo = (days: number) =>
+  new Date(NOW - days * 86_400_000).toISOString();
+
+function book(partial: Partial<PartnerBook> & { slug: string }): PartnerBook {
+  return {
+    title: partial.slug,
+    url: `https://my1story.top/book/${partial.slug}`,
+    ages: ["3-5"],
+    minutes: 3,
+    categories: [],
+    themes: [],
+    collections: [],
+    publishedAt: daysAgo(60),
+    isNew: false,
+    ...partial,
+  };
+}
+
+const profile: PreferenceProfile = { ...DEFAULT_PROFILE };
+
+describe("recency", () => {
+  it("decays with age and has a floor", () => {
+    expect(recencyScore(daysAgo(1), NOW)).toBeGreaterThan(0.95);
+    expect(recencyScore(daysAgo(30), NOW)).toBeGreaterThan(0.5);
+    expect(recencyScore(daysAgo(30), NOW)).toBeLessThan(0.7);
+    expect(recencyScore(daysAgo(90), NOW)).toBeGreaterThan(0.15);
+    expect(recencyScore(daysAgo(900), NOW)).toBe(0.15);
+    expect(recencyScore(undefined, NOW)).toBe(0.15);
+  });
+});
+
+describe("age gate", () => {
+  it("hard-excludes books far outside the reader's age", () => {
+    const teen = book({ slug: "teen", ages: ["11-17"] });
+    expect(ageFit(teen, "0-2").hard).toBe(true);
+    expect(ageFit(teen, "adult").hard).toBe(false);
+    const rails = rankPartnerBooks(
+      [teen, book({ slug: "toddler", ages: ["0-2"] })],
+      { ...profile, age: "0-2" },
+      EMPTY_FEEDBACK,
+      NOW,
+    );
+    const mainSlugs = [...rails.newestForYou, ...rails.recommended].map(
+      (r) => r.book.slug,
+    );
+    expect(mainSlugs).toContain("toddler");
+    expect(mainSlugs).not.toContain("teen");
+    // Still visible in the unfiltered chronological list.
+    expect(rails.allNewest.map((r) => r.book.slug)).toContain("teen");
+  });
+});
+
+describe("ranking", () => {
+  it("newest-for-you leads with new books that fit", () => {
+    const books = [
+      book({ slug: "old-fit", publishedAt: daysAgo(200), categories: ["animals"] }),
+      book({ slug: "new-fit", publishedAt: daysAgo(2), categories: ["animals"], isNew: true }),
+      book({ slug: "mid-fit", publishedAt: daysAgo(40), categories: ["animals"] }),
+    ];
+    const rails = rankPartnerBooks(
+      books,
+      { ...profile, topics: ["animals"] },
+      EMPTY_FEEDBACK,
+      NOW,
+    );
+    expect(rails.newestForYou[0].book.slug).toBe("new-fit");
+    expect(rails.newestForYou[0].reasons.some((r) => r.kind === "new")).toBe(true);
+    expect(
+      rails.newestForYou[0].reasons.some(
+        (r) => r.kind === "topic" && r.topic === "animals",
+      ),
+    ).toBe(true);
+  });
+
+  it("preference match can outrank a newer off-topic book in recommended", () => {
+    const books = Array.from({ length: 8 }, (_, i) =>
+      book({ slug: `filler-${i}`, publishedAt: daysAgo(i + 1) }),
+    );
+    books.push(
+      book({ slug: "old-animals", publishedAt: daysAgo(300), categories: ["animals"] }),
+    );
+    const rails = rankPartnerBooks(
+      books,
+      { ...profile, topics: ["animals"] },
+      EMPTY_FEEDBACK,
+      NOW,
+      4,
+    );
+    const recommended = rails.recommended.map((r) => r.book.slug);
+    expect(recommended).toContain("old-animals");
+  });
+
+  it("bedtime mode boosts bedtime books", () => {
+    const books = [
+      book({ slug: "funny", categories: ["humor"], publishedAt: daysAgo(5) }),
+      book({ slug: "sleepy", categories: ["bedtime"], minutes: 2, publishedAt: daysAgo(5) }),
+    ];
+    const rails = rankPartnerBooks(
+      books,
+      { ...profile, bedtime: true },
+      EMPTY_FEEDBACK,
+      NOW,
+    );
+    expect(rails.newestForYou[0].book.slug).toBe("sleepy");
+  });
+
+  it("diversifies categories within a rail", () => {
+    const books = Array.from({ length: 10 }, (_, i) =>
+      book({
+        slug: `animals-${i}`,
+        categories: ["animals"],
+        publishedAt: daysAgo(i + 1),
+      }),
+    );
+    books.push(book({ slug: "nature-1", categories: ["nature"], publishedAt: daysAgo(30) }));
+    const rails = rankPartnerBooks(books, profile, EMPTY_FEEDBACK, NOW, 6);
+    const slugs = rails.newestForYou.map((r) => r.book.slug);
+    expect(slugs).toContain("nature-1");
+    expect(slugs.filter((s) => s.startsWith("animals-")).length).toBeLessThanOrEqual(5);
+  });
+
+  it("cold start uses defaults and still returns rails", () => {
+    const books = Array.from({ length: 20 }, (_, i) =>
+      book({ slug: `b-${i}`, publishedAt: daysAgo(i * 7) }),
+    );
+    const rails = rankPartnerBooks(books, DEFAULT_PROFILE, EMPTY_FEEDBACK, NOW);
+    expect(rails.newestForYou.length).toBeGreaterThan(0);
+    expect(rails.recommended.length).toBeGreaterThan(0);
+    const overlap = rails.newestForYou.filter((r) =>
+      rails.recommended.some((x) => x.book.slug === r.book.slug),
+    );
+    expect(overlap).toHaveLength(0);
+  });
+});
+
+describe("feedback", () => {
+  it("not-interested hides the book and weakens its topics", () => {
+    const target = book({ slug: "nope", categories: ["humor"] });
+    const feedback = applyFeedback(EMPTY_FEEDBACK, target, "notInterested");
+    expect(feedback.topicWeights.humor).toBe(-1);
+    const rails = rankPartnerBooks([target, book({ slug: "ok" })], profile, feedback, NOW);
+    expect(rails.allNewest.map((r) => r.book.slug)).not.toContain("nope");
+  });
+
+  it("favorite strengthens topics and marks the reason", () => {
+    const target = book({ slug: "love", categories: ["animals"] });
+    const feedback = applyFeedback(EMPTY_FEEDBACK, target, "favorite");
+    expect(feedback.topicWeights.animals).toBe(1);
+    const rails = rankPartnerBooks([target], profile, feedback, NOW);
+    expect(
+      rails.newestForYou[0].reasons.some((r) => r.kind === "favorite"),
+    ).toBe(true);
+  });
+
+  it("read books are dampened but not hidden", () => {
+    const a = book({ slug: "read-one", publishedAt: daysAgo(2) });
+    const b = book({ slug: "unread", publishedAt: daysAgo(2) });
+    const feedback = applyFeedback(EMPTY_FEEDBACK, a, "read");
+    const rails = rankPartnerBooks([a, b], profile, feedback, NOW);
+    expect(rails.newestForYou[0].book.slug).toBe("unread");
+    expect(rails.allNewest).toHaveLength(2);
+  });
+});

@@ -10,7 +10,12 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import {
+  resetPartnerPrefs,
+  usePartnerProfile,
+} from "@/components/usePartnerPrefs";
 import { useUiLang } from "@/lib/i18n/UiLang";
+import type { AgePref } from "@/lib/partner-ranking";
 import { parseAutoAdvance } from "@/lib/playback";
 import { LANGS, LANG_LABELS, type Lang } from "@/lib/types";
 
@@ -112,6 +117,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [sheetEl, setSheetEl] = useState<HTMLElement | null>(null);
   const { uiLang, setUiLang, t } = useUiLang();
   const [autoAdvance, setAutoAdvance] = useAutoAdvance();
+  const [partnerProfile, setPartnerProfile] = usePartnerProfile();
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -195,6 +201,53 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                   </label>
                   <p className="text-sm text-stone-500">{t.autoAdvanceHint}</p>
                 </div>
+              </section>
+
+              <section className="mt-5 space-y-4 border-t border-amber-100 pt-5">
+                <h3 className="text-sm font-bold tracking-wide text-stone-500 uppercase">
+                  🤝 {t.partnerPrefsTitle}
+                </h3>
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.partnerAgeQ}</span>
+                  <select
+                    aria-label={t.partnerAgeQ}
+                    value={partnerProfile.age ?? "3-5"}
+                    onChange={(event) =>
+                      setPartnerProfile({
+                        ...partnerProfile,
+                        age: event.target.value as AgePref,
+                      })
+                    }
+                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                  >
+                    <option value="0-2">0–2</option>
+                    <option value="3-5">3–5</option>
+                    <option value="6-10">6–10</option>
+                    <option value="adult">{t.partnerAdult}</option>
+                  </select>
+                </label>
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.partnerBedtime}</span>
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={partnerProfile.bedtime}
+                    onChange={(event) =>
+                      setPartnerProfile({
+                        ...partnerProfile,
+                        bedtime: event.target.checked,
+                      })
+                    }
+                    className="h-6 w-6 shrink-0 accent-amber-500"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={resetPartnerPrefs}
+                  className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
+                >
+                  {t.partnerReset}
+                </button>
               </section>
 
               {/* Story-specific settings portal in here. */}
