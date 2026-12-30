@@ -14,8 +14,14 @@ import {
   resetPartnerPrefs,
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
+import { facetOptions, usePartnerBooks } from "@/components/usePartnerBooks";
 import { useUiLang } from "@/lib/i18n/UiLang";
-import type { AgePref } from "@/lib/partner-ranking";
+import { fill } from "@/lib/i18n/dict";
+import type {
+  AgePref,
+  LanguagePref,
+  SortPref,
+} from "@/lib/partner-ranking";
 import { parseAutoAdvance } from "@/lib/playback";
 import { LANGS, LANG_LABELS, type Lang } from "@/lib/types";
 
@@ -118,6 +124,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const { uiLang, setUiLang, t } = useUiLang();
   const [autoAdvance, setAutoAdvance] = useAutoAdvance();
   const [partnerProfile, setPartnerProfile] = usePartnerProfile();
+  const partnerBooks = usePartnerBooks(open);
+  const categoryOptions = facetOptions(partnerBooks, "categories");
+  const themeOptions = facetOptions(partnerBooks, "themes");
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -129,6 +138,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const chipClass = (active: boolean) =>
+    `rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition ${
+      active
+        ? "bg-amber-500 text-white ring-amber-500"
+        : "bg-white text-amber-900 ring-amber-200 hover:bg-amber-100"
+    }`;
 
   const value: SettingsValue = {
     open,
@@ -226,21 +242,155 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                     <option value="adult">{t.partnerAdult}</option>
                   </select>
                 </label>
+                <div className="space-y-2">
+                  <p className="text-base font-semibold text-stone-700">
+                    {t.partnerCategoriesQ}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {categoryOptions.map((cat) => {
+                      const active = partnerProfile.categories.includes(cat);
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() =>
+                            setPartnerProfile({
+                              ...partnerProfile,
+                              categories: active
+                                ? partnerProfile.categories.filter((x) => x !== cat)
+                                : [...partnerProfile.categories, cat],
+                            })
+                          }
+                          className={chipClass(active)}
+                        >
+                          {t.partnerCats[cat] ?? cat}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-base font-semibold text-stone-700">
+                    {t.partnerThemesQ}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {themeOptions.map((theme) => {
+                      const active = partnerProfile.themes.includes(theme);
+                      return (
+                        <button
+                          key={theme}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() =>
+                            setPartnerProfile({
+                              ...partnerProfile,
+                              themes: active
+                                ? partnerProfile.themes.filter((x) => x !== theme)
+                                : [...partnerProfile.themes, theme],
+                            })
+                          }
+                          className={chipClass(active)}
+                        >
+                          {t.partnerCats[theme] ?? theme}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-base font-semibold text-stone-700">
+                    {t.partnerTimeQ}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[2, 5, 10].map((minutes) => (
+                      <button
+                        key={minutes}
+                        type="button"
+                        aria-pressed={partnerProfile.maxMinutes === minutes}
+                        onClick={() =>
+                          setPartnerProfile({ ...partnerProfile, maxMinutes: minutes })
+                        }
+                        className={chipClass(partnerProfile.maxMinutes === minutes)}
+                      >
+                        {fill(t.upToMinutes, { minutes })}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      aria-pressed={!partnerProfile.maxMinutes}
+                      onClick={() =>
+                        setPartnerProfile({ ...partnerProfile, maxMinutes: undefined })
+                      }
+                      className={chipClass(!partnerProfile.maxMinutes)}
+                    >
+                      {t.anyTime}
+                    </button>
+                  </div>
+                </div>
                 <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
-                  <span>{t.partnerBedtime}</span>
-                  <input
-                    type="checkbox"
-                    role="switch"
-                    checked={partnerProfile.bedtime}
+                  <span>{t.partnerLanguageQ}</span>
+                  <select
+                    aria-label={t.partnerLanguageQ}
+                    value={partnerProfile.language}
                     onChange={(event) =>
                       setPartnerProfile({
                         ...partnerProfile,
-                        bedtime: event.target.checked,
+                        language: event.target.value as LanguagePref,
                       })
                     }
-                    className="h-6 w-6 shrink-0 accent-amber-500"
-                  />
+                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                  >
+                    <option value="any">{t.partnerLangAny}</option>
+                    <option value="ar">{t.partnerLangAr}</option>
+                    <option value="en">{t.partnerLangEn}</option>
+                  </select>
                 </label>
+                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
+                  <span>{t.partnerSortQ}</span>
+                  <select
+                    aria-label={t.partnerSortQ}
+                    value={partnerProfile.sort}
+                    onChange={(event) =>
+                      setPartnerProfile({
+                        ...partnerProfile,
+                        sort: event.target.value as SortPref,
+                      })
+                    }
+                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                  >
+                    <option value="new">{t.partnerSortNew}</option>
+                    <option value="popular">{t.partnerSortPopular}</option>
+                    <option value="title">{t.partnerSortTitle}</option>
+                  </select>
+                </label>
+                {(
+                  [
+                    ["bedtime", t.partnerBedtime],
+                    ["onlyAudio", t.partnerOnlyAudio],
+                    ["onlyNew", t.partnerOnlyNew],
+                    ["hideRead", t.partnerHideRead],
+                  ] as const
+                ).map(([key, label]) => (
+                  <label
+                    key={key}
+                    className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700"
+                  >
+                    <span>{label}</span>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      checked={partnerProfile[key]}
+                      onChange={(event) =>
+                        setPartnerProfile({
+                          ...partnerProfile,
+                          [key]: event.target.checked,
+                        })
+                      }
+                      className="h-6 w-6 shrink-0 accent-amber-500"
+                    />
+                  </label>
+                ))}
                 <button
                   type="button"
                   onClick={resetPartnerPrefs}

@@ -113,6 +113,22 @@ export interface Dict {
   partnerLoadError: string;
   partnerDiscussion: string;
   partnerCredits: string;
+  partnerCategoriesQ: string;
+  partnerThemesQ: string;
+  partnerOnlyAudio: string;
+  partnerOnlyNew: string;
+  partnerHideRead: string;
+  partnerLanguageQ: string;
+  partnerLangAny: string;
+  partnerLangAr: string;
+  partnerLangEn: string;
+  partnerSortQ: string;
+  partnerSortNew: string;
+  partnerSortPopular: string;
+  partnerSortTitle: string;
+  partnerNoResults: string;
+  searchPlaceholder: string;
+  searchNoResults: string;
   reasonNew: string;
   reasonAge: string;
   partnerCats: Record<string, string>;
@@ -241,7 +257,22 @@ const he: Dict = {
     "לא הצלחנו לטעון את הסיפור מהמקור כרגע. אפשר לקרוא אותו באתר המקורי:",
   partnerDiscussion: "שאלות לשיחה",
   partnerCredits: "קרדיטים",
-  reasonNew: "✨ חדש",
+  partnerCategoriesQ: "קטגוריות",
+  partnerThemesQ: "ערכים ונושאים",
+  partnerOnlyAudio: "🎧 רק עם הקראה",
+  partnerOnlyNew: "✨ רק חדשים",
+  partnerHideRead: "הסתר סיפורים שכבר קראתי",
+  partnerLanguageQ: "גרסת שפה נוספת",
+  partnerLangAny: "לא משנה",
+  partnerLangAr: "יש גם בערבית",
+  partnerLangEn: "יש גם באנגלית",
+  partnerSortQ: "מיון",
+  partnerSortNew: "הכי חדש",
+  partnerSortPopular: "הכי נקרא",
+  partnerSortTitle: "לפי שם",
+  partnerNoResults: "אין סיפורים שמתאימים לפילטרים — נסו לרכך אותם בהגדרות ⚙️",
+  searchPlaceholder: "🔎 חיפוש סיפור…",
+  searchNoResults: "לא נמצא סיפור כזה",  reasonNew: "✨ חדש",
   reasonAge: "מתאים לגיל {age}",
   partnerCats: {
     animals: "🐰 חיות", bedtime: "🌙 לפני שינה", humor: "😄 מצחיק",
@@ -249,6 +280,10 @@ const he: Dict = {
     values: "💛 ערכים", fables: "🦊 משלים", fantasy: "✨ פנטזיה",
     educational: "🎓 למידה", judaism: "🕯️ יהדות", family: "👨‍👩‍👧 משפחה",
     courage: "🦁 אומץ", kindness: "💗 טוב לב", patience: "🐢 סבלנות",
+    "home-education": "🏠 חינוך ביתי", parasha: "📜 פרשת השבוע", transitions: "🌱 מעברים",
+    overcoming: "💪 התגברות", sharing: "🤲 שיתוף", gratitude: "🙏 הכרת תודה",
+    perseverance: "🐜 התמדה", imagination: "💭 דמיון", honesty: "🪞 כנות",
+    empathy: "🫂 אמפתיה", responsibility: "🎒 אחריות", curiosity: "🔍 סקרנות",
   },
   terms: {
     שינה: "שינה",
@@ -400,7 +435,22 @@ const en: Dict = {
     "We could not load this story from the source right now. You can read it on the original site:",
   partnerDiscussion: "Discussion questions",
   partnerCredits: "Credits",
-  reasonNew: "✨ New",
+  partnerCategoriesQ: "Categories",
+  partnerThemesQ: "Values & themes",
+  partnerOnlyAudio: "🎧 Only with narration",
+  partnerOnlyNew: "✨ Only new",
+  partnerHideRead: "Hide stories I already read",
+  partnerLanguageQ: "Extra language version",
+  partnerLangAny: "Any",
+  partnerLangAr: "Also in Arabic",
+  partnerLangEn: "Also in English",
+  partnerSortQ: "Sort by",
+  partnerSortNew: "Newest",
+  partnerSortPopular: "Most read",
+  partnerSortTitle: "Title",
+  partnerNoResults: "No stories match the filters — try relaxing them in Settings ⚙️",
+  searchPlaceholder: "🔎 Search a story…",
+  searchNoResults: "No such story found",  reasonNew: "✨ New",
   reasonAge: "Fits age {age}",
   partnerCats: {
     animals: "🐰 Animals", bedtime: "🌙 Bedtime", humor: "😄 Funny",
@@ -408,6 +458,10 @@ const en: Dict = {
     values: "💛 Values", fables: "🦊 Fables", fantasy: "✨ Fantasy",
     educational: "🎓 Learning", judaism: "🕯️ Judaism", family: "👨‍👩‍👧 Family",
     courage: "🦁 Courage", kindness: "💗 Kindness", patience: "🐢 Patience",
+    "home-education": "🏠 Home & routine", parasha: "📜 Weekly portion", transitions: "🌱 Transitions",
+    overcoming: "💪 Overcoming", sharing: "🤲 Sharing", gratitude: "🙏 Gratitude",
+    perseverance: "🐜 Perseverance", imagination: "💭 Imagination", honesty: "🪞 Honesty",
+    empathy: "🫂 Empathy", responsibility: "🎒 Responsibility", curiosity: "🔍 Curiosity",
   },
   terms: {
     שינה: "Sleep",
@@ -559,7 +613,22 @@ const es: Dict = {
     "No pudimos cargar este cuento desde la fuente ahora. Puedes leerlo en el sitio original:",
   partnerDiscussion: "Preguntas para conversar",
   partnerCredits: "Créditos",
-  reasonNew: "✨ Nuevo",
+  partnerCategoriesQ: "Categorías",
+  partnerThemesQ: "Valores y temas",
+  partnerOnlyAudio: "🎧 Solo con narración",
+  partnerOnlyNew: "✨ Solo nuevos",
+  partnerHideRead: "Ocultar cuentos ya leídos",
+  partnerLanguageQ: "Versión en otro idioma",
+  partnerLangAny: "Cualquiera",
+  partnerLangAr: "También en árabe",
+  partnerLangEn: "También en inglés",
+  partnerSortQ: "Ordenar por",
+  partnerSortNew: "Más nuevos",
+  partnerSortPopular: "Más leídos",
+  partnerSortTitle: "Título",
+  partnerNoResults: "Ningún cuento coincide con los filtros: prueba a relajarlos en Ajustes ⚙️",
+  searchPlaceholder: "🔎 Buscar un cuento…",
+  searchNoResults: "No se encontró ese cuento",  reasonNew: "✨ Nuevo",
   reasonAge: "Para {age} años",
   partnerCats: {
     animals: "🐰 Animales", bedtime: "🌙 Antes de dormir", humor: "😄 Divertido",
@@ -567,6 +636,10 @@ const es: Dict = {
     values: "💛 Valores", fables: "🦊 Fábulas", fantasy: "✨ Fantasía",
     educational: "🎓 Aprendizaje", judaism: "🕯️ Judaísmo", family: "👨‍👩‍👧 Familia",
     courage: "🦁 Valentía", kindness: "💗 Bondad", patience: "🐢 Paciencia",
+    "home-education": "🏠 Hogar y rutina", parasha: "📜 Porción semanal", transitions: "🌱 Transiciones",
+    overcoming: "💪 Superación", sharing: "🤲 Compartir", gratitude: "🙏 Gratitud",
+    perseverance: "🐜 Perseverancia", imagination: "💭 Imaginación", honesty: "🪞 Honestidad",
+    empathy: "🫂 Empatía", responsibility: "🎒 Responsabilidad", curiosity: "🔍 Curiosidad",
   },
   terms: {
     שינה: "Sueño",
@@ -718,6 +791,22 @@ const fr: Dict = {
     "Impossible de charger cette histoire depuis la source pour le moment. Vous pouvez la lire sur le site d'origine :",
   partnerDiscussion: "Questions pour discuter",
   partnerCredits: "Crédits",
+  partnerCategoriesQ: "Catégories",
+  partnerThemesQ: "Valeurs et thèmes",
+  partnerOnlyAudio: "🎧 Avec narration seulement",
+  partnerOnlyNew: "✨ Nouveautés seulement",
+  partnerHideRead: "Masquer les histoires déjà lues",
+  partnerLanguageQ: "Version dans une autre langue",
+  partnerLangAny: "Peu importe",
+  partnerLangAr: "Aussi en arabe",
+  partnerLangEn: "Aussi en anglais",
+  partnerSortQ: "Trier par",
+  partnerSortNew: "Plus récentes",
+  partnerSortPopular: "Plus lues",
+  partnerSortTitle: "Titre",
+  partnerNoResults: "Aucune histoire ne correspond aux filtres — essayez de les assouplir dans les Réglages ⚙️",
+  searchPlaceholder: "🔎 Rechercher une histoire…",
+  searchNoResults: "Histoire introuvable",
   reasonNew: "✨ Nouveau",
   reasonAge: "Pour les {age} ans",
   partnerCats: {
@@ -726,6 +815,10 @@ const fr: Dict = {
     values: "💛 Valeurs", fables: "🦊 Fables", fantasy: "✨ Fantaisie",
     educational: "🎓 Apprentissage", judaism: "🕯️ Judaïsme", family: "👨‍👩‍👧 Famille",
     courage: "🦁 Courage", kindness: "💗 Gentillesse", patience: "🐢 Patience",
+    "home-education": "🏠 Maison et routine", parasha: "📜 Paracha", transitions: "🌱 Transitions",
+    overcoming: "💪 Dépassement", sharing: "🤲 Partage", gratitude: "🙏 Gratitude",
+    perseverance: "🐜 Persévérance", imagination: "💭 Imagination", honesty: "🪞 Honnêteté",
+    empathy: "🫂 Empathie", responsibility: "🎒 Responsabilité", curiosity: "🔍 Curiosité",
   },
   terms: {
     שינה: "Sommeil",

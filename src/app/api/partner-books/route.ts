@@ -33,6 +33,22 @@ interface ApiBook {
   coverImage?: unknown;
   viewCount?: unknown;
   hasAudio?: unknown;
+  language?: unknown;
+  tags?: unknown;
+  translation?: unknown;
+  extraTranslations?: unknown;
+}
+
+function translationLanguages(raw: ApiBook): string[] {
+  const langs: string[] = [];
+  const one = raw.translation as { language?: unknown } | undefined;
+  if (one && typeof one.language === "string") langs.push(one.language);
+  if (Array.isArray(raw.extraTranslations)) {
+    for (const t of raw.extraTranslations as { language?: unknown }[]) {
+      if (t && typeof t.language === "string") langs.push(t.language);
+    }
+  }
+  return [...new Set(langs)];
 }
 
 function str(value: unknown): string | undefined {
@@ -68,6 +84,9 @@ function toPartnerBook(raw: ApiBook, isNew: boolean): PartnerBook | null {
     coverUrl: partnerMediaUrl(raw.coverImage),
     viewCount: typeof raw.viewCount === "number" ? raw.viewCount : undefined,
     hasAudio: raw.hasAudio === true,
+    language: str(raw.language),
+    translationLanguages: translationLanguages(raw),
+    tags: strList(raw.tags),
   };
 }
 

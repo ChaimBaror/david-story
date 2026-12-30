@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   ageFit,
   applyFeedback,
+  filterPartnerBooks,
+  searchPartnerBooks,
   DEFAULT_PROFILE,
   EMPTY_FEEDBACK,
   rankPartnerBooks,
@@ -172,5 +174,57 @@ describe("feedback", () => {
     const rails = rankPartnerBooks([a, b], profile, feedback, NOW);
     expect(rails.newestForYou[0].book.slug).toBe("unread");
     expect(rails.allNewest).toHaveLength(2);
+  });
+});
+
+describe("expanded filters", () => {
+  const books = [
+    book({ slug: "a", categories: ["animals"], themes: ["kindness"], hasAudio: true, isNew: true, translationLanguages: ["ar"], viewCount: 5 }),
+    book({ slug: "b", categories: ["humor"], themes: ["courage"], hasAudio: false, isNew: false, viewCount: 50 }),
+    book({ slug: "c", categories: ["animals", "nature"], hasAudio: true, isNew: false, translationLanguages: ["en"], viewCount: 20 }),
+  ];
+
+  it("categories are a hard any-match filter", () => {
+    const out = filterPartnerBooks(books, { ...profile, categories: ["animals"] }, EMPTY_FEEDBACK);
+    expect(out.map((b) => b.slug)).toEqual(["a", "c"]);
+  });
+
+  it("onlyAudio / onlyNew / language / hideRead exclude outright", () => {
+    expect(filterPartnerBooks(books, { ...profile, onlyAudio: true }, EMPTY_FEEDBACK).map((b) => b.slug)).toEqual(["a", "c"]);
+    expect(filterPartnerBooks(books, { ...profile, onlyNew: true }, EMPTY_FEEDBACK).map((b) => b.slug)).toEqual(["a"]);
+    expect(filterPartnerBooks(books, { ...profile, language: "ar" }, EMPTY_FEEDBACK).map((b) => b.slug)).toEqual(["a"]);
+    const fb = applyFeedback(EMPTY_FEEDBACK, books[0], "read");
+    expect(filterPartnerBooks(books, { ...profile, hideRead: true }, fb).map((b) => b.slug)).toEqual(["b", "c"]);
+  });
+
+  it("themes are a soft boost, not exclusion", () => {
+    const rails = rankPartnerBooks(books, { ...profile, themes: ["kindness"] }, EMPTY_FEEDBACK, NOW);
+    expect(rails.allNewest).toHaveLength(3);
+    expect(rails.recommended.concat(rails.newestForYou).map((r) => r.book.slug)).toContain("a");
+  });
+
+  it("sort preference orders the newest rail", () => {
+    const popular = rankPartnerBooks(books, { ...profile, sort: "popular" }, EMPTY_FEEDBACK, NOW);
+    expect(popular.newestForYou[0].book.slug).toBe("b");
+    const byTitle = rankPartnerBooks(
+      [book({ slug: "z", title: "זברה" }), book({ slug: "a2", title: "אריה" })],
+      { ...profile, sort: "title" },
+      EMPTY_FEEDBACK,
+      NOW,
+    );
+    expect(byTitle.newestForYou[0].book.title).toBe("אריה");
+  });
+});
+
+describe("search", () => {
+  it("matches title without nikud, author and tags; needs 2+ chars", () => {
+    const books = [
+      book({ slug: "x", title: "הַכּוֹכָב הַקָּטָן", author: "דב בר", tags: ["לילה"] }),
+      book({ slug: "y", title: "השבלול", author: "אחר" }),
+    ];
+    expect(searchPartnerBooks(books, "הכוכב").map((b) => b.slug)).toEqual(["x"]);
+    expect(searchPartnerBooks(books, "דב").map((b) => b.slug)).toEqual(["x"]);
+    expect(searchPartnerBooks(books, "לילה").map((b) => b.slug)).toEqual(["x"]);
+    expect(searchPartnerBooks(books, "ה")).toEqual([]);
   });
 });

@@ -25,25 +25,54 @@ export interface PartnerBook {
   coverUrl?: string;
   viewCount?: number;
   hasAudio?: boolean;
+  /** Book language at the source, e.g. "he". */
+  language?: string;
+  /** Languages with a translation version at the source, e.g. ["ar"]. */
+  translationLanguages?: string[];
+  /** Hebrew tags from the source, used for search. */
+  tags?: string[];
 }
 
 export type AgePref = "0-2" | "3-5" | "6-10" | "adult";
+export type SortPref = "new" | "popular" | "title";
+export type LanguagePref = "any" | "ar" | "en";
 
 export interface PreferenceProfile {
   age?: AgePref;
-  /** Category/theme slugs the reader likes, e.g. "animals", "bedtime". */
+  /** Legacy liked category/theme slugs (soft boost), e.g. "animals". */
   topics: string[];
+  /** Category slugs; when non-empty a hard filter (any match). */
+  categories: string[];
+  /** Theme/value slugs (soft boost). */
+  themes: string[];
   /** Preferred maximum reading time in minutes. */
   maxMinutes?: number;
   /** Calm bedtime mode: boosts bedtime/short, dampens humor/adventure. */
   bedtime: boolean;
+  /** Hard filter: only books with narration at the source. */
+  onlyAudio: boolean;
+  /** Hard filter: only books marked new at the source (14 days). */
+  onlyNew: boolean;
+  /** Hard filter: hide books already opened. */
+  hideRead: boolean;
+  /** Hard filter: translation version available in this language. */
+  language: LanguagePref;
+  /** Ordering of the newest rail. */
+  sort: SortPref;
 }
 
 export const DEFAULT_PROFILE: PreferenceProfile = {
   age: "3-5",
   topics: [],
+  categories: [],
+  themes: [],
   maxMinutes: 5,
   bedtime: false,
+  onlyAudio: false,
+  onlyNew: false,
+  hideRead: false,
+  language: "any",
+  sort: "new",
 };
 
 export interface Feedback {
@@ -127,8 +156,9 @@ export function ageFit(
 function topicFit(book: PartnerBook, profile: PreferenceProfile, feedback: Feedback): number {
   const bookTopics = new Set([...book.categories, ...book.themes]);
   let fit = 1;
-  if (profile.topics.length > 0) {
-    const hits = profile.topics.filter((t) => bookTopics.has(t)).length;
+  const liked = [...profile.topics, ...(profile.themes ?? [])];
+  if (liked.length > 0) {
+    const hits = liked.filter((t) => bookTopics.has(t)).length;
     fit = hits > 0 ? 1 + 0.6 * Math.min(hits, 2) : 0.65;
   }
   let learned = 0;
@@ -176,7 +206,9 @@ export function scoreBook(
   const reasons: Reason[] = [];
   if (book.isNew || recency > 0.85) reasons.push({ kind: "new" });
   const bookTopics = new Set([...book.categories, ...book.themes]);
-  const likedTopic = profile.topics.find((t) => bookTopics.has(t));
+  const likedTopic = [...profile.topics, ...(profile.themes ?? [])].find((t) =>
+    bookTopics.has(t),
+  );
   if (likedTopic) reasons.push({ kind: "topic", topic: likedTopic });
   if (profile.bedtime && bookTopics.has("bedtime")) reasons.push({ kind: "bedtime" });
   if (profile.age && age.fit >= 1) reasons.push({ kind: "age", age: profile.age });
@@ -217,6 +249,60 @@ export interface PartnerRails {
   allNewest: RankedBook[];
 }
 
+/**
+ * Hard filters from the expanded settings. Age stays a ranking gate
+ * (see ageFit); categories/audio/new/language/hide-read exclude outright.
+ */
+export function filterPartnerBooks(
+  books: PartnerBook[],
+  profile: PreferenceProfile,
+  feedback: Feedback,
+): PartnerBook[] {
+  return books.filter((b) => {
+    if (feedback.notInterested.includes(b.slug)) return false;
+    if (profile.hideRead && feedback.read.includes(b.slug)) return false;
+    if (profile.onlyAudio && !b.hasAudio) return false;
+    if (profile.onlyNew && !b.isNew) return false;
+    if (
+      profile.language &&
+      profile.language !== "any" &&
+      !(b.translationLanguages ?? []).includes(profile.language) &&
+      b.language !== profile.language
+    ) {
+      return false;
+    }
+    if (
+      profile.categories?.length > 0 &&
+      !profile.categories.some((c) => b.categories.includes(c))
+    ) {
+      return false;
+    }
+    return true;
+  });
+}
+
+/** Strip Hebrew nikud + lowercase, for forgiving title search. */
+export function normalizeSearch(text: string): string {
+  return text.replace(/[֑-ׇ]/g, "").toLowerCase().trim();
+}
+
+/** Search partner books by title, author or Hebrew tag. */
+export function searchPartnerBooks(
+  books: PartnerBook[],
+  query: string,
+  limit = 8,
+): PartnerBook[] {
+  const q = normalizeSearch(query);
+  if (q.length < 2) return [];
+  return books
+    .filter((b) =>
+      [b.title, b.author ?? "", ...(b.tags ?? [])].some((field) =>
+        normalizeSearch(field).includes(q),
+      ),
+    )
+    .slice(0, limit);
+}
+
 export function rankPartnerBooks(
   books: PartnerBook[],
   profile: PreferenceProfile,
@@ -224,15 +310,22 @@ export function rankPartnerBooks(
   now: number = Date.now(),
   railSize = 8,
 ): PartnerRails {
-  const visible = books.filter((b) => !feedback.notInterested.includes(b.slug));
+  const visible = filterPartnerBooks(books, profile, feedback);
   const scored = visible.map((b) => scoreBook(b, profile, feedback, now));
   const inGate = scored.filter((r) => !ageFit(r.book, profile.age).hard);
 
-  const byNewest = [...inGate].sort(
-    (a, b) =>
+  const byNewest = [...inGate].sort((a, b) => {
+    if (profile.sort === "popular") {
+      return (b.book.viewCount ?? 0) - (a.book.viewCount ?? 0);
+    }
+    if (profile.sort === "title") {
+      return a.book.title.localeCompare(b.book.title, "he");
+    }
+    return (
       b.recency * Math.sqrt(b.match) * b.novelty -
-      a.recency * Math.sqrt(a.match) * a.novelty,
-  );
+      a.recency * Math.sqrt(a.match) * a.novelty
+    );
+  });
   const newestForYou = diversify(byNewest, railSize);
 
   const newestSlugs = new Set(newestForYou.map((r) => r.book.slug));
