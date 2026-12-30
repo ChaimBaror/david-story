@@ -3,20 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useReadStatus } from "@/components/useReadStatus";
+import { fill, term } from "@/lib/i18n/dict";
+import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
-import {
-  AGE_GROUP_LABELS,
-  SPEECH_LANG,
-  isRtl,
-  type Lang,
-  type Story,
-} from "@/lib/types";
-
-const AUDIENCE_LABELS: Record<Story["audience"], string> = {
-  kids: "ילדים",
-  adults: "מבוגרים",
-  both: "ילדים ומבוגרים",
-};
+import { SPEECH_LANG, isRtl, type Lang, type Story } from "@/lib/types";
 
 interface StoryCardProps {
   story: Story;
@@ -26,6 +16,7 @@ interface StoryCardProps {
 
 export function StoryCard({ story, native, target }: StoryCardProps) {
   const isRead = useReadStatus(story.slug);
+  const { t } = useUiLang();
   return (
     <Link
       href={`/story/${story.slug}?${langQuery(native, target)}`}
@@ -34,7 +25,7 @@ export function StoryCard({ story, native, target }: StoryCardProps) {
       {story.coverImage && (
         <Image
           src={story.coverImage}
-          alt={`כריכת הספר ${story.titles.he}`}
+          alt={fill(t.coverAlt, { title: story.titles[target] })}
           width={600}
           height={800}
           sizes="112px"
@@ -52,7 +43,7 @@ export function StoryCard({ story, native, target }: StoryCardProps) {
         </h3>
         {isRead && (
           <span className="shrink-0 rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">
-            ✓ נקרא
+            {t.readBadge}
           </span>
         )}
       </div>
@@ -67,29 +58,31 @@ export function StoryCard({ story, native, target }: StoryCardProps) {
       )}
       <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium">
         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900">
-          רמה {story.level}
+          {fill(t.levelBadge, { level: story.level })}
         </span>
         <span className="rounded-full bg-orange-100 px-2 py-0.5 text-orange-900">
-          {AUDIENCE_LABELS[story.audience]}
+          {t.audienceLabels[story.audience]}
         </span>
         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
-          {AGE_GROUP_LABELS[story.ageGroup].split("·")[0].trim()}
+          {t.ageGroups[story.ageGroup].split("·")[0].trim()}
         </span>
         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">
-          ⏱ {story.minutes} דקות
+          {fill(t.minutes, { minutes: story.minutes })}
         </span>
         {story.topics.map((topic) => (
           <span
             key={topic}
             className="rounded-full bg-sky-50 px-2 py-0.5 text-sky-800"
           >
-            {topic}
+            {term(t, topic)}
           </span>
         ))}
       </div>
       {story.values.length > 0 && (
         <p className="mt-3 text-sm text-stone-500">
-          💬 לדבר אחרי הסיפור: {story.values.join(" · ")}
+          {fill(t.talkAfter, {
+            values: story.values.map((v) => term(t, v)).join(" · "),
+          })}
         </p>
       )}
       </div>

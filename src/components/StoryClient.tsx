@@ -1,0 +1,87 @@
+"use client";
+
+import Link from "next/link";
+import { Reader } from "@/components/reader/Reader";
+import { fill, term } from "@/lib/i18n/dict";
+import { useUiLang } from "@/lib/i18n/UiLang";
+import { langQuery } from "@/lib/lang-params";
+import {
+  LANG_LABELS,
+  SPEECH_LANG,
+  isRtl,
+  type Lang,
+  type Story,
+} from "@/lib/types";
+
+interface StoryClientProps {
+  story: Story;
+  native: Lang;
+  target: Lang;
+}
+
+export function StoryClient({ story, native, target }: StoryClientProps) {
+  const { uiLang, t } = useUiLang();
+  const { credits } = story;
+  const backArrow = isRtl(uiLang) ? "→" : "←";
+
+  return (
+    <div className="space-y-8">
+      <Link
+        href={`/?${langQuery(native, target)}`}
+        className="text-sm font-medium text-amber-700 hover:underline"
+      >
+        {backArrow} {t.backToLibrary}
+      </Link>
+
+      <header className="space-y-2">
+        <h1
+          dir={isRtl(target) ? "rtl" : "ltr"}
+          lang={SPEECH_LANG[target]}
+          className="text-4xl font-extrabold text-stone-800"
+        >
+          {story.titles[target]}
+        </h1>
+        {native !== target && (
+          <p
+            dir={isRtl(native) ? "rtl" : "ltr"}
+            lang={SPEECH_LANG[native]}
+            className="text-lg text-stone-500"
+          >
+            {story.titles[native]}
+          </p>
+        )}
+        <p className="text-sm text-stone-500">
+          {fill(t.learningMeta, {
+            language: LANG_LABELS[target],
+            level: story.level,
+            age: t.ageGroups[story.ageGroup],
+            minutes: story.minutes,
+          })}
+          {story.values.length > 0 &&
+            ` · 💬 ${story.values.map((v) => term(t, v)).join(" · ")}`}
+        </p>
+        <p className="text-sm text-stone-500">{t.switchHint}</p>
+      </header>
+
+      <Reader story={story} native={native} target={target} />
+
+      {(credits.author || credits.source) && (
+        <footer className="rounded-2xl bg-white p-4 text-sm text-stone-500 ring-1 ring-amber-100">
+          {credits.author && (
+            <p>{fill(t.creditsAuthor, { name: credits.author })}</p>
+          )}
+          {credits.illustrator && (
+            <p>{fill(t.creditsIllustrator, { name: credits.illustrator })}</p>
+          )}
+          {credits.translator && (
+            <p>{fill(t.creditsTranslator, { name: credits.translator })}</p>
+          )}
+          {credits.source && (
+            <p>{fill(t.creditsSource, { name: credits.source })}</p>
+          )}
+          {credits.license && <p>{credits.license}</p>}
+        </footer>
+      )}
+    </div>
+  );
+}

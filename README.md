@@ -42,13 +42,14 @@ CI (GitHub Actions) מריץ install, typecheck, lint, test ו־build בכל pus
 - `src/lib/repo/` — גבול האחסון: ממשק `StoryRepository` ומימוש מקומי,
   כדי שאפשר יהיה להחליף ל־Supabase בלי לשנות את הממשק.
 - `src/components/reader/` — נגן הקריאה.
+- `src/lib/i18n/` — מילון ממשק טיפוסי בארבע שפות; שפת הממשק נפרדת
+  משפת הסיפור, נשמרת ב־localStorage, וקובעת RTL/LTR.
 - `src/app/` — `/` ספרייה, `/story/[slug]` קורא. בחירת שפות עוברת
   ב־query params (`?native=he&target=en`).
 
 ## צעדים הבאים
 
 - חשבונות וסנכרון התקדמות (Supabase), אוצר מילים אישי ותרגול SRS.
-- ממשק מלא בארבע השפות (כרגע הממשק בעברית).
 - עוד סיפורים בכל רמה, הקראה איכותית עם תזמון מילים, איורים.
 
 ## רישיון

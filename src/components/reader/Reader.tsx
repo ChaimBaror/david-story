@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
+import { fill } from "@/lib/i18n/dict";
+import { useUiLang } from "@/lib/i18n/UiLang";
 import {
   LANG_LABELS,
   SPEECH_LANG,
@@ -29,6 +31,7 @@ export function Reader({ story, target }: ReaderProps) {
   const [speaking, setSpeaking] = useState(false);
   const touchX = useRef<number | null>(null);
   const isRead = useReadStatus(story.slug);
+  const { uiLang, t } = useUiLang();
 
   const isPictureBook = story.pages.length > 0;
   const page: Page | undefined =
@@ -61,7 +64,7 @@ export function Reader({ story, target }: ReaderProps) {
   const languageSwitcher = (
     <div
       role="group"
-      aria-label="שפת הסיפור"
+      aria-label={t.storyLanguage}
       className="flex flex-wrap justify-center gap-2"
     >
       {SWITCHER_LANGS.map((option) => (
@@ -83,8 +86,8 @@ export function Reader({ story, target }: ReaderProps) {
   );
 
   const questions = story.questions.length > 0 && (
-    <section aria-label="שאלות הבנה" className="space-y-4">
-      <h2 className="text-2xl font-bold text-stone-800">שאלות הבנה</h2>
+    <section aria-label={t.questions} className="space-y-4">
+      <h2 className="text-2xl font-bold text-stone-800">{t.questions}</h2>
       {story.questions.map((question) => {
         const chosen = answers[question.id];
         return (
@@ -130,9 +133,7 @@ export function Reader({ story, target }: ReaderProps) {
             </div>
             {chosen !== undefined && (
               <p className="mt-2 text-sm font-medium">
-                {chosen === question.correctIndex
-                  ? "✅ נכון!"
-                  : "❌ לא בדיוק — התשובה הנכונה מסומנת בירוק."}
+                {chosen === question.correctIndex ? t.correct : t.notQuite}
               </p>
             )}
           </div>
@@ -140,8 +141,10 @@ export function Reader({ story, target }: ReaderProps) {
       })}
       {answeredCount === story.questions.length && (
         <p className="text-base font-semibold text-stone-700">
-          סיימת: {correctCount} מתוך {story.questions.length} תשובות נכונות
-          🎉
+          {fill(t.finishedScore, {
+            correct: correctCount,
+            total: story.questions.length,
+          })}
         </p>
       )}
     </section>
@@ -157,7 +160,7 @@ export function Reader({ story, target }: ReaderProps) {
           : "bg-amber-500 text-white hover:bg-amber-600"
       }`}
     >
-      {isRead ? "✓ נקרא — לחץ לביטול" : "סמן כנקרא"}
+      {isRead ? t.readUndo : t.markRead}
     </button>
   );
 
@@ -167,7 +170,7 @@ export function Reader({ story, target }: ReaderProps) {
     return (
       <div className="space-y-10">
         {languageSwitcher}
-        <section aria-label="הסיפור" className="space-y-4">
+        <section aria-label={t.storyAria} className="space-y-4">
           {story.sentences.map((sentence) => (
             <div
               key={sentence.id}
@@ -177,10 +180,10 @@ export function Reader({ story, target }: ReaderProps) {
                 <button
                   type="button"
                   onClick={() => speak(sentence.text[lang])}
-                  aria-label="השמע את המשפט"
+                  aria-label={t.listenSentence}
                   className="mt-1 shrink-0 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 transition hover:bg-amber-200"
                 >
-                  🔊 האזנה
+                  {t.listen}
                 </button>
                 <p
                   dir={isRtl(lang) ? "rtl" : "ltr"}
@@ -213,7 +216,7 @@ export function Reader({ story, target }: ReaderProps) {
       {languageSwitcher}
 
       <section
-        aria-label="ספר תמונות"
+        aria-label={t.pictureBookAria}
         className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-amber-100"
         onTouchStart={(event) => {
           touchX.current = event.touches[0].clientX;
@@ -234,8 +237,11 @@ export function Reader({ story, target }: ReaderProps) {
             src={page?.image ?? story.coverImage ?? ""}
             alt={
               page === undefined
-                ? `כריכת הספר ${story.titles.he}`
-                : `איור מעמוד ${pageIndex + 1} של ${story.titles.he}`
+                ? fill(t.coverAlt, { title: story.titles[lang] })
+                : fill(t.pageAlt, {
+                    page: pageIndex + 1,
+                    title: story.titles[lang],
+                  })
             }
             fill
             priority={pageIndex <= 0}
@@ -256,9 +262,11 @@ export function Reader({ story, target }: ReaderProps) {
               </h2>
               {story.credits.author && (
                 <p className="text-base text-stone-500">
-                  מאת {story.credits.author}
+                  {fill(t.byAuthor, { name: story.credits.author })}
                   {story.credits.illustrator &&
-                    ` · איורים: ${story.credits.illustrator}`}
+                    ` · ${fill(t.illustratorInline, {
+                      name: story.credits.illustrator,
+                    })}`}
                 </p>
               )}
             </div>
@@ -276,20 +284,20 @@ export function Reader({ story, target }: ReaderProps) {
               <button
                 type="button"
                 onClick={() => speak(page.text[lang])}
-                aria-label="השמע את העמוד"
+                aria-label={t.listenPage}
                 className={`rounded-full px-4 py-2 font-medium transition ${
                   speaking
                     ? "bg-amber-500 text-white"
                     : "bg-amber-100 text-amber-900 hover:bg-amber-200"
                 }`}
               >
-                🔊 האזנה
+                {t.listen}
               </button>
             </>
           )}
 
           <nav
-            aria-label="מעבר בין עמודים"
+            aria-label={t.pageNav}
             className="flex items-center justify-between gap-3 pt-2"
           >
             <button
@@ -298,12 +306,15 @@ export function Reader({ story, target }: ReaderProps) {
               disabled={pageIndex === -1}
               className="rounded-full bg-amber-100 px-5 py-2.5 font-semibold text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              → הקודם
+              {isRtl(uiLang) ? "→" : "←"} {t.prev}
             </button>
             <span className="text-sm font-medium text-stone-500" aria-live="polite">
               {page === undefined
-                ? "כריכה"
-                : `עמוד ${pageIndex + 1} מתוך ${story.pages.length}`}
+                ? t.cover
+                : fill(t.pageOf, {
+                    page: pageIndex + 1,
+                    total: story.pages.length,
+                  })}
             </span>
             <button
               type="button"
@@ -311,7 +322,8 @@ export function Reader({ story, target }: ReaderProps) {
               disabled={isLastPage}
               className="rounded-full bg-amber-500 px-5 py-2.5 font-semibold text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {page === undefined ? "התחל לקרוא" : "הבא"} ←
+              {page === undefined ? t.startReading : t.next}{" "}
+              {isRtl(uiLang) ? "←" : "→"}
             </button>
           </nav>
         </div>
