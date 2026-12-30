@@ -1,5 +1,6 @@
 "use client";
 
+import { BookSelect } from "@/components/reader/LanguageSelect";
 import { facetOptions, usePartnerBooks } from "@/components/usePartnerBooks";
 import { useHomePrefs } from "@/components/useHomePrefs";
 import {
@@ -75,22 +76,21 @@ export function FilterControls({ active }: { active: boolean }) {
         </h3>
         <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
           <span>{t.nativeLanguage}</span>
-          <select
+          <BookSelect
             aria-label={t.nativeLanguage}
             value={homePrefs.native}
             onChange={(event) =>
               setHomePrefs({ ...homePrefs, native: event.target.value as Lang })
             }
-            className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
           >
             {LANGS.map((lang) => (
               <option key={lang} value={lang}>{LANG_LABELS[lang]}</option>
             ))}
-          </select>
+          </BookSelect>
         </label>
         <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
           <span>{t.learning}</span>
-          <select
+          <BookSelect
             aria-label={t.learning}
             value={homePrefs.target}
             onChange={(event) => {
@@ -100,16 +100,15 @@ export function FilterControls({ active }: { active: boolean }) {
               // sheet and the reader never disagree.
               setStoryLang(next);
             }}
-            className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
           >
             {LANGS.map((lang) => (
               <option key={lang} value={lang}>{LANG_LABELS[lang]}</option>
             ))}
-          </select>
+          </BookSelect>
         </label>
         <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
           <span>{t.level}</span>
-          <select
+          <BookSelect
             aria-label={t.level}
             value={homePrefs.level ?? ""}
             onChange={(event) =>
@@ -118,17 +117,16 @@ export function FilterControls({ active }: { active: boolean }) {
                 level: event.target.value ? (event.target.value as Level) : undefined,
               })
             }
-            className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
           >
             <option value="">{t.allLevels}</option>
             {LEVELS.map((level) => (
               <option key={level} value={level}>{level}</option>
             ))}
-          </select>
+          </BookSelect>
         </label>
         <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
           <span>{t.audience}</span>
-          <select
+          <BookSelect
             aria-label={t.audience}
             value={homePrefs.audience ?? ""}
             onChange={(event) =>
@@ -139,26 +137,24 @@ export function FilterControls({ active }: { active: boolean }) {
                   : undefined,
               })
             }
-            className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
           >
             <option value="">{t.everyone}</option>
             <option value="kids">{t.audienceLabels.kids}</option>
             <option value="adults">{t.audienceLabels.adults}</option>
-          </select>
+          </BookSelect>
         </label>
         <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
           <span>{t.age}</span>
-          <select
+          <BookSelect
             aria-label={t.age}
             value={ageValue}
             onChange={(event) => setAge(event.target.value)}
-            className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
           >
             <option value="">{t.allAges}</option>
             {AGE_GROUPS.map((group) => (
               <option key={group} value={group}>{t.ageGroups[group]}</option>
             ))}
-          </select>
+          </BookSelect>
         </label>
         <div className="space-y-2">
           <p className="text-base font-semibold text-stone-700">{t.readingTime}</p>
@@ -294,7 +290,7 @@ export function FilterControls({ active }: { active: boolean }) {
         </div>
         <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
           <span>{t.partnerLanguageQ}</span>
-          <select
+          <BookSelect
             aria-label={t.partnerLanguageQ}
             value={partnerProfile.language}
             onChange={(event) =>
@@ -303,16 +299,15 @@ export function FilterControls({ active }: { active: boolean }) {
                 language: event.target.value as LanguagePref,
               })
             }
-            className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
           >
             <option value="any">{t.partnerLangAny}</option>
             <option value="ar">{t.partnerLangAr}</option>
             <option value="en">{t.partnerLangEn}</option>
-          </select>
+          </BookSelect>
         </label>
         <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
           <span>{t.partnerSortQ}</span>
-          <select
+          <BookSelect
             aria-label={t.partnerSortQ}
             value={partnerProfile.sort}
             onChange={(event) =>
@@ -321,12 +316,11 @@ export function FilterControls({ active }: { active: boolean }) {
                 sort: event.target.value as SortPref,
               })
             }
-            className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
           >
             <option value="new">{t.partnerSortNew}</option>
             <option value="popular">{t.partnerSortPopular}</option>
             <option value="title">{t.partnerSortTitle}</option>
-          </select>
+          </BookSelect>
         </label>
         {(
           [

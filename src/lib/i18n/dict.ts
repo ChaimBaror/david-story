@@ -74,6 +74,7 @@ export interface Dict {
   pageOf: string;
   pageNav: string;
   mixedMode: string;
+  mixedModeShort: string;
   mixedExit: string;
   mixedHint: string;
   iKnow: string;
@@ -254,6 +255,7 @@ const he: Dict = {
   pageOf: "עמוד {page} מתוך {total}",
   pageNav: "מעבר בין עמודים",
   mixedMode: "🌙 מצב מעורב: לומדים שפה בתוך הסיפור",
+  mixedModeShort: "🌙 מעורב",
   mixedExit: "חזרה לקריאה רגילה",
   mixedHint: "הסיפור בשפה שלך, והדמות מדברת בשפה שאתה לומד — קצת יותר בכל שלב.",
   iKnow: "אני יודע",
@@ -478,6 +480,7 @@ const en: Dict = {
   pageOf: "Page {page} of {total}",
   pageNav: "Page navigation",
   mixedMode: "🌙 Mixed mode: learn a language inside the story",
+  mixedModeShort: "🌙 Mixed",
   mixedExit: "Back to regular reading",
   mixedHint: "The story is in your language, and the character speaks the language you are learning — a little more at each level.",
   iKnow: "I know",
@@ -702,6 +705,7 @@ const es: Dict = {
   pageOf: "Página {page} de {total}",
   pageNav: "Navegación de páginas",
   mixedMode: "🌙 Modo mixto: aprende un idioma dentro del cuento",
+  mixedModeShort: "🌙 Mixto",
   mixedExit: "Volver a la lectura normal",
   mixedHint: "El cuento está en tu idioma, y el personaje habla el idioma que aprendes, un poco más en cada nivel.",
   iKnow: "Yo sé",
@@ -926,6 +930,7 @@ const fr: Dict = {
   pageOf: "Page {page} sur {total}",
   pageNav: "Navigation entre les pages",
   mixedMode: "🌙 Mode mixte : apprends une langue dans l'histoire",
+  mixedModeShort: "🌙 Mixte",
   mixedExit: "Retour à la lecture normale",
   mixedHint: "L'histoire est dans ta langue, et le personnage parle la langue que tu apprends — un peu plus à chaque niveau.",
   iKnow: "Je connais",
