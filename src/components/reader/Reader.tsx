@@ -11,6 +11,7 @@ import { LanguageSelect } from "@/components/reader/LanguageSelect";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
 import { ListenButton } from "@/components/reader/ListenButton";
 import { useNarrationRate } from "@/components/reader/useNarrationRate";
+import { useNarrationGuard } from "@/components/reader/useNarrationGuard";
 import {
   nextPageIndex,
   prevPageIndex,
@@ -82,14 +83,6 @@ export function Reader({ story, native, target }: ReaderProps) {
   // stories/visits instead of the URL default (English) winning.
   const [lang, setStoryLang] = useStoryLang(target);
   const [homePrefs, setHomePrefs] = useHomePrefs();
-  function setLang(next: Lang) {
-    stopAudio();
-    setStoryLang(next);
-    // Keep the settings sheet's learning language in sync.
-    if (homePrefs.target !== next) {
-      setHomePrefs({ ...homePrefs, target: next });
-    }
-  }
   // -1 is the cover; 0..pages.length-1 are the illustrated pages.
   const [pageIndex, setPageIndex] = useState(-1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -162,7 +155,11 @@ export function Reader({ story, native, target }: ReaderProps) {
   const isPictureBook = story.pages.length > 0;
   const isLastPage = pageIndex === story.pages.length - 1;
 
+  // Single-playback guard + guaranteed silence on unmount/exit.
+  const narrationGuard = useNarrationGuard();
+
   function stopAudio() {
+    narrationGuard.release();
     speakTokenRef.current += 1;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
@@ -174,6 +171,19 @@ export function Reader({ story, native, target }: ReaderProps) {
     setLoadingUnit(null);
     setCurrentWord(-1);
     setProgress(0);
+  }
+
+  useEffect(() => {
+    narrationGuard.registerStop(stopAudio);
+  });
+
+  function setLang(next: Lang) {
+    stopAudio();
+    setStoryLang(next);
+    // Keep the settings sheet's learning language in sync.
+    if (homePrefs.target !== next) {
+      setHomePrefs({ ...homePrefs, target: next });
+    }
   }
 
   const totalUnits = isPictureBook ? story.pages.length : story.sentences.length;
@@ -209,6 +219,7 @@ export function Reader({ story, native, target }: ReaderProps) {
     // Fallback: browser voice, no word highlighting.
     if (!("speechSynthesis" in window)) return;
     stopAudio();
+    narrationGuard.claim();
     const token = speakTokenRef.current;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = SPEECH_LANG[lang];
@@ -238,6 +249,7 @@ export function Reader({ story, native, target }: ReaderProps) {
       // Pause / resume the current page; resuming still auto-advances
       // when the page ends naturally.
       if (audioRef.current.paused) {
+        narrationGuard.claim();
         void audioRef.current.play();
         setSpeaking(true);
       } else {
@@ -256,6 +268,7 @@ export function Reader({ story, native, target }: ReaderProps) {
       return;
     }
     stopAudio();
+    narrationGuard.claim();
     const token = speakTokenRef.current;
     setLoadingUnit(unitIndex);
     loadAudioUrl(unit.audio)
@@ -281,7 +294,9 @@ export function Reader({ story, native, target }: ReaderProps) {
           if (!audio.paused && !audio.ended) rafRef.current = requestAnimationFrame(tick);
         };
         audio.onplay = () => { rafRef.current = requestAnimationFrame(tick); };
-        audio.onended = () => handleUnitEnded(unitIndex);
+        audio.onended = () => {
+          if (speakTokenRef.current === token) handleUnitEnded(unitIndex);
+        };
         audio.onerror = () => {
           if (speakTokenRef.current === token) speakFallback(text, unitIndex);
         };

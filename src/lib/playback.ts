@@ -20,3 +20,43 @@ export function nextUnitIndex(
 export function parseAutoAdvance(stored: string | null): boolean {
   return stored !== "0";
 }
+
+/**
+ * Global single-playback guard.
+ *
+ * Exactly one narration may sound at a time across the whole app.
+ * A reader claims playback (with a stable owner token and its stop
+ * function) whenever it starts or resumes narration; claiming stops
+ * whoever held playback before, so two voices can never overlap —
+ * even if a reader's unmount cleanup was somehow missed. Releasing
+ * only clears the holder when the caller still owns it, so a reader
+ * that was already stopped by a newer claim cannot evict the new
+ * holder.
+ */
+interface NarrationHolder {
+  owner: object;
+  stop: () => void;
+}
+
+let narrationHolder: NarrationHolder | null = null;
+
+export function claimNarration(owner: object, stop: () => void): void {
+  if (narrationHolder && narrationHolder.owner !== owner) {
+    try {
+      narrationHolder.stop();
+    } catch {
+      // A broken stop must never block the new narration.
+    }
+  }
+  narrationHolder = { owner, stop };
+}
+
+export function releaseNarration(owner: object): void {
+  if (narrationHolder?.owner === owner) narrationHolder = null;
+}
+
+export function stopAllNarration(): void {
+  const holder = narrationHolder;
+  narrationHolder = null;
+  holder?.stop();
+}
