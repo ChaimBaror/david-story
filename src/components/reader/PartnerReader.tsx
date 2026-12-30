@@ -163,8 +163,8 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       }
     };
 
-    if (target.audioUrl) {
-      const audio = new Audio(target.audioUrl);
+    const playAudioUrl = (url: string) => {
+      const audio = new Audio(url);
       audio.playbackRate = narrationRateRef.current;
       audioRef.current = audio;
       // Source timings when they align; otherwise estimate from the
@@ -205,10 +205,16 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           }
         })
         .catch(finish);
+    };
+
+    if (target.audioUrl) {
+      playAudioUrl(target.audioUrl);
       return;
     }
 
-    // No narration at the source for this page: browser TTS fallback,
+    // No narration at the source: Google Gemini narrator voice via
+    // /api/tts when configured; browser TTS fallback otherwise.
+    const speakBrowser = () => {
     // with word highlighting from boundary events when available and
     // an estimated timer otherwise.
     if ("speechSynthesis" in window) {
@@ -249,6 +255,23 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     } else {
       setSpeaking(false);
     }
+    };
+
+    fetch("/api/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: target.textNikud ?? target.text }),
+    })
+      .then(async (res) => {
+        if (tokenRef.current !== token) return;
+        if (!res.ok) throw new Error("tts unavailable");
+        const blob = await res.blob();
+        if (tokenRef.current !== token) return;
+        playAudioUrl(URL.createObjectURL(blob));
+      })
+      .catch(() => {
+        if (tokenRef.current === token) speakBrowser();
+      });
   }
 
   function goTo(index: number) {
