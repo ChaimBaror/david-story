@@ -5,7 +5,16 @@ import { PartnerImage } from "@/components/PartnerImage";
 import { useEffect, useRef, useState } from "react";
 import { ModerationGuard } from "@/components/ModerationGuard";
 import { PageFlip } from "@/components/reader/PageFlip";
-import { useAutoAdvance } from "@/components/Settings";
+import { BookSpread } from "@/components/reader/BookSpread";
+import { usePreloadImages } from "@/components/reader/usePreloadImages";
+import {
+  nextPageIndex,
+  prevPageIndex,
+  spreadIncludesLast,
+  spreadKey,
+  spreadPages,
+} from "@/lib/book-view";
+import { useAutoAdvance, useBookView } from "@/components/Settings";
 import { usePartnerFeedback } from "@/components/usePartnerPrefs";
 import { rememberLastRead } from "@/components/useLastRead";
 import { trackActivity } from "@/components/useLearnedPrefs";
@@ -30,6 +39,16 @@ import { isRtl } from "@/lib/types";
 export function PartnerReader({ book }: { book: PartnerBookContent }) {
   const { uiLang, t } = useUiLang();
   const [autoAdvance] = useAutoAdvance();
+  const [bookView] = useBookView();
+  // Load every illustration up front (idle, low priority, same
+  // optimizer URLs as displayed) so page turns never wait.
+  usePreloadImages([book.coverUrl], "(max-width: 768px) 100vw, 768px");
+  usePreloadImages(
+    book.pages.map((pg) => pg.imageUrl),
+    bookView
+      ? "(max-width: 768px) 50vw, 512px"
+      : "(max-width: 768px) 100vw, 768px",
+  );
   const [feedback, setFeedback] = usePartnerFeedback();
   // -1 is the cover; 0..pages.length-1 are the story pages.
   const [pageIndex, setPageIndex] = useState(-1);
@@ -43,7 +62,6 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     autoAdvanceRef.current = autoAdvance;
   }, [autoAdvance]);
 
-  const page = pageIndex >= 0 ? book.pages[pageIndex] : undefined;
   const isLastPage = pageIndex === book.pages.length - 1;
   const isFavorite = feedback.favorites.includes(book.slug);
 
@@ -187,7 +205,11 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     const wasSpeaking = speaking;
     stopAudio();
     setPageIndex(clamped);
-    if (clamped === book.pages.length - 1) {
+    if (
+      bookView
+        ? spreadIncludesLast(clamped, book.pages.length)
+        : clamped === book.pages.length - 1
+    ) {
       setFeedback(applyFeedback(feedback, feedbackBook, "read"));
       trackActivity({
         kind: "finish",
@@ -201,10 +223,11 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
     if (wasSpeaking && clamped >= 0) playPage(clamped);
   }
 
-  function renderText() {
-    if (!page) return null;
-    const text = page.textNikud ?? page.text;
-    if (!speaking || currentWord < 0) return text;
+  function renderText(index: number) {
+    const pg = book.pages[index];
+    if (!pg) return null;
+    const text = pg.textNikud ?? pg.text;
+    if (!speaking || currentWord < 0 || index !== pageIndex) return text;
     const words = text.split(/(\s+)/);
     const wordIndexes = words
       .map((part, i) => (part.trim() ? i : -1))
@@ -223,6 +246,146 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
       ) : (
         <span key={i}>{part}</span>
       ),
+    );
+  }
+
+
+  const totalPages = book.pages.length;
+  const visiblePages = bookView
+    ? spreadPages(pageIndex, totalPages)
+    : [pageIndex];
+  const atEnd = bookView
+    ? spreadIncludesLast(pageIndex, totalPages)
+    : isLastPage;
+
+  /** One page (cover when index is -1): illustration + text + listen. */
+  function renderPage(index: number, compact: boolean) {
+    const pg = index >= 0 ? book.pages[index] : undefined;
+    const imageSrc = pg === undefined ? book.coverUrl : pg.imageUrl;
+    const isPlayingThis = speaking && index === pageIndex;
+    return (
+      <>
+        <div
+          className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50 ${pg === undefined ? "cursor-pointer" : ""}`}
+          {...(pg === undefined
+            ? {
+                role: "button",
+                tabIndex: 0,
+                "aria-label": t.listen,
+                onClick: () => playPage(0),
+                onKeyDown: (event: React.KeyboardEvent) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    playPage(0);
+                  }
+                },
+              }
+            : {})}
+        >
+          {imageSrc ? (
+            <PartnerImage
+              key={imageSrc}
+              src={imageSrc}
+              alt={
+                pg
+                  ? (pg.imageAlt ??
+                    fill(t.pageAlt, {
+                      page: index + 1,
+                      title: book.title,
+                    }))
+                  : fill(t.coverAlt, { title: book.title })
+              }
+              sizes={
+                compact
+                  ? "(max-width: 768px) 50vw, 512px"
+                  : "(max-width: 768px) 100vw, 768px"
+              }
+              priority={pg === undefined}
+              className="object-contain"
+              fallback={
+                <span aria-hidden="true" className="text-7xl">
+                  📖
+                </span>
+              }
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-amber-100 to-orange-50"
+            >
+              <span className="text-7xl">📖</span>
+              {pg !== undefined && (
+                <span className="text-sm font-medium text-amber-800/70">
+                  {fill(t.pageOf, {
+                    page: index + 1,
+                    total: totalPages,
+                  })}
+                </span>
+              )}
+            </div>
+          )}
+          {pg === undefined && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/90 text-4xl text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105">
+                ▶
+              </span>
+            </span>
+          )}
+        </div>
+
+        <div
+          className={`space-y-4 pb-2 ${compact ? "p-3 sm:p-5" : "p-5 sm:p-7"}`}
+        >
+          {pg === undefined ? (
+            <div className="space-y-2 text-center">
+              <h1
+                dir="rtl"
+                lang="he-IL"
+                className="text-3xl font-extrabold text-stone-800"
+              >
+                {book.title}
+              </h1>
+              {creditParts.length > 0 && (
+                <p className="text-sm text-stone-500">
+                  {creditParts.join(" · ")}
+                </p>
+              )}
+              <p className="text-xs text-stone-400">{t.sourceCredit}</p>
+            </div>
+          ) : (
+            <>
+              <p
+                dir="rtl"
+                lang="he-IL"
+                className={`text-right leading-relaxed font-medium whitespace-pre-line text-stone-800 ${
+                  compact
+                    ? "min-h-14 text-base sm:text-xl"
+                    : "min-h-20 text-2xl"
+                }`}
+              >
+                {renderText(index)}
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  isPlayingThis ? stopAudio() : playPage(index)
+                }
+                aria-label={t.listenPage}
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
+                  isPlayingThis
+                    ? "bg-amber-500 text-white"
+                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
+                }`}
+              >
+                {isPlayingThis ? t.pause : t.listen}
+              </button>
+            </>
+          )}
+        </div>
+      </>
     );
   }
 
@@ -261,131 +424,29 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           touchX.current = null;
           if (Math.abs(delta) < 48) return;
           // Story text is Hebrew (RTL): swipe right = next page.
-          goTo(pageIndex + (delta > 0 ? 1 : -1));
+          goTo(
+            delta > 0
+              ? nextPageIndex(pageIndex, totalPages, bookView)
+              : prevPageIndex(pageIndex, totalPages, bookView),
+          );
         }}
       >
-        <PageFlip pageKey={pageIndex} rtl>
-        <div
-          className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50 ${page === undefined ? "cursor-pointer" : ""}`}
-          {...(page === undefined
-            ? {
-                role: "button",
-                tabIndex: 0,
-                "aria-label": t.listen,
-                onClick: () => playPage(0),
-                onKeyDown: (event: React.KeyboardEvent) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    playPage(0);
-                  }
-                },
-              }
-            : {})}
+        <PageFlip
+          key={bookView ? "book" : "single"}
+          pageKey={bookView ? spreadKey(pageIndex) : pageIndex}
+          rtl
         >
-          {(() => {
-            // Cover page shows the cover; story pages show their own
-            // illustration. Books served via the Markdown fallback have
-            // no page illustrations at the source API, so those pages
-            // get a tasteful placeholder instead of repeating the cover.
-            const imageSrc = page === undefined ? book.coverUrl : page.imageUrl;
-            if (imageSrc) {
-              return (
-                <PartnerImage
-                  key={imageSrc}
-                  src={imageSrc}
-                  alt={
-                    page
-                      ? (page.imageAlt ??
-                        fill(t.pageAlt, {
-                          page: pageIndex + 1,
-                          title: book.title,
-                        }))
-                      : fill(t.coverAlt, { title: book.title })
-                  }
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  priority={page === undefined}
-                  className="object-contain"
-                  fallback={
-                    <span aria-hidden="true" className="text-7xl">
-                      📖
-                    </span>
-                  }
-                />
-              );
+          <BookSpread
+            bookView={bookView}
+            rtl
+            pages={
+              bookView
+                ? spreadPages(pageIndex, book.pages.length)
+                : [pageIndex]
             }
-            return (
-              <div
-                aria-hidden="true"
-                className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-amber-100 to-orange-50"
-              >
-                <span className="text-7xl">📖</span>
-                {page !== undefined && (
-                  <span className="text-sm font-medium text-amber-800/70">
-                    {fill(t.pageOf, {
-                      page: pageIndex + 1,
-                      total: book.pages.length,
-                    })}
-                  </span>
-                )}
-              </div>
-            );
-          })()}
-          {page === undefined && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/90 text-4xl text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105">
-                ▶
-              </span>
-            </span>
-          )}
-        </div>
-
-        <div className="space-y-4 p-5 pb-2 sm:p-7 sm:pb-2">
-          {page === undefined ? (
-            <div className="space-y-2 text-center">
-              <h1
-                dir="rtl"
-                lang="he-IL"
-                className="text-3xl font-extrabold text-stone-800"
-              >
-                {book.title}
-              </h1>
-              {creditParts.length > 0 && (
-                <p className="text-sm text-stone-500">
-                  {creditParts.join(" · ")}
-                </p>
-              )}
-              <p className="text-xs text-stone-400">{t.sourceCredit}</p>
-            </div>
-          ) : (
-            <>
-              <p
-                dir="rtl"
-                lang="he-IL"
-                className="min-h-20 text-right text-2xl leading-relaxed font-medium whitespace-pre-line text-stone-800"
-              >
-                {renderText()}
-              </p>
-              <button
-                type="button"
-                onClick={() =>
-                  speaking ? stopAudio() : playPage(pageIndex)
-                }
-                aria-label={t.listenPage}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-medium whitespace-nowrap transition ${
-                  speaking
-                    ? "bg-amber-500 text-white"
-                    : "bg-amber-100 text-amber-900 hover:bg-amber-200"
-                }`}
-              >
-                {speaking ? t.pause : t.listen}
-              </button>
-            </>
-          )}
-
-        </div>
+            activeIndex={pageIndex}
+            renderPage={renderPage}
+          />
         </PageFlip>
         <div className="px-5 pb-5 sm:px-7 sm:pb-7">
           <nav
@@ -394,7 +455,9 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           >
             <button
               type="button"
-              onClick={() => goTo(pageIndex - 1)}
+              onClick={() =>
+                goTo(prevPageIndex(pageIndex, totalPages, bookView))
+              }
               disabled={pageIndex === -1}
               className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-start rounded-full bg-amber-100 px-4 py-2.5 font-semibold whitespace-nowrap text-amber-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
@@ -404,27 +467,35 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
               className="text-center text-xs font-medium whitespace-nowrap text-stone-500 sm:text-sm"
               aria-live="polite"
             >
-              {page === undefined
+              {pageIndex === -1
                 ? t.cover
-                : fill(t.pageOf, {
-                    page: pageIndex + 1,
-                    total: book.pages.length,
-                  })}
+                : visiblePages.length === 2
+                  ? fill(t.pagesOf, {
+                      from: visiblePages[0] + 1,
+                      to: visiblePages[1] + 1,
+                      total: totalPages,
+                    })
+                  : fill(t.pageOf, {
+                      page: pageIndex + 1,
+                      total: totalPages,
+                    })}
             </span>
             <button
               type="button"
-              onClick={() => goTo(pageIndex + 1)}
-              disabled={isLastPage}
+              onClick={() =>
+                goTo(nextPageIndex(pageIndex, totalPages, bookView))
+              }
+              disabled={atEnd}
               className="inline-flex min-h-12 shrink-0 items-center gap-1.5 justify-self-end rounded-full bg-amber-500 px-4 py-2.5 font-semibold whitespace-nowrap text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {page === undefined ? t.startReading : t.next}{" "}
+              {pageIndex === -1 ? t.startReading : t.next}{" "}
               {isRtl(uiLang) ? "←" : "→"}
             </button>
           </nav>
         </div>
       </section>
 
-      {isLastPage && book.questions.length > 0 && (
+      {atEnd && book.questions.length > 0 && (
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-100 sm:p-7">
           <h2 className="mb-3 text-xl font-bold">{t.partnerDiscussion}</h2>
           <ol
