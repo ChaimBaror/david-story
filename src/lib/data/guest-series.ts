@@ -34,10 +34,10 @@ export const GUEST_SERIES_BOOKS: StoryInput[] = [
       he: "אהלן, מי בא?",
     },
     summaries: {
-      en: "A knock at the door — a new friend comes to visit David. David and the reader learn to greet, introduce themselves, and say please and thank you.",
-      es: "Tocan a la puerta: una amiga nueva viene a visitar a David. David y el lector aprenden a saludar, a presentarse y a decir por favor y gracias.",
-      fr: "On frappe à la porte : une nouvelle amie vient rendre visite à David. David et le lecteur apprennent à saluer, à se présenter et à dire s'il te plaît et merci.",
-      he: "דפיקה בדלת — חברה חדשה באה לבקר את דוד. דוד והקורא לומדים לברך, להציג את עצמם ולהגיד בבקשה ותודה.",
+      en: "A knock at the door — a new guest comes to visit David. David learns to greet, introduce themselves, and say please and thank you.",
+      es: "Tocan a la puerta: una invitada nueva viene a visitar a David. David aprende a saludar, a presentarse y a decir por favor y gracias.",
+      fr: "On frappe à la porte : une nouvelle invitée vient rendre visite à David. David apprend à saluer, à se présenter et à dire s'il te plaît et merci.",
+      he: "דפיקה בדלת — אורחת חדשה באה לבקר את דוד. דוד לומד לברך, להציג את עצמם ולהגיד בבקשה ותודה.",
     },
     pages: [
       {

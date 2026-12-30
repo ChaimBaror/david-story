@@ -13,9 +13,9 @@ CHEEK = "#FFB3A7"
 
 CHARS = {
     "david": dict(skin="#FFD9B3", hair="#7A4A21", top="#F08A24", bottom="#3E6FB0", kind="pants"),
-    "layla": dict(skin="#C68863", hair="#3B2A20", top="#1FA8A0", bottom="#1FA8A0", kind="dress"),
+    "layla": dict(skin="#C68863", hair="#3B2A20", top="#1FA8A0", bottom="#1FA8A0", kind="dress", scarf="#FFF3D6"),
     "sam":   dict(skin="#FFE0BD", hair="#F2C94C", top="#4CAF50", bottom="#8A6D4B", kind="pants"),
-    "nur":   dict(skin="#A9714B", hair="#2E211C", top="#8E5BB5", bottom="#8E5BB5", kind="dress"),
+    "nur":   dict(skin="#A9714B", hair="#2E211C", top="#8E5BB5", bottom="#8E5BB5", kind="dress", scarf="#E9D8F5"),
 }
 
 POSES = {  # (left hand, right hand) in local coords, feet at origin, head cy=-188
@@ -41,9 +41,6 @@ def person(name, x, base, s=1.0, pose="stand", mouth="smile", flip=False):
     if mouth == "auto":
         mouth = "laugh" if pose == "laugh" else "smile"
     p = []
-    # ponytail behind body
-    if name == "layla":
-        p.append(f'<ellipse cx="46" cy="-148" rx="16" ry="54" fill="{c["hair"]}" transform="rotate(-16 46 -148)"/>')
     # arms (behind torso)
     for sx, hx, hy in ((-32, lx, ly), (32, rx, ry)):
         mx, my = (sx + hx) / 2, ( -142 + hy) / 2 + 10
@@ -63,23 +60,26 @@ def person(name, x, base, s=1.0, pose="stand", mouth="smile", flip=False):
         p.append(f'<rect x="-39" y="-160" width="78" height="82" rx="20" fill="{c["top"]}"/>')
         p.append(f'<rect x="-39" y="-96" width="78" height="12" fill="{c["top"]}" opacity="0.75"/>')
     else:
-        p.append(f'<path d="M-31 -160 L31 -160 L54 -60 Q0 -46 -54 -60 Z" fill="{c["top"]}"/>')
+        p.append(f'<path d="M-31 -160 L31 -160 L50 -14 Q0 -4 -50 -14 Z" fill="{c["top"]}"/>')
         p.append('<rect x="-33" y="-118" width="66" height="10" rx="5" fill="#FFFFFF" opacity="0.55"/>')
     # neck + head
     p.append(f'<rect x="-10" y="-168" width="20" height="20" rx="6" fill="{c["skin"]}"/>')
     p.append(f'<circle cx="0" cy="-188" r="37" fill="{c["skin"]}"/>')
     p.append(f'<circle cx="-37" cy="-186" r="8" fill="{c["skin"]}"/><circle cx="37" cy="-186" r="8" fill="{c["skin"]}"/>')
-    # hair
-    if name == "nur":
-        for hx, hy, hr in ((-34,-196,16),(-20,-216,17),(0,-224,18),(20,-216,17),(34,-196,16),(-40,-172,13),(40,-172,13)):
-            p.append(f'<circle cx="{hx}" cy="{hy}" r="{hr}" fill="{c["hair"]}"/>')
-        p.append('<circle cx="-24" cy="-214" r="6" fill="#FFD93D"/>')  # hair clip
+    # hair / head covering (conservative dress: adult women wear a headscarf)
+    if c.get("scarf"):
+        sc = c["scarf"]
+        # side drapes beside the face + covering over hair, face open
+        p.append(f'<path d="M-42 -204 Q-50 -150 -44 -124 L-28 -132 Q-34 -170 -30 -200 Z" fill="{sc}"/>')
+        p.append(f'<path d="M42 -204 Q50 -150 44 -124 L28 -132 Q34 -170 30 -200 Z" fill="{sc}"/>')
+        p.append(f'<path d="M-40 -192 A40 40 0 0 1 40 -192 Q22 -216 0 -214 Q-22 -216 -40 -192 Z" fill="{sc}"/>')
+        p.append('<circle cx="30" cy="-208" r="6" fill="#FFD93D"/>')  # scarf pin
     else:
         p.append(f'<path d="M-37 -190 A37 37 0 0 1 37 -190 Q19 -210 0 -207 Q-19 -210 -37 -190 Z" fill="{c["hair"]}"/>')
         if name == "sam":
             p.append(f'<circle cx="-14" cy="-220" r="11" fill="{c["hair"]}"/><circle cx="8" cy="-224" r="12" fill="{c["hair"]}"/>')
-        if name == "layla":
-            p.append('<circle cx="35" cy="-204" r="8" fill="#FFD93D"/>')  # hair tie
+        if name == "david":
+            p.append('<path d="M-20 -216 A21 15 0 0 1 20 -216 Q0 -206 -20 -216 Z" fill="#3E6FB0"/>')  # kippah
     # face
     if mouth == "laugh":
         p.append('<path d="M-20 -192 q6 -7 12 0 M8 -192 q6 -7 12 0" stroke="#3B2A20" stroke-width="4" fill="none"/>')
@@ -412,9 +412,9 @@ def cover(label, inner):
 def ep1():
     out = {}
     # cover: house + David + Layla + door/heart
-    out["cover"] = cover("דוד ולילהּ מנופפים לפני הבית עם גג אדום ולב מעל הדלת",
+    out["cover"] = cover("דוד ולילהּ מנופפים לפני הבית עם גג אדום וניצוצות מעל הדלת",
         outdoor(600, 800, 600, (88, 100), ((452, 104, 0.85), (300, 176, 0.6)))
-        + house(300, 618, 1.18, "open") + heart(300, 196, 1.4)
+        + house(300, 618, 1.18, "open") + sparkles([(300, 196)])
         + person("david", 168, 748, 1.12, "wave") + person("layla", 428, 748, 1.12, "wave", flip=True)
         + sparkles([(96, 330), (508, 320), (300, 170)]))
     # 1 knock at door
@@ -429,20 +429,20 @@ def ep1():
         + house(478, 548, 1.28, "open")
         + person("layla", 566, 548, 1.1, "wave")
         + person("david", 222, 548, 1.12, "wave", flip=True)
-        + heart(338, 196, 1.0) + heart(394, 130, 0.75))
+        + sparkles([(338, 196), (394, 130)]))
     # 3 introducing herself
     out["page-03"] = page("לילהּ מציגה את עצמה ודוד מחייך",
         outdoor(800, 600, 462, (706, 92), ((150, 96, 0.8),))
         + house(196, 520, 0.92, "open")
         + person("layla", 430, 552, 1.18, "intro")
         + person("david", 622, 552, 1.18, "stand", flip=True)
-        + bubble(430, 196, "heart"))
+        + bubble(430, 196, "dots"))
     # 4 bubbles hearts/sun morning
     out["page-04"] = page("דוד ולילהּ מברכים זה את זה בבוקר שמשי",
         outdoor(800, 600, 462, (400, 110), ((128, 110, 0.75), (672, 110, 0.75)))
         + person("david", 272, 552, 1.18, "wave", flip=True)
         + person("layla", 528, 552, 1.18, "wave")
-        + bubble(212, 252, "sun") + bubble(592, 252, "heart"))
+        + bubble(212, 252, "sun") + bubble(592, 252, "dots"))
     # 5 tea cups on table
     out["page-05"] = page("דוד ולילהּ שותים תה ליד השולחן",
         indoor(800, 600)
@@ -450,7 +450,7 @@ def ep1():
         + person("layla", 604, 548, 1.12, "hold", flip=True)
         + table(400, 428, 360)
         + teapot(400, 392, 0.95) + cup(296, 428, "#7FB3E8") + cup(504, 428, "#FF8FA3")
-        + heart(400, 196, 1.0))
+        + sparkles([(400, 196)]))
     # 6 mix-up: teapot upside down, laughing
     out["page-06"] = page("דוד מחזיק את הקומקום הפוך ושניהם צוחקים",
         indoor(800, 600)
@@ -469,7 +469,7 @@ def ep1():
         + tree(96, 500, 0.78)
         + person("david", 318, 540, 1.16, "both_wave")
         + person("layla", 512, 540, 1.16, "both_wave")
-        + garden + heart(415, 196, 1.2) + heart(330, 140, 0.8) + heart(502, 140, 0.8))
+        + garden + sparkles([(415, 196), (330, 140), (502, 140)]))
     # 8 goodbye on path
     out["page-08"] = page("לילהּ הולכת בשביל ומנופפת להתראות לדוד",
         outdoor(800, 600, 462, (92, 96), ((520, 92, 0.8),))
@@ -477,7 +477,7 @@ def ep1():
         + house(210, 528, 1.02, "open")
         + person("david", 330, 548, 1.1, "wave")
         + person("layla", 622, 566, 1.14, "wave", flip=True)
-        + heart(478, 252, 1.0) + heart(540, 196, 0.75))
+        + sparkles([(478, 252), (540, 196)]))
     return out
 
 # =====================================================================
@@ -531,7 +531,7 @@ def ep2():
         + person("david", 268, 552, 1.18, "taste")
         + person("sam", 532, 552, 1.18, "taste", flip=True)
         + apple(306, 372, 1.05) + cheese(494, 376, 1.0, -14)
-        + heart(400, 212, 1.25) + sparkles([(168, 250), (634, 250), (400, 300)]))
+        + sparkles([(400, 212)]) + sparkles([(168, 250), (634, 250), (400, 300)]))
     # 6 mix-up: basket full of 5 breads
     breads = (bread(-34, -136, 0.82, -14) + bread(34, -136, 0.82, 14) + bread(0, -148, 0.85, 0)
               + bread(-66, -106, 0.82, -30) + bread(66, -106, 0.82, 30))
@@ -559,7 +559,7 @@ def ep2():
         + '<ellipse cx="300" cy="432" rx="46" ry="13" fill="#FFFFFF"/>' + bread(300, 416, 0.85)
         + '<ellipse cx="400" cy="436" rx="46" ry="13" fill="#FFFFFF"/>' + cheese(400, 420, 0.9)
         + '<ellipse cx="500" cy="432" rx="46" ry="13" fill="#FFFFFF"/>' + apple(500, 414, 0.95)
-        + heart(400, 190, 1.1))
+        + sparkles([(400, 190)]))
     return out
 
 # =====================================================================
@@ -587,7 +587,7 @@ def ep3():
         + house(400, 548, 1.28, "open")
         + person("david", 168, 548, 1.12, "wave")
         + person("nur", 560, 552, 1.12, "carry")
-        + bag + heart(296, 142, 0.95))
+        + bag + sparkles([(296, 142)]))
     # 2 painting red roof on big paper
     out["page-02"] = page("נור צובעת את גג הבית באדום על נייר גדול",
         outdoor(800, 600, 470, (92, 92), ((676, 92, 0.7),), flowers=False)
@@ -644,7 +644,7 @@ def ep3():
         + framed
         + person("david", 150, 552, 1.14, "wave")
         + person("nur", 650, 552, 1.14, "wave", flip=True)
-        + heart(400, 404, 1.0))
+        + sparkles([(400, 404)]))
     return out
 
 EPISODES = {
