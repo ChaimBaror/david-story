@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   usePartnerFeedback,
@@ -148,12 +149,18 @@ export function PartnerSection() {
             )}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Link
+              href={`/partner/${book.slug}`}
+              onClick={() => setFeedback(applyFeedback(feedback, book, "read"))}
+              className="rounded-full bg-amber-500 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-amber-600"
+            >
+              {t.partnerReadHere}
+            </Link>
             <a
               href={book.url}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setFeedback(applyFeedback(feedback, book, "read"))}
-              className="rounded-full bg-amber-500 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-amber-600"
+              className="text-xs font-medium text-amber-700 hover:underline"
             >
               {t.sourceRead}
             </a>

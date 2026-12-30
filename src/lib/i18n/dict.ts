@@ -109,6 +109,10 @@ export interface Dict {
   partnerReset: string;
   partnerFavorite: string;
   partnerNotInterested: string;
+  partnerReadHere: string;
+  partnerLoadError: string;
+  partnerDiscussion: string;
+  partnerCredits: string;
   reasonNew: string;
   reasonAge: string;
   partnerCats: Record<string, string>;
@@ -217,7 +221,7 @@ const he: Dict = {
   continueReading: "המשך קריאה",
   sourceTitle: "🤝 בשיתוף עם הסיפור שלי",
   sourceHint:
-    "סיפורים של דב בר מהאתר המקורי \"הסיפור שלי\" — קוראים אותם שם, באתר שלו. כאן רק קישור, בלי עותק.",
+    "סיפורים מהאתר המקורי \"הסיפור שלי\" של דב בר — קוראים אותם כאן, והתוכן נטען חי מהמקור, בלי עותק אצלנו.",
   sourceRead: "לקריאה באתר המקורי ↗",
   sourceCredit: "כתיבה ואיור: דב בר · הסיפור שלי (my1story.top)",
   sourceHome: "לאתר הסיפור שלי ↗",
@@ -232,6 +236,11 @@ const he: Dict = {
   partnerReset: "איפוס העדפות ומשוב",
   partnerFavorite: "מועדף",
   partnerNotInterested: "לא מעניין",
+  partnerReadHere: "לקריאה כאן 📖",
+  partnerLoadError:
+    "לא הצלחנו לטעון את הסיפור מהמקור כרגע. אפשר לקרוא אותו באתר המקורי:",
+  partnerDiscussion: "שאלות לשיחה",
+  partnerCredits: "קרדיטים",
   reasonNew: "✨ חדש",
   reasonAge: "מתאים לגיל {age}",
   partnerCats: {
@@ -371,7 +380,7 @@ const en: Dict = {
   continueReading: "Continue",
   sourceTitle: "🤝 In partnership with My Story",
   sourceHint:
-    "Stories by Dov Bar from the original site, \"My Story\" — read them there, on his site. This is just a link, with no copy kept here.",
+    "Stories from Dov Bar's original site, \"My Story\" — read them right here; content loads live from the source, with no copy kept here.",
   sourceRead: "Read on the original site ↗",
   sourceCredit: "Written and illustrated by Dov Bar · My Story (my1story.top)",
   sourceHome: "Visit My Story ↗",
@@ -386,6 +395,11 @@ const en: Dict = {
   partnerReset: "Reset preferences & feedback",
   partnerFavorite: "Favorite",
   partnerNotInterested: "Not interested",
+  partnerReadHere: "Read here 📖",
+  partnerLoadError:
+    "We could not load this story from the source right now. You can read it on the original site:",
+  partnerDiscussion: "Discussion questions",
+  partnerCredits: "Credits",
   reasonNew: "✨ New",
   reasonAge: "Fits age {age}",
   partnerCats: {
@@ -525,7 +539,7 @@ const es: Dict = {
   continueReading: "Seguir leyendo",
   sourceTitle: "🤝 En colaboración con Mi cuento",
   sourceHint:
-    "Cuentos de Dov Bar del sitio original, \"Mi cuento\": se leen allí, en su sitio. Aquí solo hay un enlace, sin copia.",
+    "Cuentos del sitio original de Dov Bar, \"Mi cuento\": se leen aquí mismo; el contenido se carga en vivo desde la fuente, sin copia.",
   sourceRead: "Leer en el sitio original ↗",
   sourceCredit: "Texto e ilustraciones: Dov Bar · Mi cuento (my1story.top)",
   sourceHome: "Visitar Mi cuento ↗",
@@ -540,6 +554,11 @@ const es: Dict = {
   partnerReset: "Restablecer preferencias",
   partnerFavorite: "Favorito",
   partnerNotInterested: "No me interesa",
+  partnerReadHere: "Leer aquí 📖",
+  partnerLoadError:
+    "No pudimos cargar este cuento desde la fuente ahora. Puedes leerlo en el sitio original:",
+  partnerDiscussion: "Preguntas para conversar",
+  partnerCredits: "Créditos",
   reasonNew: "✨ Nuevo",
   reasonAge: "Para {age} años",
   partnerCats: {
@@ -679,7 +698,7 @@ const fr: Dict = {
   continueReading: "Continuer",
   sourceTitle: "🤝 En partenariat avec Mon histoire",
   sourceHint:
-    "Des histoires de Dov Bar, du site d'origine \"Mon histoire\" — à lire là-bas, sur son site. Ici, juste un lien, sans copie.",
+    "Des histoires du site d'origine de Dov Bar, \"Mon histoire\" — à lire ici même ; le contenu est chargé en direct depuis la source, sans copie.",
   sourceRead: "Lire sur le site d'origine ↗",
   sourceCredit: "Texte et illustrations : Dov Bar · Mon histoire (my1story.top)",
   sourceHome: "Visiter Mon histoire ↗",
@@ -694,6 +713,11 @@ const fr: Dict = {
   partnerReset: "Réinitialiser les préférences",
   partnerFavorite: "Favori",
   partnerNotInterested: "Pas intéressé",
+  partnerReadHere: "Lire ici 📖",
+  partnerLoadError:
+    "Impossible de charger cette histoire depuis la source pour le moment. Vous pouvez la lire sur le site d'origine :",
+  partnerDiscussion: "Questions pour discuter",
+  partnerCredits: "Crédits",
   reasonNew: "✨ Nouveau",
   reasonAge: "Pour les {age} ans",
   partnerCats: {
