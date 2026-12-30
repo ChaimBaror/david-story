@@ -54,6 +54,8 @@ export interface Dict {
   markRead: string;
   readUndo: string;
   listen: string;
+  pause: string;
+  loading: string;
   listenSentence: string;
   listenPage: string;
   storyAria: string;
@@ -132,6 +134,8 @@ const he: Dict = {
   markRead: "סמן כנקרא",
   readUndo: "✓ נקרא — לחץ לביטול",
   listen: "🔊 האזנה",
+  pause: "⏸ השהה",
+  loading: "⏳ טוען…",
   listenSentence: "השמע את המשפט",
   listenPage: "השמע את העמוד",
   storyAria: "הסיפור",
@@ -233,6 +237,8 @@ const en: Dict = {
   markRead: "Mark as read",
   readUndo: "✓ Read — tap to undo",
   listen: "🔊 Listen",
+  pause: "⏸ Pause",
+  loading: "⏳ Loading…",
   listenSentence: "Play the sentence",
   listenPage: "Play the page",
   storyAria: "The story",
@@ -334,6 +340,8 @@ const es: Dict = {
   markRead: "Marcar como leído",
   readUndo: "✓ Leído — toca para deshacer",
   listen: "🔊 Escuchar",
+  pause: "⏸ Pausar",
+  loading: "⏳ Cargando…",
   listenSentence: "Escuchar la frase",
   listenPage: "Escuchar la página",
   storyAria: "El cuento",
@@ -435,6 +443,8 @@ const fr: Dict = {
   markRead: "Marquer comme lu",
   readUndo: "✓ Lu — toucher pour annuler",
   listen: "🔊 Écouter",
+  pause: "⏸ Pause",
+  loading: "⏳ Chargement…",
   listenSentence: "Écouter la phrase",
   listenPage: "Écouter la page",
   storyAria: "L'histoire",
