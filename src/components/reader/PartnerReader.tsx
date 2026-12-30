@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PartnerImage } from "@/components/PartnerImage";
 import { useEffect, useRef, useState } from "react";
 import { ModerationGuard } from "@/components/ModerationGuard";
+import { PageFlip } from "@/components/reader/PageFlip";
 import { useAutoAdvance } from "@/components/Settings";
 import { usePartnerFeedback } from "@/components/usePartnerPrefs";
 import { rememberLastRead } from "@/components/useLastRead";
@@ -263,6 +264,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           goTo(pageIndex + (delta > 0 ? 1 : -1));
         }}
       >
+        <PageFlip pageKey={pageIndex} rtl>
         <div
           className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-amber-50 ${page === undefined ? "cursor-pointer" : ""}`}
           {...(page === undefined
@@ -340,7 +342,7 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
           )}
         </div>
 
-        <div className="space-y-4 p-5 sm:p-7">
+        <div className="space-y-4 p-5 pb-2 sm:p-7 sm:pb-2">
           {page === undefined ? (
             <div className="space-y-2 text-center">
               <h1
@@ -383,6 +385,9 @@ export function PartnerReader({ book }: { book: PartnerBookContent }) {
             </>
           )}
 
+        </div>
+        </PageFlip>
+        <div className="px-5 pb-5 sm:px-7 sm:pb-7">
           <nav
             aria-label={t.pageNav}
             className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"
