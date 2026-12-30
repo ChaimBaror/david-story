@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { setReadStatus, useReadStatus } from "@/components/useReadStatus";
 import { MixedReader } from "@/components/reader/MixedReader";
+import { PageFlip } from "@/components/reader/PageFlip";
 import {
   SettingsSection,
   useAutoAdvance,
@@ -497,6 +498,7 @@ export function Reader({ story, native, target }: ReaderProps) {
           goTo(pageIndex + (forward ? 1 : -1));
         }}
       >
+        <PageFlip pageKey={pageIndex} rtl={isRtl(lang)}>
         <div
           className={`relative aspect-[4/3] w-full bg-amber-50 ${page === undefined ? "cursor-pointer" : ""}`}
           {...(page === undefined
@@ -546,7 +548,7 @@ export function Reader({ story, native, target }: ReaderProps) {
           )}
         </div>
 
-        <div className="space-y-4 p-5 sm:p-7">
+        <div className="space-y-4 p-5 pb-2 sm:p-7 sm:pb-2">
           {page === undefined ? (
             <div className="space-y-2 text-center">
               <h2
@@ -583,6 +585,9 @@ export function Reader({ story, native, target }: ReaderProps) {
             </>
           )}
 
+        </div>
+        </PageFlip>
+        <div className="px-5 pb-5 sm:px-7 sm:pb-7">
           <nav
             aria-label={t.pageNav}
             className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-2"

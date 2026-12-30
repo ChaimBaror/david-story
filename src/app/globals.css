@@ -38,3 +38,69 @@ html {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/*
+ * Page-turn (דפדוף) animation for the readers — see
+ * src/components/reader/PageFlip.tsx. The leaf rotates around the
+ * book's spine: right edge in RTL, left edge in LTR. Forward turns
+ * the old leaf away (0deg -> 180deg around the spine); backward
+ * turns the new leaf in (180deg -> 0deg). backface-visibility hides
+ * the leaf past 90deg so it never shows mirrored.
+ */
+.page-flip-leaf {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.35, 0.1, 0.25, 1);
+  animation-fill-mode: both;
+}
+.page-flip-forward-ltr {
+  transform-origin: left center;
+  animation-name: page-flip-out-ltr;
+}
+.page-flip-backward-ltr {
+  transform-origin: left center;
+  animation-name: page-flip-in-ltr;
+}
+.page-flip-forward-rtl {
+  transform-origin: right center;
+  animation-name: page-flip-out-rtl;
+}
+.page-flip-backward-rtl {
+  transform-origin: right center;
+  animation-name: page-flip-in-rtl;
+}
+@keyframes page-flip-out-ltr {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+@keyframes page-flip-in-ltr {
+  from { transform: rotateY(-180deg); }
+  to { transform: rotateY(0deg); }
+}
+@keyframes page-flip-out-rtl {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
+@keyframes page-flip-in-rtl {
+  from { transform: rotateY(180deg); }
+  to { transform: rotateY(0deg); }
+}
+/* Shade sweeps across the leaf as it turns. */
+.page-flip-shade {
+  opacity: 0;
+  animation: page-flip-shade 520ms ease-in-out both;
+}
+@keyframes page-flip-shade {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-flip-leaf,
+  .page-flip-shade {
+    animation: none;
+    opacity: 0;
+  }
+}
