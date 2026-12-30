@@ -332,6 +332,7 @@ export function Reader({ story, native, target }: ReaderProps) {
   /** Settings-sheet mirror of the in-reader language selection. */
   const languageSwitcher = (
     <LanguageSelect
+      fill
       label={t.storyLanguage}
       options={SWITCHER_LANGS.map((option) => ({
         value: option,
@@ -342,23 +343,42 @@ export function Reader({ story, native, target }: ReaderProps) {
     />
   );
 
+  const hasMixed = Boolean(MIXED_STORIES[story.slug]);
+
+  /**
+   * Mixed-mode entry as a compact chip inside the same book bar as
+   * the language selection — one unified control group instead of
+   * a giant standalone CTA under it. Full wording stays as the
+   * accessible label / tooltip.
+   */
+  const mixedToggle = hasMixed && (
+    <button
+      type="button"
+      onClick={() => { stopAudio(); setMixedMode(true); }}
+      aria-label={t.mixedMode}
+      title={t.mixedMode}
+      className="min-h-11 shrink-0 rounded-lg bg-gradient-to-b from-teal-600 to-teal-700 px-4 py-2 text-sm font-bold whitespace-nowrap text-white shadow-sm ring-1 ring-inset ring-white/25 transition hover:from-teal-500 hover:to-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500"
+    >
+      {t.mixedModeShort}
+    </button>
+  );
+
   /**
    * Story-language selection, always visible above the
    * reader — switching language must never require hunting through
    * the settings sheet (which mirrors the same state).
    */
   const settingsBar = (
-    <div className="space-y-2">
-      <LanguageSelect
-        label={t.storyLanguage}
-        options={SWITCHER_LANGS.map((option) => ({
-          value: option,
-          label: LANG_LABELS[option],
-        }))}
-        value={lang}
-        onChange={setLang}
-      />
-    </div>
+    <LanguageSelect
+      label={t.storyLanguage}
+      options={SWITCHER_LANGS.map((option) => ({
+        value: option,
+        label: LANG_LABELS[option],
+      }))}
+      value={lang}
+      onChange={setLang}
+      trailing={isPictureBook ? mixedToggle : undefined}
+    />
   );
 
   const questions = story.questions.length > 0 && (
@@ -440,7 +460,6 @@ export function Reader({ story, native, target }: ReaderProps) {
     </button>
   );
 
-  const hasMixed = Boolean(MIXED_STORIES[story.slug]);
   if (mixedMode && hasMixed) {
     const pairLangs: StoryLang[] = ["he", "en", "ar"];
     const initialBase: StoryLang = pairLangs.includes(native) ? native : "he";
@@ -458,23 +477,11 @@ export function Reader({ story, native, target }: ReaderProps) {
     );
   }
 
-  const mixedToggle = hasMixed && (
-    <div className="text-center">
-      <button
-        type="button"
-        onClick={() => { stopAudio(); setMixedMode(true); }}
-        className="rounded-full bg-teal-600 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-teal-700"
-      >
-        {t.mixedMode}
-      </button>
-    </div>
-  );
-
   if (!isPictureBook) {
     // Text-only story (e.g. the original adult story): clean reading,
     // language switcher + narration, no translation UI.
     return (
-      <div className="space-y-10">
+      <div className="space-y-6">
         <SettingsSection>{languageSwitcher}</SettingsSection>
         {settingsBar}
         <section aria-label={t.storyAria} className="space-y-4">
@@ -646,10 +653,9 @@ export function Reader({ story, native, target }: ReaderProps) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <SettingsSection>{languageSwitcher}</SettingsSection>
       {settingsBar}
-      {mixedToggle}
 
       <section
         aria-label={t.pictureBookAria}

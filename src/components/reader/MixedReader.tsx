@@ -10,7 +10,10 @@ import {
 } from "@/components/Settings";
 import { BookSpread, type PagePart } from "@/components/reader/BookSpread";
 import { EdgeTurn, ReaderProgress } from "@/components/reader/ReaderNav";
-import { LanguageSelect } from "@/components/reader/LanguageSelect";
+import {
+  BookSelect,
+  LanguageSelect,
+} from "@/components/reader/LanguageSelect";
 import { usePreloadImages } from "@/components/reader/usePreloadImages";
 import { ListenButton } from "@/components/reader/ListenButton";
 import { useNarrationRate } from "@/components/reader/useNarrationRate";
@@ -486,31 +489,31 @@ export function MixedReader({
       <div className="flex flex-wrap items-end gap-4">
         <label className="space-y-1 text-sm font-semibold text-stone-700">
           <span className="block">{t.iKnow}</span>
-          <select
+          <BookSelect
+            accent="teal"
             value={base}
             onChange={(e) => changePair("base", e.target.value as StoryLang)}
-            className="rounded-full bg-white px-4 py-2 ring-1 ring-teal-200"
           >
             {PAIR_LANGS.map((lang) => (
               <option key={lang} value={lang}>
                 {STORY_LANG_LABELS[lang]}
               </option>
             ))}
-          </select>
+          </BookSelect>
         </label>
         <label className="space-y-1 text-sm font-semibold text-stone-700">
           <span className="block">{t.imLearning}</span>
-          <select
+          <BookSelect
+            accent="teal"
             value={target}
             onChange={(e) => changePair("target", e.target.value as StoryLang)}
-            className="rounded-full bg-white px-4 py-2 ring-1 ring-teal-200"
           >
             {PAIR_LANGS.map((lang) => (
               <option key={lang} value={lang}>
                 {STORY_LANG_LABELS[lang]}
               </option>
             ))}
-          </select>
+          </BookSelect>
         </label>
         <label className="min-w-44 flex-1 space-y-1 text-sm font-semibold text-stone-700">
           <span className="block">
@@ -680,6 +683,7 @@ export function MixedReader({
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <LanguageSelect
+          fill
           label={t.iKnow}
           accent="teal"
           options={PAIR_LANGS.map((option) => ({
@@ -690,6 +694,7 @@ export function MixedReader({
           onChange={(option) => changePair("base", option)}
         />
         <LanguageSelect
+          fill
           label={t.imLearning}
           accent="teal"
           options={PAIR_LANGS.map((option) => ({
@@ -701,13 +706,13 @@ export function MixedReader({
         />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <span className="inline-flex min-h-11 items-center rounded-full bg-teal-50 px-4 py-2 font-semibold text-teal-900 ring-1 ring-teal-200">
+        <span className="inline-flex min-h-11 items-center rounded-lg bg-teal-50 px-4 py-2 font-semibold text-teal-900 shadow-inner ring-1 ring-inset ring-teal-200">
           {t.dosageLabels[dosage - 1]}
         </span>
         <button
           type="button"
           onClick={() => { stopAudio(); onExit(); }}
-          className="min-h-11 rounded-full bg-white px-4 py-2 text-sm font-semibold text-teal-900 ring-1 ring-teal-200 transition hover:bg-teal-100"
+          className="min-h-11 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-teal-900 shadow-sm ring-1 ring-teal-200 transition hover:bg-teal-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
         >
           {t.mixedExit}
         </button>

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { FilterControls } from "@/components/FilterControls";
+import { BookSelect } from "@/components/reader/LanguageSelect";
 import {
   resetLearnedPrefs,
   useLearnedPrefs,
@@ -205,18 +206,19 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                 </h3>
                 <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
                   <span>🌐 {t.uiLanguage}</span>
-                  <select
+                  <BookSelect
                     aria-label={t.uiLanguage}
                     value={uiLang}
-                    onChange={(event) => setUiLang(event.target.value as Lang)}
-                    className="rounded-full border border-amber-200 bg-white px-4 py-2 font-semibold text-stone-800"
+                    onChange={(event) =>
+                      setUiLang(event.target.value as Lang)
+                    }
                   >
                     {LANGS.map((lang) => (
                       <option key={lang} value={lang}>
                         {LANG_LABELS[lang]}
                       </option>
                     ))}
-                  </select>
+                  </BookSelect>
                 </label>
                 <div className="space-y-1">
                   <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
