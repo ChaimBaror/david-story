@@ -1,0 +1,936 @@
+{
+ "characters": {
+  "cloud": {
+   "names": {
+    "ar": "الغيمة الناعمة",
+    "en": "the soft cloud",
+    "es": "la nube suave",
+    "fr": "le nuage doux",
+    "he": "הענן הרך"
+   },
+   "vocative": {
+    "ar": "أيتها الغيمة الناعمة",
+    "en": "soft cloud",
+    "es": "nube suave",
+    "fr": "nuage doux",
+    "he": "ענן רך"
+   }
+  },
+  "moon": {
+   "names": {
+    "ar": "القمر المستدير",
+    "en": "the round moon",
+    "es": "la luna redonda",
+    "fr": "la lune ronde",
+    "he": "הירח העגול"
+   },
+   "vocative": {
+    "ar": "أيها القمر المستدير",
+    "en": "round moon",
+    "es": "luna redonda",
+    "fr": "lune ronde",
+    "he": "ירח עגול"
+   }
+  },
+  "owl": {
+   "names": {
+    "ar": "البومة المستيقظة",
+    "en": "the awake owl",
+    "es": "el búho despierto",
+    "fr": "le hibou éveillé",
+    "he": "הינשוף הער"
+   },
+   "vocative": {
+    "ar": "أيتها البومة المستيقظة",
+    "en": "awake owl",
+    "es": "búho despierto",
+    "fr": "hibou éveillé",
+    "he": "ינשוף ער"
+   }
+  },
+  "star": {
+   "names": {
+    "ar": "النجمة الصغيرة",
+    "en": "Little Star",
+    "es": "La Estrellita",
+    "fr": "La Petite Étoile",
+    "he": "הכוכב הקטן"
+   },
+   "vocative": {
+    "ar": "أيتها النجمة الصغيرة",
+    "en": "little star",
+    "es": "estrellita",
+    "fr": "petite étoile",
+    "he": "כוכב קטן"
+   }
+  }
+ },
+ "comment": "Mixed-language story content. Each line exists in all five story languages (he/en/es/fr/ar); the reader composes a page from the reader's base language, target language and dosage level. {character} placeholders use the character's localized name, {character!} the vocative (greeting) form, {reader} the reader's own name adapted per language. audioText is what is actually recorded when the displayed text contains {reader} (a personal name cannot be pre-recorded); short is the greeting-word version shown/spoken at dosage 1.",
+ "concepts": [
+  {
+   "forms": {
+    "ar": "مرحبا",
+    "en": "hello",
+    "es": "hola",
+    "fr": "bonjour",
+    "he": "שלום"
+   },
+   "id": "hello",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "مرحبا"
+    ],
+    "en": [
+     "hello"
+    ],
+    "es": [
+     "hola"
+    ],
+    "fr": [
+     "bonjour"
+    ],
+    "he": [
+     "שלום"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "ليلة سعيدة",
+    "en": "good night",
+    "es": "buenas noches",
+    "fr": "bonne nuit",
+    "he": "לילה טוב"
+   },
+   "id": "good-night",
+   "topic": "greetings",
+   "variants": {
+    "ar": [
+     "ليلة",
+     "سعيدة"
+    ],
+    "en": [
+     "good",
+     "night"
+    ],
+    "es": [
+     "buenas",
+     "noches"
+    ],
+    "fr": [
+     "bonne",
+     "nuit"
+    ],
+    "he": [
+     "לילה",
+     "טוב"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "نجمة",
+    "en": "star",
+    "es": "estrella",
+    "fr": "étoile",
+    "he": "כוכב"
+   },
+   "id": "star",
+   "topic": "night",
+   "variants": {
+    "ar": [
+     "نجمة",
+     "النجمة"
+    ],
+    "en": [
+     "star"
+    ],
+    "es": [
+     "estrella",
+     "estrellita"
+    ],
+    "fr": [
+     "étoile"
+    ],
+    "he": [
+     "כוכב",
+     "הכוכב"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "غيمة",
+    "en": "cloud",
+    "es": "nube",
+    "fr": "nuage",
+    "he": "ענן"
+   },
+   "id": "cloud",
+   "topic": "night",
+   "variants": {
+    "ar": [
+     "غيمة",
+     "الغيمة",
+     "للغيمة"
+    ],
+    "en": [
+     "cloud"
+    ],
+    "es": [
+     "nube"
+    ],
+    "fr": [
+     "nuage"
+    ],
+    "he": [
+     "ענן",
+     "הענן",
+     "לענן"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "القمر",
+    "en": "moon",
+    "es": "luna",
+    "fr": "lune",
+    "he": "ירח"
+   },
+   "id": "moon",
+   "topic": "night",
+   "variants": {
+    "ar": [
+     "القمر",
+     "للقمر"
+    ],
+    "en": [
+     "moon"
+    ],
+    "es": [
+     "luna"
+    ],
+    "fr": [
+     "lune"
+    ],
+    "he": [
+     "ירח",
+     "הירח",
+     "לירח"
+    ]
+   }
+  },
+  {
+   "forms": {
+    "ar": "النوم",
+    "en": "sleep",
+    "es": "dormir",
+    "fr": "dormir",
+    "he": "לישון"
+   },
+   "id": "sleep",
+   "topic": "night",
+   "variants": {
+    "ar": [
+     "النوم",
+     "نومك"
+    ],
+    "en": [
+     "sleep"
+    ],
+    "es": [
+     "dormir",
+     "duermas"
+    ],
+    "fr": [
+     "dormir"
+    ],
+    "he": [
+     "לישון"
+    ]
+   }
+  }
+ ],
+ "readerNames": {
+  "comment": "Known first names with their customary form per language. Lookup matches any form, case-insensitive. Unknown names keep the reader's own spelling in every language (editable in the UI).",
+  "fallback": {
+   "ar": "صديقي",
+   "en": "friend",
+   "es": "amigo",
+   "fr": "ami",
+   "he": "חבר"
+  },
+  "names": [
+   {
+    "ar": "حاييم",
+    "en": "Chaim",
+    "es": "Jaime",
+    "fr": "Haïm",
+    "he": "חיים"
+   },
+   {
+    "ar": "داود",
+    "en": "David",
+    "es": "David",
+    "fr": "David",
+    "he": "דוד"
+   },
+   {
+    "ar": "تمارا",
+    "en": "Tamar",
+    "es": "Tamara",
+    "fr": "Tamara",
+    "he": "תמר"
+   },
+   {
+    "ar": "موسى",
+    "en": "Moses",
+    "es": "Moisés",
+    "fr": "Moïse",
+    "he": "משה"
+   },
+   {
+    "ar": "نوعا",
+    "en": "Noa",
+    "es": "Noa",
+    "fr": "Noa",
+    "he": "נועה"
+   },
+   {
+    "ar": "يوسف",
+    "en": "Joseph",
+    "es": "José",
+    "fr": "Joseph",
+    "he": "יוסף"
+   },
+   {
+    "ar": "مريم",
+    "en": "Miriam",
+    "es": "María",
+    "fr": "Marie",
+    "he": "מרים"
+   },
+   {
+    "ar": "إبراهيم",
+    "en": "Abraham",
+    "es": "Abraham",
+    "fr": "Abraham",
+    "he": "אברהם"
+   },
+   {
+    "ar": "سارة",
+    "en": "Sarah",
+    "es": "Sara",
+    "fr": "Sarah",
+    "he": "שרה"
+   },
+   {
+    "ar": "يعقوب",
+    "en": "Jacob",
+    "es": "Jacobo",
+    "fr": "Jacob",
+    "he": "יעקב"
+   },
+   {
+    "ar": "راحيل",
+    "en": "Rachel",
+    "es": "Raquel",
+    "fr": "Rachel",
+    "he": "רחל"
+   },
+   {
+    "ar": "ليا",
+    "en": "Leah",
+    "es": "Lea",
+    "fr": "Léa",
+    "he": "לאה"
+   }
+  ]
+ },
+ "stories": {
+  "little-star-goes-to-sleep": {
+   "concepts": [
+    "hello",
+    "good-night",
+    "star",
+    "cloud",
+    "moon",
+    "sleep"
+   ],
+   "pages": [
+    {
+     "image": "/stories/little-star-goes-to-sleep/page-01.svg",
+     "lines": [
+      {
+       "concepts": [
+        "star",
+        "sleep"
+       ],
+       "id": "p1-narrator",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تتثاءب {star}. حان وقت النوم.",
+        "en": "{star} yawns. It is time to sleep.",
+        "es": "{star} bosteza. Es hora de dormir.",
+        "fr": "{star} bâille. Il est temps de dormir.",
+        "he": "{star} מפהק. הגיע הזמן לישון."
+       }
+      },
+      {
+       "audioText": {
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
+       },
+       "concepts": [
+        "hello"
+       ],
+       "id": "p1-hello",
+       "minDosage": 2,
+       "short": {
+        "ar": "مرحبا!",
+        "en": "Hello!",
+        "es": "¡Hola!",
+        "fr": "Bonjour !",
+        "he": "שלום!"
+       },
+       "speaker": "star",
+       "text": {
+        "ar": "مرحبا، {reader}!",
+        "en": "Hello, {reader}!",
+        "es": "¡Hola, {reader}!",
+        "fr": "Bonjour, {reader} !",
+        "he": "שלום, {reader}!"
+       }
+      },
+      {
+       "audioText": {
+        "ar": "النجمة تقول لك مرحبا.",
+        "en": "The star is saying hello to you.",
+        "es": "La estrella te dice hola.",
+        "fr": "L'étoile te dit bonjour.",
+        "he": "הכוכב אומר לך שלום."
+       },
+       "concepts": [
+        "hello",
+        "star"
+       ],
+       "id": "p1-echo",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "النجمة تقول لك مرحبا، {reader}.",
+        "en": "The star is saying hello to you, {reader}.",
+        "es": "La estrella te dice hola, {reader}.",
+        "fr": "L'étoile te dit bonjour, {reader}.",
+        "he": "הכוכב אומר לך שלום, {reader}."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/little-star-goes-to-sleep/page-02.svg",
+     "lines": [
+      {
+       "concepts": [
+        "star",
+        "cloud"
+       ],
+       "id": "p2-narrator",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تنظر {star} إلى {cloud}.",
+        "en": "{star} looks at {cloud}.",
+        "es": "{star} mira {cloud}.",
+        "fr": "{star} regarde {cloud}.",
+        "he": "{star} מסתכל על {cloud}."
+       }
+      },
+      {
+       "concepts": [
+        "good-night",
+        "cloud"
+       ],
+       "id": "p2-goodnight",
+       "minDosage": 2,
+       "short": {
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
+       },
+       "speaker": "star",
+       "text": {
+        "ar": "ليلة سعيدة، {cloud!}!",
+        "en": "Good night, {cloud!}!",
+        "es": "¡Buenas noches, {cloud!}!",
+        "fr": "Bonne nuit, {cloud!} !",
+        "he": "לילה טוב, {cloud!}!"
+       }
+      },
+      {
+       "concepts": [
+        "good-night",
+        "cloud"
+       ],
+       "id": "p2-echo",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "النجمة تقول ليلة سعيدة للغيمة الناعمة.",
+        "en": "The star says good night to the soft cloud.",
+        "es": "La estrella dice buenas noches a la nube suave.",
+        "fr": "L'étoile dit bonne nuit au nuage doux.",
+        "he": "הכוכב אומר לילה טוב לענן הרך."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/little-star-goes-to-sleep/page-03.svg",
+     "lines": [
+      {
+       "concepts": [
+        "star",
+        "moon"
+       ],
+       "id": "p3-narrator",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تنظر {star} إلى {moon}.",
+        "en": "{star} looks at {moon}.",
+        "es": "{star} mira {moon}.",
+        "fr": "{star} regarde {moon}.",
+        "he": "{star} מסתכל על {moon}."
+       }
+      },
+      {
+       "concepts": [
+        "good-night",
+        "moon"
+       ],
+       "id": "p3-goodnight",
+       "minDosage": 2,
+       "short": {
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
+       },
+       "speaker": "star",
+       "text": {
+        "ar": "ليلة سعيدة، {moon!}!",
+        "en": "Good night, {moon!}!",
+        "es": "¡Buenas noches, {moon!}!",
+        "fr": "Bonne nuit, {moon!} !",
+        "he": "לילה טוב, {moon!}!"
+       }
+      },
+      {
+       "concepts": [
+        "good-night",
+        "moon"
+       ],
+       "id": "p3-echo",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "النجمة تقول ليلة سعيدة للقمر المستدير.",
+        "en": "The star says good night to the round moon.",
+        "es": "La estrella dice buenas noches a la luna redonda.",
+        "fr": "L'étoile dit bonne nuit à la lune ronde.",
+        "he": "הכוכב אומר לילה טוב לירח העגול."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/little-star-goes-to-sleep/page-04.svg",
+     "lines": [
+      {
+       "concepts": [
+        "star"
+       ],
+       "id": "p4-narrator",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تنظر {star} إلى {owl}.",
+        "en": "{star} looks at {owl}.",
+        "es": "{star} mira {owl}.",
+        "fr": "{star} regarde {owl}.",
+        "he": "{star} מסתכל על {owl}."
+       }
+      },
+      {
+       "concepts": [
+        "good-night"
+       ],
+       "id": "p4-goodnight",
+       "minDosage": 2,
+       "short": {
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
+       },
+       "speaker": "star",
+       "text": {
+        "ar": "ليلة سعيدة، {owl!}!",
+        "en": "Good night, {owl!}!",
+        "es": "¡Buenas noches, {owl!}!",
+        "fr": "Bonne nuit, {owl!} !",
+        "he": "לילה טוב, {owl!}!"
+       }
+      },
+      {
+       "concepts": [
+        "good-night"
+       ],
+       "id": "p4-echo",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "النجمة تقول ليلة سعيدة للبومة المستيقظة.",
+        "en": "The star says good night to the awake owl.",
+        "es": "La estrella dice buenas noches al búho despierto.",
+        "fr": "L'étoile dit bonne nuit au hibou éveillé.",
+        "he": "הכוכב אומר לילה טוב לינשוף הער."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/little-star-goes-to-sleep/page-05.svg",
+     "lines": [
+      {
+       "concepts": [
+        "star"
+       ],
+       "id": "p5-narrator",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تنظر {star} إلى البحر الهادئ.",
+        "en": "{star} looks at the quiet sea.",
+        "es": "{star} mira el mar tranquilo.",
+        "fr": "{star} regarde la mer calme.",
+        "he": "{star} מסתכל על הים השקט."
+       }
+      },
+      {
+       "concepts": [
+        "good-night"
+       ],
+       "id": "p5-goodnight",
+       "minDosage": 2,
+       "short": {
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
+       },
+       "speaker": "star",
+       "text": {
+        "ar": "ليلة سعيدة، أيها البحر الهادئ!",
+        "en": "Good night, quiet sea!",
+        "es": "¡Buenas noches, mar tranquilo!",
+        "fr": "Bonne nuit, mer calme !",
+        "he": "לילה טוב, ים שקט!"
+       }
+      },
+      {
+       "concepts": [
+        "good-night"
+       ],
+       "id": "p5-echo",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "النجمة تقول ليلة سعيدة للبحر الهادئ.",
+        "en": "The star says good night to the quiet sea.",
+        "es": "La estrella dice buenas noches al mar tranquilo.",
+        "fr": "L'étoile dit bonne nuit à la mer calme.",
+        "he": "הכוכב אומר לילה טוב לים השקט."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/little-star-goes-to-sleep/page-06.svg",
+     "lines": [
+      {
+       "concepts": [
+        "star"
+       ],
+       "id": "p6-narrator",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تنظر {star} إلى بيت صغير ذي نافذة مضيئة.",
+        "en": "{star} looks at a little house with a lit window.",
+        "es": "{star} mira una casita con una ventana iluminada.",
+        "fr": "{star} regarde une petite maison à la fenêtre éclairée.",
+        "he": "{star} מסתכל על בית קטן עם חלון מואר."
+       }
+      },
+      {
+       "concepts": [
+        "good-night"
+       ],
+       "id": "p6-goodnight",
+       "minDosage": 2,
+       "short": {
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
+       },
+       "speaker": "star",
+       "text": {
+        "ar": "ليلة سعيدة، أيها البيت الصغير ذو النافذة المضيئة!",
+        "en": "Good night, little house with a lit window!",
+        "es": "¡Buenas noches, casita con una ventana iluminada!",
+        "fr": "Bonne nuit, petite maison à la fenêtre éclairée !",
+        "he": "לילה טוב, בית קטן עם חלון מואר!"
+       }
+      },
+      {
+       "concepts": [
+        "good-night"
+       ],
+       "id": "p6-echo",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "النجمة تقول ليلة سعيدة للبيت الصغير.",
+        "en": "The star says good night to the little house.",
+        "es": "La estrella dice buenas noches a la casita.",
+        "fr": "L'étoile dit bonne nuit à la petite maison.",
+        "he": "הכוכב אומר לילה טוב לבית הקטן."
+       }
+      }
+     ]
+    },
+    {
+     "image": "/stories/little-star-goes-to-sleep/page-07.svg",
+     "lines": [
+      {
+       "concepts": [
+        "star"
+       ],
+       "id": "p7-narrator",
+       "minDosage": 3,
+       "speaker": "narrator",
+       "text": {
+        "ar": "تغمض {star} عينيها. ششش...",
+        "en": "{star} closes its eyes. Shhh...",
+        "es": "{star} cierra los ojos. Shhh...",
+        "fr": "{star} ferme les yeux. Chut...",
+        "he": "{star} עוצם עיניים. ששש..."
+       }
+      },
+      {
+       "audioText": {
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
+       },
+       "concepts": [
+        "good-night"
+       ],
+       "id": "p7-goodnight",
+       "minDosage": 2,
+       "short": {
+        "ar": "ليلة سعيدة!",
+        "en": "Good night!",
+        "es": "¡Buenas noches!",
+        "fr": "Bonne nuit !",
+        "he": "לילה טוב!"
+       },
+       "speaker": "star",
+       "text": {
+        "ar": "ليلة سعيدة، {reader}!",
+        "en": "Good night, {reader}!",
+        "es": "¡Buenas noches, {reader}!",
+        "fr": "Bonne nuit, {reader} !",
+        "he": "לילה טוב, {reader}!"
+       }
+      },
+      {
+       "audioText": {
+        "ar": "الآن حان وقت نومك أيضا. ليلة سعيدة.",
+        "en": "Now it is time for you to sleep too. Good night.",
+        "es": "Ahora también es hora de que duermas. Buenas noches.",
+        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi. Bonne nuit.",
+        "he": "עכשיו זמן לישון גם בשבילך. לילה טוב."
+       },
+       "concepts": [
+        "sleep",
+        "good-night"
+       ],
+       "id": "p7-echo",
+       "minDosage": 4,
+       "speaker": "narrator",
+       "text": {
+        "ar": "الآن حان وقت نومك أيضا، {reader}. ليلة سعيدة.",
+        "en": "Now it is time for you to sleep too, {reader}. Good night.",
+        "es": "Ahora también es hora de que duermas, {reader}. Buenas noches.",
+        "fr": "Maintenant, c'est aussi l'heure de dormir pour toi, {reader}. Bonne nuit.",
+        "he": "עכשיו זמן לישון גם בשבילך, {reader}. לילה טוב."
+       }
+      }
+     ]
+    }
+   ],
+   "topic": "night+greetings",
+   "titles": {
+    "he": "הכוכב הקטן הולך לישון",
+    "en": "The Little Star Goes to Sleep",
+    "es": "La estrellita se va a dormir",
+    "fr": "La petite étoile va dormir",
+    "ar": "النجمة الصغيرة تذهب إلى النوم"
+   }
+  }
+ },
+ "transliteration": {
+  "cloud": {
+   "he": "קלאוד"
+  },
+  "comment": "Token -> how it is read in Hebrew letters (he) and Latin letters (latin). Used only when base and target use different scripts.",
+  "good": {
+   "he": "גוד"
+  },
+  "hello": {
+   "he": "הלו"
+  },
+  "little": {
+   "he": "ליטל"
+  },
+  "moon": {
+   "he": "מון"
+  },
+  "night": {
+   "he": "נייט"
+  },
+  "owl": {
+   "he": "אאול"
+  },
+  "round": {
+   "he": "ראונד"
+  },
+  "sleep": {
+   "he": "סליפ"
+  },
+  "soft": {
+   "he": "סופט"
+  },
+  "star": {
+   "he": "סטאר"
+  },
+  "הירח": {
+   "latin": "ha-yareach"
+  },
+  "הכוכב": {
+   "latin": "ha-kokhav"
+  },
+  "הענן": {
+   "latin": "he-anan"
+  },
+  "הקטן": {
+   "latin": "ha-katan"
+  },
+  "טוב": {
+   "latin": "tov"
+  },
+  "ינשוף": {
+   "latin": "yanshuf"
+  },
+  "ירח": {
+   "latin": "yareach"
+  },
+  "כוכב": {
+   "latin": "kokhav"
+  },
+  "לילה": {
+   "latin": "layla"
+  },
+  "לישון": {
+   "latin": "lishon"
+  },
+  "עגול": {
+   "latin": "agol"
+  },
+  "ענן": {
+   "latin": "anan"
+  },
+  "רך": {
+   "latin": "rakh"
+  },
+  "שלום": {
+   "latin": "shalom"
+  },
+  "البومة": {
+   "he": "אל־בומה",
+   "latin": "al-buma"
+  },
+  "الصغيرة": {
+   "he": "א־סע'ירה",
+   "latin": "as-saghira"
+  },
+  "الغيمة": {
+   "he": "אל־ע'ימה",
+   "latin": "al-ghayma"
+  },
+  "القمر": {
+   "he": "אל־קמר",
+   "latin": "al-qamar"
+  },
+  "المستدير": {
+   "he": "אל־מוסתדיר",
+   "latin": "al-mustadir"
+  },
+  "الناعمة": {
+   "he": "א־נאעמה",
+   "latin": "an-na'ima"
+  },
+  "النجمة": {
+   "he": "א־נג'מה",
+   "latin": "an-najma"
+  },
+  "النوم": {
+   "he": "א־נום",
+   "latin": "an-nawm"
+  },
+  "سعيدة": {
+   "he": "סעידה",
+   "latin": "sa'ida"
+  },
+  "ليلة": {
+   "he": "לילה",
+   "latin": "layla"
+  },
+  "مرحبا": {
+   "he": "מרחבא",
+   "latin": "marhaba"
+  },
+  "نجمة": {
+   "he": "נג'מה",
+   "latin": "najma"
+  }
+ }
+}
