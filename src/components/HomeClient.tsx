@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { LoadMore } from "@/components/LoadMore";
 import { StoryCard } from "@/components/StoryCard";
 import { StorySearch } from "@/components/StorySearch";
 import { PartnerSection } from "@/components/PartnerSection";
@@ -78,6 +79,12 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
       .sort((a, b) => b.boost.factor - a.boost.factor);
   }, [approvedStories, prefs, learned]);
 
+  // Library scroll pagination: 6 cards per page, reset on filter change.
+  const prefsKey = JSON.stringify(prefs);
+  const [pageState, setPageState] = useState({ key: prefsKey, pages: 1 });
+  const libraryPages = pageState.key === prefsKey ? pageState.pages : 1;
+  const visiblePage = visible.slice(0, libraryPages * 6);
+
   return (
     <div className="space-y-10">
       <StorySearch />
@@ -108,7 +115,7 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
           </p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            {visible.map(({ story, boost }) => (
+            {visiblePage.map(({ story, boost }) => (
               <StoryCard
                 key={story.id}
                 story={story}
@@ -123,6 +130,15 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
                 }
               />
             ))}
+          </div>
+        )}
+        {visible.length > visiblePage.length && (
+          <div className="mt-4">
+            <LoadMore
+              onLoadMore={() =>
+                setPageState({ key: prefsKey, pages: libraryPages + 1 })
+              }
+            />
           </div>
         )}
       </section>

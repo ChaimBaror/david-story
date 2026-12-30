@@ -365,6 +365,77 @@ export function rankPartnerBooks(
   return { newestForYou, recommended, allNewest };
 }
 
+export interface PagedPartnerRails extends PartnerRails {
+  /** Another page exists beyond the ones already allocated. */
+  hasMore: boolean;
+}
+
+/**
+ * Rails with scroll pagination: `pages` pages of `pageSize` per rail.
+ * Allocation runs in rounds (newest page, recommended page, …) from
+ * each rail's full diversified ordering, skipping books already shown
+ * in either rail — so growing `pages` only appends: ranked order is
+ * preserved, shown cards never move or repeat, rails never overlap.
+ */
+export function rankPartnerBooksPaged(
+  books: PartnerBook[],
+  profile: PreferenceProfile,
+  feedback: Feedback,
+  now: number = Date.now(),
+  pages = 1,
+  learned?: LearnedPrefs,
+  pageSize = 6,
+): PagedPartnerRails {
+  const visible = filterPartnerBooks(books, profile, feedback);
+  const scored = visible.map((b) => scoreBook(b, profile, feedback, now, learned));
+  const inGate = scored.filter((r) => !ageFit(r.book, profile.age).hard);
+
+  const byNewest = [...inGate].sort((a, b) => {
+    if (profile.sort === "popular") {
+      return (b.book.viewCount ?? 0) - (a.book.viewCount ?? 0);
+    }
+    if (profile.sort === "title") {
+      return a.book.title.localeCompare(b.book.title, "he");
+    }
+    return (
+      b.recency * Math.sqrt(b.match) * b.novelty -
+      a.recency * Math.sqrt(a.match) * a.novelty
+    );
+  });
+  const byMatch = [...inGate].sort(
+    (a, b) =>
+      b.match * (0.5 + b.recency) * b.novelty -
+      a.match * (0.5 + a.recency) * a.novelty,
+  );
+  const newestOrder = diversify(byNewest, byNewest.length);
+  const matchOrder = diversify(byMatch, byMatch.length);
+
+  const allocated = new Set<string>();
+  const newestForYou: RankedBook[] = [];
+  const recommended: RankedBook[] = [];
+  const takePage = (order: RankedBook[], into: RankedBook[]) => {
+    let taken = 0;
+    for (const item of order) {
+      if (taken >= pageSize) break;
+      if (allocated.has(item.book.slug)) continue;
+      allocated.add(item.book.slug);
+      into.push(item);
+      taken += 1;
+    }
+  };
+  for (let round = 0; round < Math.max(1, pages); round += 1) {
+    takePage(newestOrder, newestForYou);
+    takePage(matchOrder, recommended);
+  }
+  const hasMore = inGate.some((r) => !allocated.has(r.book.slug));
+
+  const allNewest = [...scored].sort((a, b) =>
+    (b.book.publishedAt ?? "").localeCompare(a.book.publishedAt ?? ""),
+  );
+
+  return { newestForYou, recommended, allNewest, hasMore };
+}
+
 /** Apply a feedback action, returning new feedback with learned weights. */
 export function applyFeedback(
   feedback: Feedback,

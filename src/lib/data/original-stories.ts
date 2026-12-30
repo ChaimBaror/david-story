@@ -9,6 +9,7 @@ export const ORIGINAL_STORIES: StoryInput[] = [
     audience: "adults",
     ageGroup: "18+",
     minutes: 10,
+    publishedAt: "2026-12-29",
     featured: false,
     topics: ["עבודה", "עיר", "אוכל"],
     values: ["סבלנות", "קהילה", "זיכרון"],

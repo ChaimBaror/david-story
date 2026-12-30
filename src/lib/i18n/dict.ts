@@ -128,6 +128,7 @@ export interface Dict {
   partnerSortPopular: string;
   partnerSortTitle: string;
   partnerNoResults: string;
+  loadMore: string;
   searchPlaceholder: string;
   searchNoResults: string;
   reasonNew: string;
@@ -301,6 +302,7 @@ const he: Dict = {
   partnerSortPopular: "הכי נקרא",
   partnerSortTitle: "לפי שם",
   partnerNoResults: "אין סיפורים שמתאימים לפילטרים — נסו לרכך אותם בהגדרות ⚙️",
+  loadMore: "עוד סיפורים",
   searchPlaceholder: "🔎 חיפוש סיפור…",
   searchNoResults: "לא נמצא סיפור כזה",  reasonNew: "✨ חדש",
   reasonAge: "מתאים לגיל {age}",
@@ -515,6 +517,7 @@ const en: Dict = {
   partnerSortPopular: "Most read",
   partnerSortTitle: "Title",
   partnerNoResults: "No stories match the filters — try relaxing them in Settings ⚙️",
+  loadMore: "More stories",
   searchPlaceholder: "🔎 Search a story…",
   searchNoResults: "No such story found",  reasonNew: "✨ New",
   reasonAge: "Fits age {age}",
@@ -729,6 +732,7 @@ const es: Dict = {
   partnerSortPopular: "Más leídos",
   partnerSortTitle: "Título",
   partnerNoResults: "Ningún cuento coincide con los filtros: prueba a relajarlos en Ajustes ⚙️",
+  loadMore: "Más cuentos",
   searchPlaceholder: "🔎 Buscar un cuento…",
   searchNoResults: "No se encontró ese cuento",  reasonNew: "✨ Nuevo",
   reasonAge: "Para {age} años",
@@ -943,6 +947,7 @@ const fr: Dict = {
   partnerSortPopular: "Plus lues",
   partnerSortTitle: "Titre",
   partnerNoResults: "Aucune histoire ne correspond aux filtres — essayez de les assouplir dans les Réglages ⚙️",
+  loadMore: "Plus d'histoires",
   searchPlaceholder: "🔎 Rechercher une histoire…",
   searchNoResults: "Histoire introuvable",
   reasonNew: "✨ Nouveau",
