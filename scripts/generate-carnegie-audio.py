@@ -8,7 +8,7 @@ Input:  scripts/carnegie-<slug>.json  ({slug, voices, pages[].segments[]})
 Output: public/stories/<slug>/audio/<lang>/page-NN.mp3.b64
         scripts/<slug>-narration.json
 """
-import base64, json, os, subprocess, sys, time, urllib.request, wave
+import array, base64, json, math, os, subprocess, sys, time, urllib.request, wave
 sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
 from dynamic_credentials import add_surrogate_to_request, read_json_response
 
@@ -70,6 +70,60 @@ def duration(path):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
         "format=duration", "-of", "csv=p=0", path]).decode().strip())
 
+def clean_pcm(pcm, rate=24000):
+    """Remove start-of-page noise from Gemini TTS PCM (16-bit mono).
+
+    Some models prepend an identical ~1ms click burst (peak ~0.86) that
+    MP3 encoding smears into an audible thump; others lead with ~300ms
+    of low hiss before speech. Trim leading hiss/silence to 70ms before
+    the first sustained speech, zero the click zone, and apply a short
+    fade-in (35ms) plus fade-out (20ms) so pages start/end softly.
+    Returns (cleaned_pcm_bytes, trimmed_seconds).
+    """
+    x = array.array("h"); x.frombytes(pcm[:len(pcm) // 2 * 2])
+    win = rate // 200  # 5ms windows
+    def rms_db(i):
+        seg = x[i * win:(i + 1) * win]
+        if not seg: return -180.0
+        return 10 * math.log10(sum(v * v for v in seg) / len(seg) / 32768**2 + 1e-18)
+    onset_ms = 0
+    # Speech onset: 30ms sustained above -38dB, searching from 5ms so
+    # the click burst (and its MP3 smear, an isolated loud blip followed
+    # by quiet) never counts as speech.
+    for i in range(1, min(len(x) // win - 5, 400)):
+        if all(rms_db(i + k) > -38 for k in range(6)):
+            onset_ms = i * 5
+            break
+    trim_ms = max(0, onset_ms - 70)
+    # Guard: never trim into real speech. A loud window after the 40ms
+    # click-smear zone but before the trim point means speech started
+    # earlier than the sustained-onset detector thought.
+    for i in range(8, trim_ms // 5):
+        if rms_db(i) > -35:
+            trim_ms = max(0, i * 5 - 70)
+            break
+    trim = trim_ms * rate // 1000
+    x = x[trim:]
+    for i in range(min(rate * 2 // 1000, len(x))):  # zero 2ms click zone
+        x[i] = 0
+    fade_in = min(rate * 35 // 1000, len(x))
+    for i in range(fade_in):
+        x[i] = int(x[i] * 0.5 * (1 - math.cos(math.pi * i / fade_in)))
+    fade_out = min(rate * 20 // 1000, len(x))
+    for i in range(fade_out):
+        j = len(x) - 1 - i
+        x[j] = int(x[j] * 0.5 * (1 - math.cos(math.pi * i / fade_out)))
+    return x.tobytes(), trim / rate
+
+def clean_wav(src, dst):
+    with wave.open(src) as w:
+        pcm = w.readframes(w.getnframes())
+    cleaned, trimmed = clean_pcm(pcm)
+    with wave.open(dst, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+        w.writeframes(cleaned)
+    return trimmed
+
 def word_starts(text, dur):
     words = text.split(" ")
     weights = [max(len(w), 2) + (3 if w.endswith((".", "!", "?", ":")) else 0) for w in words]
@@ -101,8 +155,12 @@ def main(slug):
                 time.sleep(21)  # free-tier pacing
             else:
                 print("CACHE", lang, pi, f"{duration(wav):.1f}s", flush=True)
+            clean = cache_path(slug, lang, pi, "clean.wav")
+            trimmed = clean_wav(wav, clean)
+            if trimmed:
+                print("TRIM", lang, pi, f"{trimmed:.2f}s", flush=True)
             mp3 = cache_path(slug, lang, pi, "mp3")
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-codec:a",
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-codec:a",
                             "libmp3lame", "-b:a", "48k", "-ac", "1", mp3], check=True)
             outdir = os.path.join(ROOT, f"public/stories/{slug}/audio", lang)
             os.makedirs(outdir, exist_ok=True)
@@ -112,7 +170,7 @@ def main(slug):
             text = " ".join(s[lang] for s in page["segments"])
             narration[lang].append({
                 "audio": f"/stories/{slug}/audio/{lang}/page-{pi:02d}.mp3.b64",
-                "starts": word_starts(text, duration(wav))})
+                "starts": word_starts(text, duration(clean))})
             print(lang, pi, flush=True)
     json.dump({slug: narration},
               open(os.path.join(ROOT, f"scripts/{slug}-narration.json"), "w"),
