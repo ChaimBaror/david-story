@@ -56,13 +56,13 @@ function PartnerCover({ book }: { book: PartnerBook }) {
   const art = artFor(book);
   return (
     <div
-      className={`relative flex aspect-[3/4] w-24 shrink-0 items-center justify-center self-start overflow-hidden rounded-2xl bg-gradient-to-br text-4xl ring-1 ring-amber-100 sm:w-28 ${art.gradient}`}
+      className={`relative flex aspect-[3/4] w-20 shrink-0 items-center justify-center self-start overflow-hidden rounded-2xl bg-gradient-to-br text-4xl ring-1 ring-amber-100 sm:w-28 ${art.gradient}`}
     >
       {book.coverUrl ? (
         <PartnerImage
           src={book.coverUrl}
           alt={book.title}
-          sizes="(max-width: 640px) 96px, 112px"
+          sizes="(max-width: 640px) 80px, 112px"
           className="object-cover"
           fallback={<span aria-hidden="true">{art.emoji}</span>}
         />
@@ -138,7 +138,7 @@ export function PartnerSection() {
     return (
       <article
         key={book.slug}
-        className="relative flex h-full gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300 focus-within:ring-2 focus-within:ring-amber-400 sm:gap-4"
+        className="relative flex h-full min-w-0 gap-3 rounded-3xl bg-white p-3.5 sm:p-4 shadow-sm ring-1 ring-amber-100 transition hover:shadow-md hover:ring-amber-300 focus-within:ring-2 focus-within:ring-amber-400 sm:gap-4"
       >
         {/* Favorite + dismiss live in the card's top corners
             (favorite top-start over the cover, ✕ top-end),
@@ -152,7 +152,7 @@ export function PartnerSection() {
             setFeedback(applyFeedback(feedback, book, "favorite"));
             track(book, "favorite");
           }}
-          className={`absolute start-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full text-base shadow-sm ring-1 backdrop-blur transition ${
+          className={`absolute start-2.5 top-2.5 z-10 flex h-11 w-11 sm:start-3 sm:top-3 sm:h-10 sm:w-10 items-center justify-center rounded-full text-base shadow-sm ring-1 backdrop-blur transition ${
             isFavorite
               ? "bg-rose-100/90 ring-rose-300"
               : "bg-white/85 ring-amber-200 hover:bg-rose-50"
@@ -168,7 +168,7 @@ export function PartnerSection() {
             setFeedback(applyFeedback(feedback, book, "notInterested"));
             track(book, "notInterested");
           }}
-          className="absolute end-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-sm text-stone-500 shadow-sm ring-1 ring-amber-200 backdrop-blur transition hover:bg-amber-100 hover:text-stone-700"
+          className="absolute end-2.5 top-2.5 z-10 flex h-11 w-11 sm:end-3 sm:top-3 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/85 text-sm text-stone-500 shadow-sm ring-1 ring-amber-200 backdrop-blur transition hover:bg-amber-100 hover:text-stone-700"
         >
           ✕
         </button>
@@ -177,8 +177,8 @@ export function PartnerSection() {
           {/* Reserve room at the inline-end for the ✕ corner button;
               wrapper keeps UI direction so padding lands on its side
               even though the Hebrew title itself is RTL. */}
-          <div className="pe-11">
-          <h4 dir="rtl" lang="he-IL" className="text-lg leading-snug font-bold text-stone-800">
+          <div className="pe-12 sm:pe-11">
+          <h4 dir="rtl" lang="he-IL" className="text-base leading-snug font-bold break-words sm:text-lg text-stone-800">
             {/* Stretched link: the whole card opens the story.
                 Favorite/✕/source link sit above it (z-10). */}
             <Link
@@ -227,23 +227,23 @@ export function PartnerSection() {
               .map((reason, i) => (
               <span
                 key={i}
-                className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900"
+                className="max-w-full rounded-full bg-amber-100 px-2 py-0.5 text-amber-900 [overflow-wrap:anywhere]"
               >
                 {reasonLabel(reason)}
               </span>
             ))}
             {isRead && (
-              <span className="rounded-full bg-green-100 px-2 py-0.5 text-green-800">
+              <span className="max-w-full rounded-full bg-green-100 px-2 py-0.5 text-green-800 [overflow-wrap:anywhere]">
                 {t.readBadge}
               </span>
             )}
           </div>
-          <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-1 sm:pt-3">
             <a
               href={book.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative z-10 text-xs font-medium text-amber-700 hover:underline"
+              className="relative z-10 -mx-1 inline-flex min-h-11 items-center px-1 text-xs font-medium text-amber-700 hover:underline sm:min-h-0"
             >
               {t.sourceRead}
             </a>
@@ -264,7 +264,7 @@ export function PartnerSection() {
       {rails.newestForYou.length > 0 && (
         <section aria-label={t.partnerNewest}>
           <h3 className="mb-3 text-xl font-bold">{t.partnerNewest}</h3>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {rails.newestForYou.map(card)}
           </div>
         </section>
@@ -273,7 +273,7 @@ export function PartnerSection() {
       {rails.recommended.length > 0 && (
         <section aria-label={t.partnerRecommended}>
           <h3 className="mb-3 text-xl font-bold">{t.partnerRecommended}</h3>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {rails.recommended.map(card)}
           </div>
         </section>
