@@ -8,21 +8,23 @@ import {
   type ReactNode,
 } from "react";
 import { DICT, type Dict } from "@/lib/i18n/dict";
-import { LANGS, SPEECH_LANG, isRtl, type Lang } from "@/lib/types";
+import {
+  DEFAULT_UI_LANG,
+  UI_LANG_STORAGE_KEY,
+  resolveUiLang,
+} from "@/lib/language-preference";
+import { SPEECH_LANG, isRtl, type Lang } from "@/lib/types";
 
-const STORAGE_KEY = "sipurei-dod:ui-lang";
+const STORAGE_KEY = UI_LANG_STORAGE_KEY;
 const EVENT = "sipurei-dod:ui-lang";
 
-function isLang(value: string | null | undefined): value is Lang {
-  return value != null && (LANGS as readonly string[]).includes(value);
-}
-
-/** Stored choice, else browser language if supported, else Hebrew. */
+/**
+ * English-first: a stored manual choice wins; a new visitor starts in
+ * English whatever the browser says. The browser language only feeds
+ * the suggestion banner (LanguageBanner) — it never forces a switch.
+ */
 function detectUiLang(): Lang {
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (isLang(stored)) return stored;
-  const browser = window.navigator.language?.slice(0, 2).toLowerCase();
-  return isLang(browser) ? browser : "he";
+  return resolveUiLang(window.localStorage.getItem(STORAGE_KEY));
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -41,15 +43,19 @@ interface UiLangValue {
 }
 
 const UiLangContext = createContext<UiLangValue>({
-  uiLang: "he",
+  uiLang: DEFAULT_UI_LANG,
   setUiLang: () => {},
-  t: DICT.he,
+  t: DICT[DEFAULT_UI_LANG],
 });
 
 export function UiLangProvider({ children }: { children: ReactNode }) {
-  // Server snapshot is Hebrew (matches the static HTML); on the client the
-  // stored/browser language takes over right after hydration.
-  const uiLang = useSyncExternalStore(subscribe, detectUiLang, () => "he" as Lang);
+  // Server snapshot is English (matches the static HTML); on the client a
+  // stored manual choice takes over right after hydration.
+  const uiLang = useSyncExternalStore(
+    subscribe,
+    detectUiLang,
+    () => DEFAULT_UI_LANG,
+  );
   const t = DICT[uiLang];
 
   useEffect(() => {

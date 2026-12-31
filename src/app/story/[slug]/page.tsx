@@ -17,18 +17,29 @@ export async function generateMetadata({
   const { slug } = await params;
   const story = await getContentProvider().getStory(slug);
   if (!story) return {};
-  const title = story.titles.he;
-  const description = story.summaries?.he ?? title;
+  // English-first metadata; hreflang alternates seed each language.
+  const title = story.titles.en;
+  const description = story.summaries?.en ?? title;
   const images = story.coverImage ? [story.coverImage] : undefined;
   return {
     title,
     description,
+    alternates: {
+      canonical: `/story/${slug}`,
+      languages: {
+        en: `/story/${slug}?native=en&target=he`,
+        he: `/story/${slug}?native=he&target=en`,
+        es: `/story/${slug}?native=es&target=he`,
+        fr: `/story/${slug}?native=fr&target=he`,
+        "x-default": `/story/${slug}`,
+      },
+    },
     openGraph: {
       title,
       description,
       url: `/story/${slug}`,
       type: "article",
-      locale: "he_IL",
+      locale: "en_US",
       images,
     },
     twitter: { card: "summary_large_image", title, description, images },
@@ -44,8 +55,8 @@ export default async function StoryPage({
 }) {
   const { slug } = await params;
   const query = await searchParams;
-  const native = parseLang(query.native, "he");
-  const target = parseLang(query.target, "en");
+  const native = parseLang(query.native, "en");
+  const target = parseLang(query.target, "he");
 
   const story = await getContentProvider().getStory(slug);
   if (!story) notFound();

@@ -2,14 +2,28 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { SettingsButton, useSettings } from "@/components/Settings";
+import { setHomePrefs } from "@/components/useHomePrefs";
 import { lastReadHref, useLastRead } from "@/components/useLastRead";
+import { setStoryLang } from "@/components/useStoryLang";
+import { DICT } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
+import {
+  LANG_SUGGESTION_DISMISSED_KEY,
+  UI_LANG_STORAGE_KEY,
+  suggestedLang,
+} from "@/lib/language-preference";
+import { LANGS, LANG_LABELS, isRtl, type Lang } from "@/lib/types";
 
-/** Header with the site name and the one settings (⚙️) entry point. */
+/**
+ * Header: site name, the always-visible language selector (every
+ * language in its own name, one tap away on every screen — this is the
+ * one interface-language entry point), and the settings gear (desktop;
+ * mobile reaches settings via the bottom navbar).
+ */
 export function SiteHeader() {
-  const { t } = useUiLang();
+  const { uiLang, setUiLang, t } = useUiLang();
   return (
     <header className="border-b border-amber-100 bg-white/80">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
@@ -17,14 +31,96 @@ export function SiteHeader() {
           📚 {t.siteName}
         </Link>
         <div className="flex items-center gap-3">
-          <span className="hidden text-sm text-stone-500 sm:inline">
+          <span className="hidden text-sm text-stone-500 lg:inline">
             {t.tagline}
           </span>
-          {/* Mobile reaches settings via the bottom navbar — one gear only. */}
+          <label className="flex items-center gap-1.5 text-sm font-semibold text-stone-600">
+            <span aria-hidden="true">🌐</span>
+            <select
+              aria-label={t.uiLanguage}
+              value={uiLang}
+              onChange={(event) => setUiLang(event.target.value as Lang)}
+              className="rounded-full bg-white px-2.5 py-1.5 font-semibold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
+            >
+              {LANGS.map((lang) => (
+                <option key={lang} value={lang}>
+                  {LANG_LABELS[lang]}
+                </option>
+              ))}
+            </select>
+          </label>
           <SettingsButton className="hidden md:inline-block" />
         </div>
       </div>
+      <LanguageBanner />
     </header>
+  );
+}
+
+/**
+ * Gentle language offer for a new visitor whose browser prefers a
+ * supported non-English language: "שלום! להמשיך בעברית?" Accepting
+ * switches interface + story language and remembers it; dismissing
+ * hides it for good. Never a forced switch — the header selector is
+ * always there either way.
+ */
+function LanguageBanner() {
+  const { setUiLang } = useUiLang();
+  const [hidden, setHidden] = useState(false);
+  const suggestion = useSyncExternalStore(
+    () => () => {},
+    () =>
+      suggestedLang(
+        window.localStorage.getItem(UI_LANG_STORAGE_KEY),
+        window.localStorage.getItem(LANG_SUGGESTION_DISMISSED_KEY),
+        window.navigator.languages ?? [window.navigator.language],
+      ),
+    () => null,
+  );
+
+  if (!suggestion || hidden) return null;
+  const dict = DICT[suggestion];
+
+  function accept() {
+    if (!suggestion) return;
+    setUiLang(suggestion);
+    setStoryLang(suggestion);
+    setHomePrefs({
+      native: suggestion,
+      target: suggestion === "he" ? "en" : "he",
+    });
+    setHidden(true);
+  }
+
+  function dismiss() {
+    window.localStorage.setItem(LANG_SUGGESTION_DISMISSED_KEY, "1");
+    setHidden(true);
+  }
+
+  return (
+    <div
+      dir={isRtl(suggestion) ? "rtl" : "ltr"}
+      className="border-t border-amber-100 bg-amber-100/70"
+    >
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-sm font-semibold text-amber-900">
+        <span>{dict.langSuggestion}</span>
+        <button
+          type="button"
+          onClick={accept}
+          className="rounded-full bg-amber-700 px-3 py-1 text-white transition hover:bg-amber-800"
+        >
+          {dict.langSuggestionAccept}
+        </button>
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label={dict.dismiss}
+          className="rounded-full px-2 py-1 text-amber-800 transition hover:bg-amber-200"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -32,7 +128,10 @@ export function SiteFooter() {
   const { t } = useUiLang();
   return (
     <footer className="border-t border-amber-100 px-4 pt-6 pb-28 text-center text-sm text-stone-500 md:pb-6">
-      {t.siteName} · English · Español · Français · עברית
+      {t.siteName} · English · עברית · Español · Français ·{" "}
+      <Link href="/privacy" className="underline hover:text-amber-700">
+        {t.privacy}
+      </Link>
     </footer>
   );
 }

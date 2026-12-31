@@ -11,6 +11,10 @@ export interface Dict {
   tagline: string;
   metaDescription: string;
   uiLanguage: string;
+  privacy: string;
+  langSuggestion: string;
+  langSuggestionAccept: string;
+  dismiss: string;
   welcome: string;
   heroText: string;
   nativeLanguage: string;
@@ -181,6 +185,10 @@ const he: Dict = {
   metaDescription:
     "סיפורים באנגלית, ספרדית, צרפתית ועברית — אותו סיפור מאויר בכל שפה, לילדים ולמבוגרים לפי רמה.",
   uiLanguage: "שפת הממשק",
+  privacy: "פרטיות",
+  langSuggestion: "שלום! להמשיך בעברית?",
+  langSuggestionAccept: "כן, בעברית",
+  dismiss: "סגירה",
   welcome: "שלום וברוכים הבאים 👋",
   heroText:
     "לומדים אנגלית, ספרדית, צרפתית ועברית דרך סיפורים מאוירים — קוראים, שומעים, ומחליפים שפה מתי שרוצים. לילדים ולמבוגרים, לפי רמה.",
@@ -406,6 +414,10 @@ const en: Dict = {
   metaDescription:
     "Stories in English, Spanish, French and Hebrew — the same illustrated story in every language, for children and adults, by level.",
   uiLanguage: "Interface language",
+  privacy: "Privacy",
+  langSuggestion: "Hello! Continue in English?",
+  langSuggestionAccept: "Yes, in English",
+  dismiss: "Dismiss",
   welcome: "Hello and welcome 👋",
   heroText:
     "Learn English, Spanish, French and Hebrew through illustrated stories — read, listen, and switch language whenever you like. For children and adults, by level.",
@@ -631,6 +643,10 @@ const es: Dict = {
   metaDescription:
     "Cuentos en inglés, español, francés y hebreo — el mismo cuento ilustrado en cada idioma, para niños y adultos, por nivel.",
   uiLanguage: "Idioma de la interfaz",
+  privacy: "Privacidad",
+  langSuggestion: "¡Hola! ¿Continuar en español?",
+  langSuggestionAccept: "Sí, en español",
+  dismiss: "Cerrar",
   welcome: "Hola y bienvenidos 👋",
   heroText:
     "Aprende inglés, español, francés y hebreo con cuentos ilustrados: lee, escucha y cambia de idioma cuando quieras. Para niños y adultos, por nivel.",
@@ -856,6 +872,10 @@ const fr: Dict = {
   metaDescription:
     "Des histoires en anglais, espagnol, français et hébreu — la même histoire illustrée dans chaque langue, pour enfants et adultes, par niveau.",
   uiLanguage: "Langue de l'interface",
+  privacy: "Confidentialité",
+  langSuggestion: "Bonjour ! Continuer en français ?",
+  langSuggestionAccept: "Oui, en français",
+  dismiss: "Fermer",
   welcome: "Bonjour et bienvenue 👋",
   heroText:
     "Apprends l'anglais, l'espagnol, le français et l'hébreu avec des histoires illustrées : lis, écoute et change de langue quand tu veux. Pour enfants et adultes, par niveau.",

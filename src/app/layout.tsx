@@ -6,34 +6,46 @@ import { DICT } from "@/lib/i18n/dict";
 import { UiLangProvider } from "@/lib/i18n/UiLang";
 import "./globals.css";
 
-// Static metadata stays Hebrew (the default interface language); the
-// provider updates document.title/lang/dir once the UI language is known.
+// English-first: static metadata is English (the default interface
+// language for a new visitor); the provider updates
+// document.title/lang/dir once a stored manual choice is known.
+// hreflang alternates point at the same page seeded per language.
 export const metadata: Metadata = {
   metadataBase: new URL("https://david-story.vercel.app"),
-  title: `${DICT.he.siteName} — ${DICT.he.tagline}`,
-  description: DICT.he.metaDescription,
+  title: `${DICT.en.siteName} — ${DICT.en.tagline}`,
+  description: DICT.en.metaDescription,
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "/?native=en&target=he",
+      he: "/?native=he&target=en",
+      es: "/?native=es&target=he",
+      fr: "/?native=fr&target=he",
+      "x-default": "/",
+    },
+  },
   // Link previews (WhatsApp, Telegram, Facebook…): without these a
   // shared link shows as a bare URL with no title card.
   openGraph: {
-    title: `${DICT.he.siteName} — ${DICT.he.tagline}`,
-    description: DICT.he.metaDescription,
+    title: `${DICT.en.siteName} — ${DICT.en.tagline}`,
+    description: DICT.en.metaDescription,
     url: "https://david-story.vercel.app",
-    siteName: DICT.he.siteName,
-    locale: "he_IL",
+    siteName: DICT.en.siteName,
+    locale: "en_US",
     type: "website",
     images: [
       {
         url: "/stories/whats-your-name/cover.svg",
         width: 1152,
         height: 768,
-        alt: DICT.he.siteName,
+        alt: DICT.en.siteName,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${DICT.he.siteName} — ${DICT.he.tagline}`,
-    description: DICT.he.metaDescription,
+    title: `${DICT.en.siteName} — ${DICT.en.tagline}`,
+    description: DICT.en.metaDescription,
     images: ["/stories/whats-your-name/cover.svg"],
   },
 };
@@ -48,7 +60,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="he" dir="rtl">
+    <html lang="en" dir="ltr">
       <body className="min-h-dvh bg-amber-50 text-stone-800 antialiased">
         <UiLangProvider>
           <SettingsProvider>

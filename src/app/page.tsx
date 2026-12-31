@@ -30,8 +30,8 @@ export default async function HomePage({
   const ageGroup = one(params, "ageGroup");
   const maxMinutes = one(params, "maxMinutes");
   const initialPrefs: HomePrefs = {
-    native: parseLang(params.native, "he"),
-    target: parseLang(params.target, "en"),
+    native: parseLang(params.native, "en"),
+    target: parseLang(params.target, "he"),
     level: (LEVELS as readonly string[]).includes(level ?? "")
       ? (level as Level)
       : undefined,

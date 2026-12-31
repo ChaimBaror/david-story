@@ -21,7 +21,7 @@ export interface HomePrefs {
   value?: string;
 }
 
-export const DEFAULT_HOME_PREFS: HomePrefs = { native: "he", target: "en" };
+export const DEFAULT_HOME_PREFS: HomePrefs = { native: "en", target: "he" };
 
 const KEY = "sipurei-dod:home-prefs";
 const EVENT = "sipurei-dod:home-prefs";

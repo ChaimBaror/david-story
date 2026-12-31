@@ -48,7 +48,7 @@ interface ReaderProps {
 }
 
 /** Switcher order: Hebrew first, then the learning languages. */
-const SWITCHER_LANGS: Lang[] = ["he", "en", "es", "fr"];
+const SWITCHER_LANGS: Lang[] = ["en", "he", "es", "fr"];
 
 /**
  * Temporary base64 audio delivery: narration ships as `*.mp3.b64` text
@@ -80,8 +80,9 @@ function loadAudioUrl(url: string): Promise<string> {
 export function Reader({ story, native, target }: ReaderProps) {
   const [mixedMode, setMixedMode] = useState(false);
   // Persisted story language: an explicit switch sticks across
-  // stories/visits instead of the URL default (English) winning.
-  const [lang, setStoryLang] = useStoryLang(target);
+  // stories/visits. A new visitor starts in their known language
+  // (English by default); the learning language is the mixed-mode pair.
+  const [lang, setStoryLang] = useStoryLang(native);
   const [homePrefs, setHomePrefs] = useHomePrefs();
   // -1 is the cover; 0..pages.length-1 are the illustrated pages.
   const [pageIndex, setPageIndex] = useState(-1);

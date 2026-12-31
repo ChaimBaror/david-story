@@ -11,7 +11,6 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { FilterControls } from "@/components/FilterControls";
-import { BookSelect } from "@/components/reader/LanguageSelect";
 import {
   resetLearnedPrefs,
   useLearnedPrefs,
@@ -21,7 +20,6 @@ import { term } from "@/lib/i18n/dict";
 import { topLearnedTopics } from "@/lib/preference-learning";
 import { parseAutoAdvance } from "@/lib/playback";
 import { parseBookView } from "@/lib/book-view";
-import { LANGS, LANG_LABELS, type Lang } from "@/lib/types";
 
 /**
  * All settings in one place, under one ⚙️ icon.
@@ -145,7 +143,7 @@ export function SettingsSection({ children }: { children: ReactNode }) {
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [sheetEl, setSheetEl] = useState<HTMLElement | null>(null);
-  const { uiLang, setUiLang, t } = useUiLang();
+  const { t } = useUiLang();
   const [autoAdvance, setAutoAdvance] = useAutoAdvance();
   const [bookView, setBookView] = useBookView();
   const [learned, setLearned] = useLearnedPrefs();
@@ -204,22 +202,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                 <h3 className="text-sm font-bold tracking-wide text-stone-500 uppercase">
                   {t.generalSettings}
                 </h3>
-                <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
-                  <span>🌐 {t.uiLanguage}</span>
-                  <BookSelect
-                    aria-label={t.uiLanguage}
-                    value={uiLang}
-                    onChange={(event) =>
-                      setUiLang(event.target.value as Lang)
-                    }
-                  >
-                    {LANGS.map((lang) => (
-                      <option key={lang} value={lang}>
-                        {LANG_LABELS[lang]}
-                      </option>
-                    ))}
-                  </BookSelect>
-                </label>
+                {/* Interface language lives in the always-visible header selector — one entry point. */}
                 <div className="space-y-1">
                   <label className="flex items-center justify-between gap-4 text-base font-semibold text-stone-700">
                     <span>▶️ {t.autoAdvance}</span>
