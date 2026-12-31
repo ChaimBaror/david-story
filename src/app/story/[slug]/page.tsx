@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const story = getRepo().getBySlug(slug);
+  const story = await getContentProvider().getStory(slug);
   if (!story) return {};
   const title = story.titles.he;
   const description = story.summaries?.he ?? title;
