@@ -8,9 +8,10 @@ import { PublishDateChip } from "@/components/PublishDateChip";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
 import { SPEECH_LANG, isRtl, type Lang, type Story } from "@/lib/types";
+import type { StorySummary } from "@/lib/content/provider";
 
 interface StoryCardProps {
-  story: Story;
+  story: StorySummary;
   native: Lang;
   target: Lang;
   /** "Because you read …" chip from learned preferences. */

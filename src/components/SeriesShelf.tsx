@@ -10,6 +10,7 @@ import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
 import { isVisible, ownKey } from "@/lib/moderation";
 import { SPEECH_LANG, isRtl, type Lang, type Story } from "@/lib/types";
+import type { StorySummary } from "@/lib/content/provider";
 
 /** Shape of one entry in GUEST_SERIES_EPISODES (slug null = not published yet). */
 interface Episode {
@@ -21,7 +22,7 @@ interface Episode {
 
 interface SeriesShelfProps {
   /** All library stories; episode covers are looked up here by slug. */
-  stories: Story[];
+  stories: StorySummary[];
   native: Lang;
   target: Lang;
 }
@@ -106,7 +107,7 @@ function AvailableEpisode({
 }: {
   episode: Episode;
   slug: string;
-  story: Story | undefined;
+  story: StorySummary | undefined;
   native: Lang;
   target: Lang;
 }) {

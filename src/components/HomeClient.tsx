@@ -13,12 +13,13 @@ import { fill, term } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { learnedBoost } from "@/lib/preference-learning";
 import { isVisible, ownKey } from "@/lib/moderation";
-import { matchesStoryFilter } from "@/lib/repo";
+import { matchesStoryFilter } from "@/lib/content/filter";
 import type { Story } from "@/lib/types";
+import type { StorySummary } from "@/lib/content/provider";
 
 export interface HomeClientProps {
-  stories: Story[];
-  featured: Story | undefined;
+  stories: StorySummary[];
+  featured: StorySummary | undefined;
   /** URL-param seed for first visit / shared links. */
   initialPrefs: HomePrefs;
 }
