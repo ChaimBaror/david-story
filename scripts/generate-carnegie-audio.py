@@ -14,14 +14,15 @@ from dynamic_credentials import add_surrogate_to_request, read_json_response
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "scripts/.carnegie-audio-cache")
-NAMES = {"narrator": "Narrator", "david": "David", "yael": "Yael", "noa": "Noa"}
+NAMES = {"narrator": "Narrator", "david": "David", "yael": "Yael", "noa": "Noa", "shira": "Shira"}
 DESCRIPTIONS = {
     "narrator": "Narrator is a warm storyteller",
     "david": "David a kind older uncle",
     "yael": "Yael a cheerful seven-year-old girl",
     "noa": "Noa a cheerful young girl cousin",
+    "shira": "Shira a gentle young girl neighbour",
 }
-ORDER = ["narrator", "david", "yael", "noa"]
+ORDER = ["narrator", "david", "yael", "noa", "shira"]
 LANG_NAME = {"he": "Hebrew", "en": "English", "es": "Spanish", "fr": "French"}
 MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
 
@@ -63,7 +64,7 @@ def tts_page(data, page, lang, wav):
             try: body = e.read().decode()[:300]
             except Exception: pass
             print("retry", lang, attempt, model, getattr(e, "code", ""), body, flush=True)
-            time.sleep(20)
+            time.sleep(65)
     raise SystemExit(f"TTS failed {lang} {wav}")
 
 def duration(path):
