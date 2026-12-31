@@ -361,7 +361,9 @@ export function Reader({ story, native, target }: ReaderProps) {
     />
   );
 
-  const hasMixed = Boolean(MIXED_STORIES[story.slug]);
+  // Mixed content from the content provider wins; bundled local mixed
+  // stories are the fallback.
+  const hasMixed = Boolean(story.mixed ?? MIXED_STORIES[story.slug]);
 
   /**
    * Mixed-mode entry as a compact chip inside the same book bar as

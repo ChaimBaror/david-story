@@ -15,7 +15,10 @@ export { matchesStoryFilter } from "./filter";
  * Metadata-only view for lists/cards: no pages, sentences or questions,
  * so a reader who wants one language never downloads the rest.
  */
-export type StorySummary = Omit<Story, "pages" | "sentences" | "questions"> & {
+export type StorySummary = Omit<
+  Story,
+  "pages" | "sentences" | "questions" | "mixed"
+> & {
   availableLanguages: Lang[];
 };
 

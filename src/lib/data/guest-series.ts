@@ -618,7 +618,7 @@ export const GUEST_SERIES_EPISODES: GuestSeriesEpisode[] = [
   },
   {
     number: 4,
-    slug: null,
+    slug: "davids-guest-4-family",
     titles: {
       en: "The Family Comes to Visit",
       es: "La familia viene de visita",

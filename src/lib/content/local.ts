@@ -83,8 +83,13 @@ function availableLanguages(story: Story): Lang[] {
 }
 
 function toSummary(story: Story): StorySummary {
-  const { pages: _pages, sentences: _sentences, questions: _questions, ...meta } =
-    story;
+  const {
+    pages: _pages,
+    sentences: _sentences,
+    questions: _questions,
+    mixed: _mixed,
+    ...meta
+  } = story;
   return { ...meta, availableLanguages: availableLanguages(story) };
 }
 
