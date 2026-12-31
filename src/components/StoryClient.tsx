@@ -27,7 +27,7 @@ export function StoryClient({ story, native, target }: StoryClientProps) {
   const { credits } = story;
   // Header follows the reader's (persisted) story language, so the
   // title never stays in English after switching the story to Hebrew.
-  const [storyLang] = useStoryLang(target);
+  const [storyLang] = useStoryLang(native);
   const backArrow = isRtl(uiLang) ? "→" : "←";
 
   return (
