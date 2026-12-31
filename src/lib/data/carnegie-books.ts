@@ -483,4 +483,242 @@ export const CARNEGIE_BOOKS: StoryInput[] = [
     "source": "סיפור מקורי של סיפורי דוד בהשראת עקרון ההערכה הכנה של דייל קארנגי"
   }
 }
+,
+{
+  "id": "whats-your-name",
+  "slug": "whats-your-name",
+  "coverImage": "/stories/whats-your-name/cover.svg",
+  "level": "A1",
+  "audience": "kids",
+  "ageGroup": "3-5",
+  "minutes": 3,
+  "publishedAt": "2026-12-30",
+  "featured": false,
+  "topics": [
+    "ערכים",
+    "חברות"
+  ],
+  "tags": [
+    "דייל קארנגי",
+    "שמות"
+  ],
+  "values": [
+    "זכירת שמות",
+    "כבוד",
+    "חברות"
+  ],
+  "summaries": {
+    "he": "יעל פוגשת את שירה, השכנה החדשה, אבל שוכחת את שמה. דוד מלמד אותה לשאול שוב ולזכור — כי שם של אדם הוא מתנה.",
+    "en": "Yael meets Shira, the new neighbour, but forgets her name. Uncle David teaches her to ask again and remember — because a person's name is a gift.",
+    "es": "Yael conoce a Shira, la nueva vecina, pero olvida su nombre. El tío David le enseña a preguntar otra vez y recordar, porque el nombre de una persona es un regalo.",
+    "fr": "Yaël rencontre Shira, la nouvelle voisine, mais oublie son nom. L'oncle David lui apprend à redemander et à s'en souvenir, car le nom d'une personne est un cadeau."
+  },
+  "titles": {
+    "en": "What's Your Name?",
+    "es": "¿Cómo te llamas?",
+    "fr": "Comment t'appelles-tu ?",
+    "he": "איך קוראים לך?"
+  },
+  "pages": [
+    {
+      "id": "name-1",
+      "image": "/stories/whats-your-name/page-01.svg",
+      "textNikud": "בְּבֹקֶר אֶחָד רָאֲתָה יָעֵל מִשְׁפָּחָה חֲדָשָׁה בַּבַּיִת לְיַד הַגִּנָּה שֶׁל דּוֹד דָּוִד. לְיַד הַגָּדֵר עָמְדָה יַלְדָּה עִם סֶרֶט צָהֹב בַּשֵּׂעָר. שָׁלוֹם! אֲנִי יָעֵל. שָׁלוֹם, יָעֵל! אֲנִי שִׁירָה.",
+      "text": {
+        "en": "One morning, Yael saw a new family at the house next to Uncle David's garden. By the fence stood a girl with a yellow ribbon in her hair. Hello! I'm Yael. Hello, Yael! I'm Shira.",
+        "es": "Una mañana, Yael vio una familia nueva en la casa junto al jardín del tío David. Junto a la cerca había una niña con una cinta amarilla en el pelo. ¡Hola! Soy Yael. ¡Hola, Yael! Soy Shira.",
+        "fr": "Un matin, Yaël vit une nouvelle famille dans la maison à côté du jardin de l'oncle David. Près de la clôture se tenait une fille avec un ruban jaune dans les cheveux. Bonjour ! Je suis Yaël. Bonjour, Yaël ! Je suis Shira.",
+        "he": "בבקר אחד ראתה יעל משפחה חדשה בבית ליד הגנה של דוד דוד. ליד הגדר עמדה ילדה עם סרט צהב בשער. שלום! אני יעל. שלום, יעל! אני שירה."
+      },
+      "glosses": []
+    },
+    {
+      "id": "name-2",
+      "image": "/stories/whats-your-name/page-02.svg",
+      "textNikud": "יָעֵל חִיְּכָה וְרָצָה לְשַׂחֵק. אַחַר הַצָּהֳרַיִם רָאֲתָה שׁוּב אֶת הַיַּלְדָּה לְיַד הַגָּדֵר. אֲבָל הַשֵּׁם... הַשֵּׁם בָּרַח לָהּ מֵהָרֹאשׁ! שָׁלוֹם... אֶמְמ... שׁ... שׁ...?",
+      "text": {
+        "en": "Yael smiled and ran off to play. In the afternoon she saw the girl by the fence again. But the name... the name had run away from her head! Hello... umm... Sh... Sh...?",
+        "es": "Yael sonrió y corrió a jugar. Por la tarde vio otra vez a la niña junto a la cerca. Pero el nombre... ¡el nombre se le escapó de la cabeza! Hola... ehm... ¿Sh... Sh...?",
+        "fr": "Yaël sourit et courut jouer. L'après-midi, elle revit la fille près de la clôture. Mais le nom... le nom s'était enfui de sa tête ! Bonjour... euh... Sh... Sh... ?",
+        "he": "יעל חיכה ורצה לשחק. אחר הצהרים ראתה שוב את הילדה ליד הגדר. אבל השם... השם ברח לה מהראש! שלום... אממ... ש... ש...?"
+      },
+      "glosses": []
+    },
+    {
+      "id": "name-3",
+      "image": "/stories/whats-your-name/page-03.svg",
+      "textNikud": "הַיַּלְדָּה הִבִּיטָה לְמַטָּה, וְהַחִיּוּךְ שֶׁלָּהּ נֶעֱלַם. שָׁכַחְתְּ אֶת שְׁמִי? לִבָּהּ שֶׁל יָעֵל הִתְכַּוֵּץ. הִיא לֹא רָצְתָה לְהַעֲצִיב אוֹתָהּ.",
+      "text": {
+        "en": "The girl looked down, and her smile disappeared. Did you forget my name? Yael's heart squeezed tight. She had not wanted to make her sad.",
+        "es": "La niña miró hacia abajo y su sonrisa desapareció. ¿Olvidaste mi nombre? El corazón de Yael se apretó. No había querido entristecerla.",
+        "fr": "La fille baissa les yeux et son sourire disparut. Tu as oublié mon nom ? Le cœur de Yaël se serra. Elle n'avait pas voulu la rendre triste.",
+        "he": "הילדה הביטה למטה, והחיוך שלה נעלם. שכחת את שמי? לבה של יעל התכוץ. היא לא רצתה להעציב אותה."
+      },
+      "glosses": []
+    },
+    {
+      "id": "name-4",
+      "image": "/stories/whats-your-name/page-04.svg",
+      "textNikud": "דּוֹד דָּוִד הִתְקָרֵב וְכָרַע לְיַד יָעֵל. שֵׁם שֶׁל אָדָם חָשׁוּב לוֹ מְאֹד. כְּשֶׁקּוֹרְאִים לוֹ בִּשְׁמוֹ, הוּא מַרְגִּישׁ: רוֹאִים אוֹתִי. בּוֹאִי נִשְׁאַל שׁוּב, בְּלִי לְהִתְבַּיֵּשׁ.",
+      "text": {
+        "en": "Uncle David came closer and knelt beside Yael. A person's name matters to them very much. When we call them by their name, they feel: I am seen. Let's ask again, without being shy.",
+        "es": "El tío David se acercó y se arrodilló junto a Yael. El nombre de una persona le importa mucho. Cuando la llamamos por su nombre, siente: me ven. Preguntemos otra vez, sin vergüenza.",
+        "fr": "L'oncle David s'approcha et s'agenouilla près de Yaël. Le nom d'une personne compte beaucoup pour elle. Quand on l'appelle par son nom, elle sent : on me voit. Demandons encore, sans timidité.",
+        "he": "דוד דוד התקרב וכרע ליד יעל. שם של אדם חשוב לו מאד. כשקוראים לו בשמו, הוא מרגיש: רואים אותי. בואי נשאל שוב, בלי להתביש."
+      },
+      "glosses": []
+    },
+    {
+      "id": "name-5",
+      "image": "/stories/whats-your-name/page-05.svg",
+      "textNikud": "סְלִיחָה, אֵיךְ קוֹרְאִים לָךְ? שִׁירָה. שִׁירָה! שָׁלוֹם, שִׁירָה! יָעֵל חָזְרָה עַל הַשֵּׁם בְּקוֹל, וְהַשֵּׁם נִשְׁאַר בְּלִבָּהּ.",
+      "text": {
+        "en": "Sorry, what's your name? Shira. Shira! Hello, Shira! Yael repeated the name out loud, and the name stayed in her heart.",
+        "es": "Perdón, ¿cómo te llamas? Shira. ¡Shira! ¡Hola, Shira! Yael repitió el nombre en voz alta, y el nombre se quedó en su corazón.",
+        "fr": "Pardon, comment t'appelles-tu ? Shira. Shira ! Bonjour, Shira ! Yaël répéta le nom à voix haute, et le nom resta dans son cœur.",
+        "he": "סליחה, איך קוראים לך? שירה. שירה! שלום, שירה! יעל חזרה על השם בקול, והשם נשאר בלבה."
+      },
+      "glosses": []
+    },
+    {
+      "id": "name-6",
+      "image": "/stories/whats-your-name/page-06.svg",
+      "textNikud": "לְמָחֳרָת בַּבֹּקֶר, יָעֵל קָרְאָה מֵהַגִּנָּה בְּקוֹל שָׂמֵחַ. בֹּקֶר טוֹב, שִׁירָה! זָכַרְתְּ אֶת שְׁמִי! עֵינֶיהָ שֶׁל שִׁירָה זָהֲרוּ כְּמוֹ שֶׁמֶשׁ.",
+      "text": {
+        "en": "The next morning, Yael called from the garden in a happy voice. Good morning, Shira! You remembered my name! Shira's eyes shone like the sun.",
+        "es": "A la mañana siguiente, Yael llamó desde el jardín con voz alegre. ¡Buenos días, Shira! ¡Recordaste mi nombre! Los ojos de Shira brillaron como el sol.",
+        "fr": "Le lendemain matin, Yaël appela depuis le jardin d'une voix joyeuse. Bonjour, Shira ! Tu t'es souvenue de mon nom ! Les yeux de Shira brillèrent comme le soleil.",
+        "he": "למחרת בבקר, יעל קראה מהגנה בקול שמח. בקר טוב, שירה! זכרת את שמי! עיניה של שירה זהרו כמו שמש."
+      },
+      "glosses": []
+    },
+    {
+      "id": "name-7",
+      "image": "/stories/whats-your-name/page-07.svg",
+      "textNikud": "שִׁירָה בָּאָה לַגִּנָּה, וְהַבָּנוֹת הִשְׁקוּ יַחַד אֶת הַפְּרָחִים. שִׁירָה, רוֹצָה לְהַשְׁקוֹת אִתִּי אֶת הַפְּרָחִים הַוְּרֻדִּים? בְּשִׂמְחָה, יָעֵל!",
+      "text": {
+        "en": "Shira came into the garden, and the girls watered the flowers together. Shira, would you like to water the pink flowers with me? With joy, Yael!",
+        "es": "Shira entró al jardín y las niñas regaron las flores juntas. Shira, ¿quieres regar conmigo las flores rosadas? ¡Con gusto, Yael!",
+        "fr": "Shira entra dans le jardin et les filles arrosèrent les fleurs ensemble. Shira, veux-tu arroser les fleurs roses avec moi ? Avec plaisir, Yaël !",
+        "he": "שירה באה לגנה, והבנות השקו יחד את הפרחים. שירה, רוצה להשקות אתי את הפרחים הורדים? בשמחה, יעל!"
+      },
+      "glosses": []
+    },
+    {
+      "id": "name-8",
+      "image": "/stories/whats-your-name/page-08.svg",
+      "textNikud": "בָּעֶרֶב, כְּשֶׁהַשֶּׁמֶשׁ הָיְתָה זְהֻבָּה, אָמַר דּוֹד דָּוִד: כָּל שֵׁם הוּא מַתָּנָה. כְּשֶׁזּוֹכְרִים שֵׁם שֶׁל חָבֵר, הַלֵּב שֶׁלּוֹ שָׂמֵחַ. וּמֵאָז, בְּכָל בֹּקֶר נִשְׁמַע מֵהַגִּנָּה: בֹּקֶר טוֹב, שִׁירָה! בֹּקֶר טוֹב, יָעֵל!",
+      "text": {
+        "en": "In the evening, when the sun was golden, Uncle David said: Every name is a gift. When we remember a friend's name, their heart is happy. And from then on, every morning could be heard from the garden: Good morning, Shira! Good morning, Yael!",
+        "es": "Al atardecer, cuando el sol era dorado, el tío David dijo: Cada nombre es un regalo. Cuando recordamos el nombre de un amigo, su corazón se alegra. Y desde entonces, cada mañana se oía desde el jardín: ¡Buenos días, Shira! ¡Buenos días, Yael!",
+        "fr": "Le soir, quand le soleil était doré, l'oncle David dit : Chaque nom est un cadeau. Quand on se souvient du nom d'un ami, son cœur est heureux. Et depuis, chaque matin on entendait depuis le jardin : Bonjour, Shira ! Bonjour, Yaël !",
+        "he": "בערב, כשהשמש היתה זהבה, אמר דוד דוד: כל שם הוא מתנה. כשזוכרים שם של חבר, הלב שלו שמח. ומאז, בכל בקר נשמע מהגנה: בקר טוב, שירה! בקר טוב, יעל!"
+      },
+      "glosses": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "name-q1",
+      "prompt": {
+        "he": "מה קרה ליעל אחר הצהריים?",
+        "en": "What happened to Yael in the afternoon?",
+        "es": "¿Qué le pasó a Yael por la tarde?",
+        "fr": "Qu'est-il arrivé à Yaël l'après-midi ?"
+      },
+      "options": {
+        "he": [
+          "היא שכחה את שם הילדה",
+          "היא איבדה את הסרט",
+          "היא נפלה בגינה"
+        ],
+        "en": [
+          "She forgot the girl's name",
+          "She lost the ribbon",
+          "She fell in the garden"
+        ],
+        "es": [
+          "Olvidó el nombre de la niña",
+          "Perdió la cinta",
+          "Se cayó en el jardín"
+        ],
+        "fr": [
+          "Elle a oublié le nom de la fille",
+          "Elle a perdu le ruban",
+          "Elle est tombée dans le jardin"
+        ]
+      },
+      "correctIndex": 0
+    },
+    {
+      "id": "name-q2",
+      "prompt": {
+        "he": "מה דוד לימד את יעל?",
+        "en": "What did Uncle David teach Yael?",
+        "es": "¿Qué le enseñó el tío David a Yael?",
+        "fr": "Qu'a appris l'oncle David à Yaël ?"
+      },
+      "options": {
+        "he": [
+          "לשאול שוב בלי להתבייש",
+          "לא לדבר עם שכנים",
+          "לרוץ הביתה"
+        ],
+        "en": [
+          "To ask again without being shy",
+          "Not to talk to neighbours",
+          "To run home"
+        ],
+        "es": [
+          "A preguntar otra vez sin vergüenza",
+          "A no hablar con vecinos",
+          "A correr a casa"
+        ],
+        "fr": [
+          "À redemander sans timidité",
+          "À ne pas parler aux voisins",
+          "À courir à la maison"
+        ]
+      },
+      "correctIndex": 0
+    },
+    {
+      "id": "name-q3",
+      "prompt": {
+        "he": "למה שירה שמחה בבוקר?",
+        "en": "Why was Shira happy in the morning?",
+        "es": "¿Por qué Shira estaba contenta por la mañana?",
+        "fr": "Pourquoi Shira était-elle heureuse le matin ?"
+      },
+      "options": {
+        "he": [
+          "יעל זכרה את שמה וקראה לה בו",
+          "ירד גשם",
+          "היא קיבלה ממתק"
+        ],
+        "en": [
+          "Yael remembered her name and called her by it",
+          "It rained",
+          "She got a sweet"
+        ],
+        "es": [
+          "Yael recordó su nombre y la llamó por él",
+          "Llovió",
+          "Recibió un dulce"
+        ],
+        "fr": [
+          "Yaël s'est souvenue de son nom et l'a appelée par son nom",
+          "Il a plu",
+          "Elle a reçu un bonbon"
+        ]
+      },
+      "correctIndex": 0
+    }
+  ],
+  "credits": {
+    "author": "סיפור מקורי של סיפורי דוד",
+    "illustrator": "סיפורי דוד",
+    "source": "סיפור מקורי של סיפורי דוד בהשראת עקרון זכירת השמות של דייל קארנגי"
+  }
+}
 ];
