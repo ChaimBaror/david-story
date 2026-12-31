@@ -89,7 +89,7 @@ function toSummary(story: Story): StorySummary {
 }
 
 /** Keep only one language's text; availableLanguages still lists them all. */
-function projectLanguage(story: Story, lang: Lang): Story {
+export function projectLanguage(story: Story, lang: Lang): Story {
   const pick = <T,>(map: Partial<Record<Lang, T>> | undefined) =>
     map?.[lang] !== undefined ? { [lang]: map[lang] } : undefined;
   const projectUnit = <U extends { text: Partial<Record<Lang, string>>; glosses: { forms: Partial<Record<Lang, string>>; meaning: Partial<Record<Lang, string>> }[] }>(

@@ -262,7 +262,10 @@ export function Reader({ story, native, target }: ReaderProps) {
   }
 
   function startUnit(unitIndex: number, text = unitText(unitIndex)) {
-    const unit = NARRATION[story.slug]?.[lang]?.[unitIndex];
+    const embedded = (isPictureBook ? story.pages : story.sentences)[
+      unitIndex
+    ]?.narration?.[lang];
+    const unit = embedded ?? NARRATION[story.slug]?.[lang]?.[unitIndex];
     if (!unit) {
       speakFallback(text, unitIndex);
       return;
