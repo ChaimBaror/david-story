@@ -99,6 +99,8 @@ export const StorySchema = z.object({
     .optional(),
   /** Story of the week. */
   featured: z.boolean().default(false),
+  /** Languages this story has content in; derived by the provider. */
+  availableLanguages: z.array(LangSchema).optional(),
   topics: z.array(z.string().min(1)).default([]),
   /** Free-form tags (e.g. series / word-topic tags), as in the source standard. */
   tags: z.array(z.string().min(1)).default([]),

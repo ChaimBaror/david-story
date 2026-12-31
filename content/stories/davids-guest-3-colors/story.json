@@ -5,8 +5,14 @@
   "slug": "davids-guest-3-colors",
   "status": "approved",
   "publishedAt": "2026-12-30",
-  "updatedAt": "2026-12-31T11:49:38.134Z",
+  "updatedAt": "2026-12-31T11:53:08.583Z",
   "featured": false,
+  "availableLanguages": [
+    "he",
+    "en",
+    "es",
+    "fr"
+  ],
   "level": "A1",
   "audience": "kids",
   "ageGroup": "3-5",
@@ -1539,11 +1545,11 @@
   "mixed": {
     "topic": "colors",
     "titles": {
-      "he": "איזה צבע?",
+      "ar": "ما هذا اللون؟",
       "en": "What Color?",
       "es": "¿Qué color?",
       "fr": "Quelle couleur ?",
-      "ar": "ما هذا اللون؟"
+      "he": "איזה צבע?"
     },
     "concepts": [
       "red",
@@ -1565,11 +1571,11 @@
           "color"
         ],
         "text": {
-          "he": "טוק טוק! בבוקר {salma} באה לבקר, עם תיק מלא צבעים.",
+          "ar": "طق طق! في الصباح جاءت {salma} للزيارة، مع حقيبة مليئة بالألوان.",
           "en": "Knock knock! In the morning, {salma} comes to visit, with a bag full of colors.",
           "es": "¡Toc, toc! Por la mañana, {salma} viene de visita, con una bolsa llena de colores.",
           "fr": "Toc toc ! Le matin, {salma} vient en visite, avec un sac plein de couleurs.",
-          "ar": "طق طق! في الصباح جاءت {salma} للزيارة، مع حقيبة مليئة بالألوان."
+          "he": "טוק טוק! בבוקר {salma} באה לבקר, עם תיק מלא צבעים."
         },
         "audio": {
           "he": {
@@ -1647,18 +1653,18 @@
           "color"
         ],
         "text": {
-          "he": "שלום, {david}! שלום! יש לי צבעים!",
+          "ar": "مرحبا، {david}! مرحبا! عندي ألوان!",
           "en": "Hello, {david}! Hello! I have colors!",
           "es": "¡Hola, {david}! ¡Hola! ¡Tengo colores!",
           "fr": "Bonjour, {david} ! Bonjour ! J'ai des couleurs !",
-          "ar": "مرحبا، {david}! مرحبا! عندي ألوان!"
+          "he": "שלום, {david}! שלום! יש לי צבעים!"
         },
         "short": {
-          "he": "שלום!",
+          "ar": "مرحبا!",
           "en": "Hello!",
           "es": "¡Hola!",
           "fr": "Bonjour !",
-          "ar": "مرحبا!"
+          "he": "שלום!"
         },
         "audio": {
           "he": {
@@ -1714,11 +1720,11 @@
           "color"
         ],
         "text": {
-          "he": "{salma} אומרת שלום ומראה את הצבעים.",
+          "ar": "تقول {salma} مرحبا وتظهر الألوان.",
           "en": "{salma} says hello and shows the colors.",
           "es": "{salma} dice hola y muestra los colores.",
           "fr": "{salma} dit bonjour et montre les couleurs.",
-          "ar": "تقول {salma} مرحبا وتظهر الألوان."
+          "he": "{salma} אומרת שלום ומראה את הצבעים."
         },
         "audio": {
           "he": {
@@ -1775,11 +1781,11 @@
         "minDosage": 4,
         "concepts": [],
         "text": {
-          "he": "מציירים את הבית של {david}. קודם הגג.",
+          "ar": "نرسم بيت {david}. أولا السطح.",
           "en": "We draw {david}'s house. First the roof.",
           "es": "Dibujamos la casa de {david}. Primero el tejado.",
           "fr": "On dessine la maison de {david}. D'abord le toit.",
-          "ar": "نرسم بيت {david}. أولا السطح."
+          "he": "מציירים את הבית של {david}. קודם הגג."
         },
         "audio": {
           "he": {
@@ -1837,18 +1843,18 @@
           "color"
         ],
         "text": {
-          "he": "הגג אדום! איזה צבע יפה — אדום!",
+          "ar": "السطح أحمر! يا له من لون جميل، أحمر!",
           "en": "The roof is red! What a pretty color — red!",
           "es": "¡El tejado es rojo! Qué color tan bonito: ¡rojo!",
           "fr": "Le toit est rouge ! Quelle belle couleur : rouge !",
-          "ar": "السطح أحمر! يا له من لون جميل، أحمر!"
+          "he": "הגג אדום! איזה צבע יפה — אדום!"
         },
         "short": {
-          "he": "אדום!",
+          "ar": "أحمر!",
           "en": "Red!",
           "es": "¡Rojo!",
           "fr": "Rouge !",
-          "ar": "أحمر!"
+          "he": "אדום!"
         },
         "audio": {
           "he": {
@@ -1911,11 +1917,11 @@
           "red"
         ],
         "text": {
-          "he": "גג אדום על הבית של {david}.",
+          "ar": "سطح أحمر على بيت {david}.",
           "en": "A red roof on {david}'s house.",
           "es": "Un tejado rojo en la casa de {david}.",
           "fr": "Un toit rouge sur la maison de {david}.",
-          "ar": "سطح أحمر على بيت {david}."
+          "he": "גג אדום על הבית של {david}."
         },
         "audio": {
           "ar": {
@@ -1968,11 +1974,11 @@
         "minDosage": 4,
         "concepts": [],
         "text": {
-          "he": "עכשיו מציירים שמיים ועץ גדול ליד הבית.",
+          "ar": "الآن نرسم السماء وشجرة كبيرة بجانب البيت.",
           "en": "Now we draw the sky and a big tree next to the house.",
           "es": "Ahora dibujamos el cielo y un árbol grande junto a la casa.",
           "fr": "Maintenant, on dessine le ciel et un grand arbre à côté de la maison.",
-          "ar": "الآن نرسم السماء وشجرة كبيرة بجانب البيت."
+          "he": "עכשיו מציירים שמיים ועץ גדול ליד הבית."
         },
         "audio": {
           "en": {
@@ -2038,18 +2044,18 @@
           "green"
         ],
         "text": {
-          "he": "השמיים כחולים, והעץ ירוק!",
+          "ar": "السماء زرقاء، والشجرة خضراء!",
           "en": "The sky is blue, and the tree is green!",
           "es": "¡El cielo es azul y el árbol es verde!",
           "fr": "Le ciel est bleu et l'arbre est vert !",
-          "ar": "السماء زرقاء، والشجرة خضراء!"
+          "he": "השמיים כחולים, והעץ ירוק!"
         },
         "short": {
-          "he": "כחול!",
+          "ar": "أزرق!",
           "en": "Blue!",
           "es": "¡Azul!",
           "fr": "Bleu !",
-          "ar": "أزرق!"
+          "he": "כחול!"
         },
         "audio": {
           "en": {
@@ -2106,11 +2112,11 @@
           "color"
         ],
         "text": {
-          "he": "שמיים כחולים ועץ ירוק — איזה צבעים יפים!",
+          "ar": "سماء زرقاء وشجرة خضراء، يا لها من ألوان جميلة!",
           "en": "A blue sky and a green tree — what pretty colors!",
           "es": "Un cielo azul y un árbol verde: ¡qué colores tan bonitos!",
           "fr": "Un ciel bleu et un arbre vert : quelles belles couleurs !",
-          "ar": "سماء زرقاء وشجرة خضراء، يا لها من ألوان جميلة!"
+          "he": "שמיים כחולים ועץ ירוק — איזה צבעים יפים!"
         },
         "audio": {
           "en": {
@@ -2174,11 +2180,11 @@
         "minDosage": 4,
         "concepts": [],
         "text": {
-          "he": "{david} מצייר שמש גדולה וענן קטן.",
+          "ar": "يرسم {david} شمسا كبيرة وغيمة صغيرة.",
           "en": "{david} draws a big sun and a little cloud.",
           "es": "{david} dibuja un sol grande y una nube pequeña.",
           "fr": "{david} dessine un grand soleil et un petit nuage.",
-          "ar": "يرسم {david} شمسا كبيرة وغيمة صغيرة."
+          "he": "{david} מצייר שמש גדולה וענן קטן."
         },
         "audio": {
           "he": {
@@ -2238,18 +2244,18 @@
           "white"
         ],
         "text": {
-          "he": "השמש צהובה, והענן לבן!",
+          "ar": "الشمس صفراء، والغيمة بيضاء!",
           "en": "The sun is yellow, and the cloud is white!",
           "es": "¡El sol es amarillo y la nube es blanca!",
           "fr": "Le soleil est jaune et le nuage est blanc !",
-          "ar": "الشمس صفراء، والغيمة بيضاء!"
+          "he": "השמש צהובה, והענן לבן!"
         },
         "short": {
-          "he": "צהוב!",
+          "ar": "أصفر!",
           "en": "Yellow!",
           "es": "¡Amarillo!",
           "fr": "Jaune !",
-          "ar": "أصفر!"
+          "he": "צהוב!"
         },
         "audio": {
           "he": {
@@ -2306,11 +2312,11 @@
           "blue"
         ],
         "text": {
-          "he": "שמש צהובה וענן לבן בשמיים הכחולים.",
+          "ar": "شمس صفراء وغيمة بيضاء في السماء الزرقاء.",
           "en": "A yellow sun and a white cloud in the blue sky.",
           "es": "Un sol amarillo y una nube blanca en el cielo azul.",
           "fr": "Un soleil jaune et un nuage blanc dans le ciel bleu.",
-          "ar": "شمس صفراء وغيمة بيضاء في السماء الزرقاء."
+          "he": "שמש צהובה וענן לבן בשמיים הכחולים."
         },
         "audio": {
           "he": {
@@ -2372,11 +2378,11 @@
           "green"
         ],
         "text": {
-          "he": "מי מתחבא בציור, מאחורי העץ הירוק?",
+          "ar": "من يختبئ في الرسم، خلف الشجرة الخضراء؟",
           "en": "Who is hiding in the drawing, behind the green tree?",
           "es": "¿Quién se esconde en el dibujo, detrás del árbol verde?",
           "fr": "Qui se cache dans le dessin, derrière l'arbre vert ?",
-          "ar": "من يختبئ في الرسم، خلف الشجرة الخضراء؟"
+          "he": "מי מתחבא בציור, מאחורי העץ הירוק?"
         },
         "audio": {
           "he": {
@@ -2437,18 +2443,18 @@
           "black"
         ],
         "text": {
-          "he": "חתול שחור! החתול השחור מתחבא!",
+          "ar": "قطة سوداء! القطة السوداء تختبئ!",
           "en": "A black cat! The black cat is hiding!",
           "es": "¡Un gato negro! ¡El gato negro se esconde!",
           "fr": "Un chat noir ! Le chat noir se cache !",
-          "ar": "قطة سوداء! القطة السوداء تختبئ!"
+          "he": "חתול שחור! החתול השחור מתחבא!"
         },
         "short": {
-          "he": "שחור!",
+          "ar": "أسود!",
           "en": "Black!",
           "es": "¡Negro!",
           "fr": "Noir !",
-          "ar": "أسود!"
+          "he": "שחור!"
         },
         "audio": {
           "he": {
@@ -2504,11 +2510,11 @@
           "black"
         ],
         "text": {
-          "he": "חתול שחור קטן מתחבא מאחורי העץ.",
+          "ar": "قطة سوداء صغيرة تختبئ خلف الشجرة.",
           "en": "A little black cat hides behind the tree.",
           "es": "Un gatito negro se esconde detrás del árbol.",
           "fr": "Un petit chat noir se cache derrière l'arbre.",
-          "ar": "قطة سوداء صغيرة تختبئ خلف الشجرة."
+          "he": "חתול שחור קטן מתחבא מאחורי העץ."
         },
         "audio": {
           "he": {
@@ -2566,11 +2572,11 @@
           "green"
         ],
         "text": {
-          "he": "אוי! {david} צובע את השמיים בירוק, כמו עץ!",
+          "ar": "يا للعجب! يلون {david} السماء بالأخضر، مثل شجرة!",
           "en": "Oh no! {david} paints the sky green, like a tree!",
           "es": "¡Ay! {david} pinta el cielo de verde, ¡como un árbol!",
           "fr": "Oh là là ! {david} peint le ciel en vert, comme un arbre !",
-          "ar": "يا للعجب! يلون {david} السماء بالأخضر، مثل شجرة!"
+          "he": "אוי! {david} צובע את השמיים בירוק, כמו עץ!"
         },
         "audio": {
           "he": {
@@ -2636,18 +2642,18 @@
           "blue"
         ],
         "text": {
-          "he": "חה חה! שמיים ירוקים? איזה צבע השמיים — כחול!",
+          "ar": "ها ها! سماء خضراء؟ ما لون السماء؟ أزرق!",
           "en": "Ha ha! A green sky? What color is the sky — blue!",
           "es": "¡Ja, ja! ¿Un cielo verde? ¿De qué color es el cielo? ¡Azul!",
           "fr": "Ha ha ! Un ciel vert ? De quelle couleur est le ciel ? Bleu !",
-          "ar": "ها ها! سماء خضراء؟ ما لون السماء؟ أزرق!"
+          "he": "חה חה! שמיים ירוקים? איזה צבע השמיים — כחול!"
         },
         "short": {
-          "he": "כחול!",
+          "ar": "أزرق!",
           "en": "Blue!",
           "es": "¡Azul!",
           "fr": "Bleu !",
-          "ar": "أزرق!"
+          "he": "כחול!"
         },
         "audio": {
           "he": {
@@ -2715,11 +2721,11 @@
           "blue"
         ],
         "text": {
-          "he": "שמיים ירוקים זה מצחיק. השמיים כחולים!",
+          "ar": "السماء الخضراء مضحكة. السماء زرقاء!",
           "en": "A green sky is funny. The sky is blue!",
           "es": "Un cielo verde es divertido. ¡El cielo es azul!",
           "fr": "Un ciel vert, c'est drôle. Le ciel est bleu !",
-          "ar": "السماء الخضراء مضحكة. السماء زرقاء!"
+          "he": "שמיים ירוקים זה מצחיק. השמיים כחולים!"
         },
         "audio": {
           "en": {
@@ -2777,11 +2783,11 @@
           "rainbow"
         ],
         "text": {
-          "he": "עכשיו מציירים קשת גדולה מעל הבית.",
+          "ar": "الآن نرسم قوس قزح كبيرا فوق البيت.",
           "en": "Now we draw a big rainbow over the house.",
           "es": "Ahora dibujamos un gran arcoíris sobre la casa.",
           "fr": "Maintenant, on dessine un grand arc-en-ciel au-dessus de la maison.",
-          "ar": "الآن نرسم قوس قزح كبيرا فوق البيت."
+          "he": "עכשיו מציירים קשת גדולה מעל הבית."
         },
         "audio": {
           "he": {
@@ -2846,18 +2852,18 @@
           "color"
         ],
         "text": {
-          "he": "קשת! אדום, צהוב, ירוק, כחול — כל הצבעים!",
+          "ar": "قوس قزح! أحمر، أصفر، أخضر، أزرق، كل الألوان!",
           "en": "A rainbow! Red, yellow, green, blue — all the colors!",
           "es": "¡Un arcoíris! Rojo, amarillo, verde, azul: ¡todos los colores!",
           "fr": "Un arc-en-ciel ! Rouge, jaune, vert, bleu : toutes les couleurs !",
-          "ar": "قوس قزح! أحمر، أصفر، أخضر، أزرق، كل الألوان!"
+          "he": "קשת! אדום, צהוב, ירוק, כחול — כל הצבעים!"
         },
         "short": {
-          "he": "קשת!",
+          "ar": "قوس قزح!",
           "en": "Rainbow!",
           "es": "¡Arcoíris!",
           "fr": "Arc-en-ciel !",
-          "ar": "قوس قزح!"
+          "he": "קשת!"
         },
         "audio": {
           "he": {
@@ -2928,11 +2934,11 @@
           "black"
         ],
         "text": {
-          "he": "קשת בכל הצבעים: אדום וצהוב, ירוק וכחול, לבן ושחור.",
+          "ar": "قوس قزح بكل الألوان: أحمر وأصفر، أخضر وأزرق، أبيض وأسود.",
           "en": "A rainbow in all the colors: red and yellow, green and blue, white and black.",
           "es": "Un arcoíris con todos los colores: rojo y amarillo, verde y azul, blanco y negro.",
           "fr": "Un arc-en-ciel de toutes les couleurs : rouge et jaune, vert et bleu, blanc et noir.",
-          "ar": "قوس قزح بكل الألوان: أحمر وأصفر، أخضر وأزرق، أبيض وأسود."
+          "he": "קשת בכל הצבעים: אדום וצהוב, ירוק וכחול, לבן ושחור."
         },
         "audio": {
           "en": {
@@ -3002,11 +3008,11 @@
         "minDosage": 4,
         "concepts": [],
         "text": {
-          "he": "תולים את הציור על הקיר. הבית של {david} מחייך.",
+          "ar": "نعلق الرسم على الحائط. بيت {david} يبتسم.",
           "en": "We hang the drawing on the wall. {david}'s house smiles.",
           "es": "Colgamos el dibujo en la pared. La casa de {david} sonríe.",
           "fr": "On accroche le dessin au mur. La maison de {david} sourit.",
-          "ar": "نعلق الرسم على الحائط. بيت {david} يبتسم."
+          "he": "תולים את הציור על הקיר. הבית של {david} מחייך."
         },
         "audio": {
           "he": {
@@ -3071,18 +3077,18 @@
           "goodbye"
         ],
         "text": {
-          "he": "תודה, {david}! תודה! להתראות!",
+          "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
           "en": "Thank you, {david}! Thank you! Goodbye!",
           "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
           "fr": "Merci, {david} ! Merci ! Au revoir !",
-          "ar": "شكرا، {david}! شكرا! إلى اللقاء!"
+          "he": "תודה, {david}! תודה! להתראות!"
         },
         "short": {
-          "he": "להתראות!",
+          "ar": "إلى اللقاء!",
           "en": "Goodbye!",
           "es": "¡Adiós!",
           "fr": "Au revoir !",
-          "ar": "إلى اللقاء!"
+          "he": "להתראות!"
         },
         "audio": {
           "en": {
@@ -3136,11 +3142,11 @@
           "rainbow"
         ],
         "text": {
-          "he": "להתראות, {salma}! הציור עם הקשת נשאר על הקיר.",
+          "ar": "إلى اللقاء، {salma}! الرسم مع قوس قزح يبقى على الحائط.",
           "en": "Goodbye, {salma}! The drawing with the rainbow stays on the wall.",
           "es": "¡Adiós, {salma}! El dibujo con el arcoíris se queda en la pared.",
           "fr": "Au revoir, {salma} ! Le dessin avec l'arc-en-ciel reste sur le mur.",
-          "ar": "إلى اللقاء، {salma}! الرسم مع قوس قزح يبقى على الحائط."
+          "he": "להתראות, {salma}! הציור עם הקשת נשאר על הקיר."
         },
         "audio": {
           "he": {

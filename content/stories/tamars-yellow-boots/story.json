@@ -5,8 +5,14 @@
   "slug": "tamars-yellow-boots",
   "status": "approved",
   "publishedAt": "2026-12-29",
-  "updatedAt": "2026-12-31T11:49:38.134Z",
+  "updatedAt": "2026-12-31T11:53:08.583Z",
   "featured": false,
+  "availableLanguages": [
+    "he",
+    "en",
+    "es",
+    "fr"
+  ],
   "level": "A2",
   "audience": "kids",
   "ageGroup": "3-5",

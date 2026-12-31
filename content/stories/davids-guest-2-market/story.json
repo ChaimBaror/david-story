@@ -5,8 +5,14 @@
   "slug": "davids-guest-2-market",
   "status": "approved",
   "publishedAt": "2026-12-30",
-  "updatedAt": "2026-12-31T11:49:38.134Z",
+  "updatedAt": "2026-12-31T11:53:08.583Z",
   "featured": false,
+  "availableLanguages": [
+    "he",
+    "en",
+    "es",
+    "fr"
+  ],
   "level": "A1",
   "audience": "kids",
   "ageGroup": "3-5",
@@ -1587,11 +1593,11 @@
   "mixed": {
     "topic": "food+numbers",
     "titles": {
-      "he": "בשוק עם דוד",
+      "ar": "في السوق مع داود",
       "en": "At the Market with David",
       "es": "En el mercado con David",
       "fr": "Au marché avec David",
-      "ar": "في السوق مع داود"
+      "he": "בשוק עם דוד"
     },
     "concepts": [
       "apple",
@@ -1613,11 +1619,11 @@
           "market"
         ],
         "text": {
-          "he": "טוק טוק! בבוקר {sam} בא לבקר את {david}. היום הולכים לשוק!",
+          "ar": "طق طق! في الصباح جاء {sam} لزيارة {david}. اليوم نذهب إلى السوق!",
           "en": "Knock knock! In the morning, {sam} comes to visit {david}. Today we go to the market!",
           "es": "¡Toc, toc! Por la mañana, {sam} viene a visitar a {david}. ¡Hoy vamos al mercado!",
           "fr": "Toc toc ! Le matin, {sam} vient rendre visite à {david}. Aujourd'hui, on va au marché !",
-          "ar": "طق طق! في الصباح جاء {sam} لزيارة {david}. اليوم نذهب إلى السوق!"
+          "he": "טוק טוק! בבוקר {sam} בא לבקר את {david}. היום הולכים לשוק!"
         },
         "audio": {
           "he": {
@@ -1700,18 +1706,18 @@
           "market"
         ],
         "text": {
-          "he": "שלום, {david}! שלום! בואו לשוק!",
+          "ar": "مرحبا، {david}! مرحبا! هيا إلى السوق!",
           "en": "Hello, {david}! Hello! Let's go to the market!",
           "es": "¡Hola, {david}! ¡Hola! ¡Vamos al mercado!",
           "fr": "Bonjour, {david} ! Bonjour ! Allons au marché !",
-          "ar": "مرحبا، {david}! مرحبا! هيا إلى السوق!"
+          "he": "שלום, {david}! שלום! בואו לשוק!"
         },
         "short": {
-          "he": "שלום!",
+          "ar": "مرحبا!",
           "en": "Hello!",
           "es": "¡Hola!",
           "fr": "Bonjour !",
-          "ar": "مرحبا!"
+          "he": "שלום!"
         },
         "audio": {
           "he": {
@@ -1769,11 +1775,11 @@
           "market"
         ],
         "text": {
-          "he": "{sam} אומר שלום, וכולם הולכים לשוק.",
+          "ar": "يقول {sam} مرحبا، والجميع يذهب إلى السوق.",
           "en": "{sam} says hello, and everyone goes to the market.",
           "es": "{sam} dice hola, y todos van al mercado.",
           "fr": "{sam} dit bonjour, et tout le monde va au marché.",
-          "ar": "يقول {sam} مرحبا، والجميع يذهب إلى السوق."
+          "he": "{sam} אומר שלום, וכולם הולכים לשוק."
         },
         "audio": {
           "en": {
@@ -1839,11 +1845,11 @@
           "apple"
         ],
         "text": {
-          "he": "בשוק יש דוכן עם תפוחים אדומים ויפים.",
+          "ar": "في السوق كشك فيه تفاح أحمر جميل.",
           "en": "At the market there is a stall with red, pretty apples.",
           "es": "En el mercado hay un puesto con manzanas rojas y bonitas.",
           "fr": "Au marché, il y a un étal avec de belles pommes rouges.",
-          "ar": "في السوق كشك فيه تفاح أحمر جميل."
+          "he": "בשוק יש דוכן עם תפוחים אדומים ויפים."
         },
         "audio": {
           "en": {
@@ -1907,18 +1913,18 @@
           "numbers"
         ],
         "text": {
-          "he": "תפוח! אחד, שתיים, שלוש — שלושה תפוחים!",
+          "ar": "تفاحة! واحد، اثنان، ثلاثة، ثلاث تفاحات!",
           "en": "An apple! One, two, three — three apples!",
           "es": "¡Una manzana! Uno, dos, tres: ¡tres manzanas!",
           "fr": "Une pomme ! Un, deux, trois : trois pommes !",
-          "ar": "تفاحة! واحد، اثنان، ثلاثة، ثلاث تفاحات!"
+          "he": "תפוח! אחד, שתיים, שלוש — שלושה תפוחים!"
         },
         "short": {
-          "he": "תפוח!",
+          "ar": "تفاحة!",
           "en": "Apple!",
           "es": "¡Manzana!",
           "fr": "Pomme !",
-          "ar": "تفاحة!"
+          "he": "תפוח!"
         },
         "audio": {
           "he": {
@@ -1979,11 +1985,11 @@
           "numbers"
         ],
         "text": {
-          "he": "בשוק, {sam} סופר תפוחים: אחד, שתיים, שלוש.",
+          "ar": "في السوق، يعد {sam} التفاح: واحد، اثنان، ثلاثة.",
           "en": "At the market, {sam} counts apples: one, two, three.",
           "es": "En el mercado, {sam} cuenta manzanas: uno, dos, tres.",
           "fr": "Au marché, {sam} compte les pommes : un, deux, trois.",
-          "ar": "في السوق، يعد {sam} التفاح: واحد، اثنان، ثلاثة."
+          "he": "בשוק, {sam} סופר תפוחים: אחד, שתיים, שלוש."
         },
         "audio": {
           "he": {
@@ -2052,11 +2058,11 @@
           "cheese"
         ],
         "text": {
-          "he": "ליד התפוחים יש לחם חם וגבינה לבנה.",
+          "ar": "بجانب التفاح خبز ساخن وجبنة بيضاء.",
           "en": "Next to the apples there is warm bread and white cheese.",
           "es": "Junto a las manzanas hay pan caliente y queso blanco.",
           "fr": "À côté des pommes, il y a du pain chaud et du fromage blanc.",
-          "ar": "بجانب التفاح خبز ساخن وجبنة بيضاء."
+          "he": "ליד התפוחים יש לחם חם וגבינה לבנה."
         },
         "audio": {
           "he": {
@@ -2121,18 +2127,18 @@
           "how-much"
         ],
         "text": {
-          "he": "לחם וגבינה, בבקשה. כמה עולה?",
+          "ar": "خبز وجبنة، من فضلك. كم السعر؟",
           "en": "Bread and cheese, please. How much is it?",
           "es": "Pan y queso, por favor. ¿Cuánto cuesta?",
           "fr": "Du pain et du fromage, s'il te plaît. Combien ça coûte ?",
-          "ar": "خبز وجبنة، من فضلك. كم السعر؟"
+          "he": "לחם וגבינה, בבקשה. כמה עולה?"
         },
         "short": {
-          "he": "כמה עולה?",
+          "ar": "كم السعر؟",
           "en": "How much?",
           "es": "¿Cuánto cuesta?",
           "fr": "Combien ça coûte ?",
-          "ar": "كم السعر؟"
+          "he": "כמה עולה?"
         },
         "audio": {
           "he": {
@@ -2191,11 +2197,11 @@
           "cheese"
         ],
         "text": {
-          "he": "{sam} שואל כמה עולה הלחם, וכמה עולה הגבינה.",
+          "ar": "يسأل {sam} كم سعر الخبز، وكم سعر الجبنة.",
           "en": "{sam} asks how much the bread is, and how much the cheese is.",
           "es": "{sam} pregunta cuánto cuesta el pan y cuánto cuesta el queso.",
           "fr": "{sam} demande combien coûte le pain et combien coûte le fromage.",
-          "ar": "يسأل {sam} كم سعر الخبز، وكم سعر الجبنة."
+          "he": "{sam} שואל כמה עולה הלחם, וכמה עולה הגבינה."
         },
         "audio": {
           "ar": {
@@ -2267,11 +2273,11 @@
           "apple"
         ],
         "text": {
-          "he": "{david} סופר את התפוחים בסל, לאט לאט.",
+          "ar": "يعد {david} التفاح في السلة، ببطء.",
           "en": "{david} counts the apples in the basket, slowly.",
           "es": "{david} cuenta las manzanas de la cesta, despacio.",
           "fr": "{david} compte les pommes dans le panier, lentement.",
-          "ar": "يعد {david} التفاح في السلة، ببطء."
+          "he": "{david} סופר את התפוחים בסל, לאט לאט."
         },
         "audio": {
           "en": {
@@ -2334,18 +2340,18 @@
           "how-much"
         ],
         "text": {
-          "he": "ארבע, חמש! עוד תפוח אחד, בבקשה. כמה עולה?",
+          "ar": "أربعة، خمسة! أريد المزيد: تفاحة أخرى، من فضلك. كم السعر؟",
           "en": "Four, five! One more apple, please. How much is it?",
           "es": "¡Cuatro, cinco! Una manzana más, por favor. ¿Cuánto cuesta?",
           "fr": "Quatre, cinq ! Encore une pomme, s'il te plaît. Combien ça coûte ?",
-          "ar": "أربعة، خمسة! أريد المزيد: تفاحة أخرى، من فضلك. كم السعر؟"
+          "he": "ארבע, חמש! עוד תפוח אחד, בבקשה. כמה עולה?"
         },
         "short": {
-          "he": "עוד!",
+          "ar": "المزيد!",
           "en": "More!",
           "es": "¡Más!",
           "fr": "Encore !",
-          "ar": "المزيد!"
+          "he": "עוד!"
         },
         "audio": {
           "he": {
@@ -2413,11 +2419,11 @@
           "numbers"
         ],
         "text": {
-          "he": "עוד תפוח אחד! סופרים: אחד, שתיים, שלוש, ארבע, חמש.",
+          "ar": "المزيد! تفاحة أخرى! نعد: واحد، اثنان، ثلاثة، أربعة، خمسة.",
           "en": "One more apple! We count: one, two, three, four, five.",
           "es": "¡Una manzana más! Contamos: uno, dos, tres, cuatro, cinco.",
           "fr": "Encore une pomme ! On compte : un, deux, trois, quatre, cinq.",
-          "ar": "المزيد! تفاحة أخرى! نعد: واحد، اثنان، ثلاثة، أربعة، خمسة."
+          "he": "עוד תפוח אחד! סופרים: אחד, שתיים, שלוש, ארבע, חמש."
         },
         "audio": {
           "he": {
@@ -2483,11 +2489,11 @@
           "cheese"
         ],
         "text": {
-          "he": "{sam} טועם חתיכת גבינה קטנה ומחייך.",
+          "ar": "يتذوق {sam} قطعة جبنة صغيرة ويبتسم.",
           "en": "{sam} tastes a little piece of cheese and smiles.",
           "es": "{sam} prueba un trocito de queso y sonríe.",
           "fr": "{sam} goûte un petit morceau de fromage et sourit.",
-          "ar": "يتذوق {sam} قطعة جبنة صغيرة ويبتسم."
+          "he": "{sam} טועם חתיכת גבינה קטנה ומחייך."
         },
         "audio": {
           "he": {
@@ -2553,18 +2559,18 @@
           "bread"
         ],
         "text": {
-          "he": "טעים! הגבינה טעימה, והלחם טעים!",
+          "ar": "لذيذ! الجبنة لذيذة، والخبز لذيذ!",
           "en": "Tasty! The cheese is tasty, and the bread is tasty!",
           "es": "¡Rico! El queso está rico y el pan está rico.",
           "fr": "Délicieux ! Le fromage est délicieux et le pain est délicieux.",
-          "ar": "لذيذ! الجبنة لذيذة، والخبز لذيذ!"
+          "he": "טעים! הגבינה טעימה, והלחם טעים!"
         },
         "short": {
-          "he": "טעים!",
+          "ar": "لذيذ!",
           "en": "Tasty!",
           "es": "¡Rico!",
           "fr": "Délicieux !",
-          "ar": "لذيذ!"
+          "he": "טעים!"
         },
         "audio": {
           "he": {
@@ -2622,11 +2628,11 @@
           "tasty"
         ],
         "text": {
-          "he": "טעים, טעים! כולם טועמים ומחייכים.",
+          "ar": "لذيذ، لذيذ! الجميع يتذوق ويبتسم.",
           "en": "Tasty, tasty! Everyone tastes and smiles.",
           "es": "¡Rico, rico! Todos prueban y sonríen.",
           "fr": "Délicieux, délicieux ! Tout le monde goûte et sourit.",
-          "ar": "لذيذ، لذيذ! الجميع يتذوق ويبتسم."
+          "he": "טעים, טעים! כולם טועמים ומחייכים."
         },
         "audio": {
           "he": {
@@ -2682,11 +2688,11 @@
           "bread"
         ],
         "text": {
-          "he": "{sam} מבקש חמישה תפוחים, אבל מקבל חמישה לחמים!",
+          "ar": "يطلب {sam} خمس تفاحات، لكنه يحصل على خمسة أرغفة خبز!",
           "en": "{sam} asks for five apples, but he gets five breads!",
           "es": "{sam} pide cinco manzanas, ¡pero recibe cinco panes!",
           "fr": "{sam} demande cinq pommes, mais il reçoit cinq pains !",
-          "ar": "يطلب {sam} خمس تفاحات، لكنه يحصل على خمسة أرغفة خبز!"
+          "he": "{sam} מבקש חמישה תפוחים, אבל מקבל חמישה לחמים!"
         },
         "audio": {
           "he": {
@@ -2761,18 +2767,18 @@
           "please"
         ],
         "text": {
-          "he": "חה חה! חמישה לחמים? אני רוצה תפוחים! עוד תפוח, בבקשה.",
+          "ar": "ها ها! خمسة أرغفة خبز؟ أريد تفاحا! المزيد من التفاح، من فضلك.",
           "en": "Ha ha! Five breads? I want apples! One more apple, please.",
           "es": "¡Ja, ja! ¿Cinco panes? ¡Quiero manzanas! Una manzana más, por favor.",
           "fr": "Ha ha ! Cinq pains ? Je veux des pommes ! Encore une pomme, s'il te plaît.",
-          "ar": "ها ها! خمسة أرغفة خبز؟ أريد تفاحا! المزيد من التفاح، من فضلك."
+          "he": "חה חה! חמישה לחמים? אני רוצה תפוחים! עוד תפוח, בבקשה."
         },
         "short": {
-          "he": "תפוח!",
+          "ar": "تفاحة!",
           "en": "Apple!",
           "es": "¡Manzana!",
           "fr": "Pomme !",
-          "ar": "تفاحة!"
+          "he": "תפוח!"
         },
         "audio": {
           "he": {
@@ -2845,11 +2851,11 @@
           "apple"
         ],
         "text": {
-          "he": "חמישה לחמים במקום תפוחים — כולם צוחקים ומחליפים.",
+          "ar": "خمسة أرغفة خبز بدل التفاح، الجميع يضحك ويبدلها.",
           "en": "Five breads instead of apples — everyone laughs and swaps them.",
           "es": "Cinco panes en vez de manzanas: todos se ríen y los cambian.",
           "fr": "Cinq pains au lieu de pommes : tout le monde rit et on les échange.",
-          "ar": "خمسة أرغفة خبز بدل التفاح، الجميع يضحك ويبدلها."
+          "he": "חמישה לחמים במקום תפוחים — כולם צוחקים ומחליפים."
         },
         "audio": {
           "ar": {
@@ -2912,11 +2918,11 @@
         "minDosage": 4,
         "concepts": [],
         "text": {
-          "he": "בבית, {david} ו{sam} מבשלים ביחד במטבח.",
+          "ar": "في البيت، يطبخ {david} و{sam} معا في المطبخ.",
           "en": "At home, {david} and {sam} cook together in the kitchen.",
           "es": "En casa, {david} y {sam} cocinan juntos en la cocina.",
           "fr": "À la maison, {david} et {sam} cuisinent ensemble dans la cuisine.",
-          "ar": "في البيت، يطبخ {david} و{sam} معا في المطبخ."
+          "he": "בבית, {david} ו{sam} מבשלים ביחד במטבח."
         },
         "audio": {
           "he": {
@@ -2987,18 +2993,18 @@
           "please"
         ],
         "text": {
-          "he": "תפוח, לחם וגבינה — עוד קצת גבינה, בבקשה!",
+          "ar": "تفاح وخبز وجبنة، المزيد من الجبنة، من فضلك!",
           "en": "Apple, bread and cheese — a little more cheese, please!",
           "es": "Manzana, pan y queso: un poco más de queso, por favor.",
           "fr": "Pomme, pain et fromage : encore un peu de fromage, s'il te plaît !",
-          "ar": "تفاح وخبز وجبنة، المزيد من الجبنة، من فضلك!"
+          "he": "תפוח, לחם וגבינה — עוד קצת גבינה, בבקשה!"
         },
         "short": {
-          "he": "עוד!",
+          "ar": "المزيد!",
           "en": "More!",
           "es": "¡Más!",
           "fr": "Encore !",
-          "ar": "المزيد!"
+          "he": "עוד!"
         },
         "audio": {
           "en": {
@@ -3065,11 +3071,11 @@
           "tasty"
         ],
         "text": {
-          "he": "מבשלים עם תפוח, לחם וגבינה. כמה טעים!",
+          "ar": "نطبخ بالتفاح والخبز والجبنة. كم هو لذيذ!",
           "en": "We cook with apple, bread and cheese. How tasty!",
           "es": "Cocinamos con manzana, pan y queso. ¡Qué rico!",
           "fr": "On cuisine avec de la pomme, du pain et du fromage. Comme c'est délicieux !",
-          "ar": "نطبخ بالتفاح والخبز والجبنة. كم هو لذيذ!"
+          "he": "מבשלים עם תפוח, לחם וגבינה. כמה טעים!"
         },
         "audio": {
           "he": {
@@ -3130,11 +3136,11 @@
           "tasty"
         ],
         "text": {
-          "he": "כולם יושבים ואוכלים ביחד. איזו ארוחה טעימה!",
+          "ar": "الجميع يجلس ويأكل معا. يا لها من وجبة لذيذة!",
           "en": "Everyone sits and eats together. What a tasty meal!",
           "es": "Todos se sientan y comen juntos. ¡Qué comida tan rica!",
           "fr": "Tout le monde s'assoit et mange ensemble. Quel repas délicieux !",
-          "ar": "الجميع يجلس ويأكل معا. يا لها من وجبة لذيذة!"
+          "he": "כולם יושבים ואוכלים ביחד. איזו ארוחה טעימה!"
         },
         "audio": {
           "he": {
@@ -3198,18 +3204,18 @@
           "goodbye"
         ],
         "text": {
-          "he": "תודה, {david}! תודה! להתראות!",
+          "ar": "شكرا، {david}! شكرا! إلى اللقاء!",
           "en": "Thank you, {david}! Thank you! Goodbye!",
           "es": "¡Gracias, {david}! ¡Gracias! ¡Adiós!",
           "fr": "Merci, {david} ! Merci ! Au revoir !",
-          "ar": "شكرا، {david}! شكرا! إلى اللقاء!"
+          "he": "תודה, {david}! תודה! להתראות!"
         },
         "short": {
-          "he": "תודה!",
+          "ar": "شكرا!",
           "en": "Thank you!",
           "es": "¡Gracias!",
           "fr": "Merci !",
-          "ar": "شكرا!"
+          "he": "תודה!"
         },
         "audio": {
           "he": {
@@ -3266,11 +3272,11 @@
           "goodbye"
         ],
         "text": {
-          "he": "תפוח, לחם, גבינה — תודה ולהתראות, {sam}!",
+          "ar": "تفاح وخبز وجبنة، شكرا وإلى اللقاء، {sam}!",
           "en": "Apple, bread, cheese — thank you and goodbye, {sam}!",
           "es": "Manzana, pan, queso: ¡gracias y adiós, {sam}!",
           "fr": "Pomme, pain, fromage : merci et au revoir, {sam} !",
-          "ar": "تفاح وخبز وجبنة، شكرا وإلى اللقاء، {sam}!"
+          "he": "תפוח, לחם, גבינה — תודה ולהתראות, {sam}!"
         },
         "audio": {
           "he": {

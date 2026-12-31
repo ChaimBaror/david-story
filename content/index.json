@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-31T11:49:38.134Z",
+  "exportedAt": "2026-12-31T11:53:08.583Z",
   "stories": [
     {
       "slug": "little-star-goes-to-sleep",
       "status": "approved",
       "publishedAt": "2026-12-29",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -33,13 +33,19 @@
         "key": "little-star-goes-to-sleep/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": true
     },
     {
       "slug": "the-snail-who-was-late",
       "status": "approved",
       "publishedAt": "2026-12-29",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": true,
       "level": "A2",
@@ -67,13 +73,19 @@
         "key": "the-snail-who-was-late/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     },
     {
       "slug": "tamars-yellow-boots",
       "status": "approved",
       "publishedAt": "2026-12-29",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A2",
@@ -101,13 +113,19 @@
         "key": "tamars-yellow-boots/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     },
     {
       "slug": "noas-red-ball",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -133,13 +151,19 @@
         "key": "noas-red-ball/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     },
     {
       "slug": "pip-learns-to-fly",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A2",
@@ -165,13 +189,19 @@
         "key": "pip-learns-to-fly/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     },
     {
       "slug": "the-night-baker",
       "status": "approved",
       "publishedAt": "2026-12-29",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "B1",
@@ -195,13 +225,19 @@
         "fr": "Le boulanger de nuit",
         "he": "האופה של הלילה"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     },
     {
       "slug": "davids-guest-1-hello",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -232,13 +268,19 @@
         "key": "davids-guest-1-hello/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": true
     },
     {
       "slug": "davids-guest-2-market",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -268,13 +310,19 @@
         "key": "davids-guest-2-market/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": true
     },
     {
       "slug": "davids-guest-3-colors",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -304,13 +352,19 @@
         "key": "davids-guest-3-colors/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": true
     },
     {
       "slug": "davids-ears",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -340,13 +394,19 @@
         "key": "davids-ears/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     },
     {
       "slug": "a-kind-word",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -376,13 +436,19 @@
         "key": "a-kind-word/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     },
     {
       "slug": "whats-your-name",
       "status": "approved",
       "publishedAt": "2026-12-30",
-      "updatedAt": "2026-12-31T11:49:38.134Z",
+      "updatedAt": "2026-12-31T11:53:08.583Z",
       "contentVersion": 1,
       "featured": false,
       "level": "A1",
@@ -412,6 +478,12 @@
         "key": "whats-your-name/cover.svg",
         "mime": "image/svg+xml"
       },
+      "availableLanguages": [
+        "he",
+        "en",
+        "es",
+        "fr"
+      ],
       "hasMixed": false
     }
   ]

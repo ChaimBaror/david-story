@@ -1,7 +1,7 @@
 import { LocalContentProvider } from "./local";
 import type { ContentProvider } from "./provider";
 
-export type { ContentProvider, StoryFilter } from "./provider";
+export type { ContentProvider, StoryFilter, StorySummary } from "./provider";
 export { matchesStoryFilter } from "./filter";
 export { LocalContentProvider } from "./local";
 

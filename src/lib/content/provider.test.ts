@@ -68,4 +68,33 @@ describe("content provider (local)", () => {
       "/stories/davids-ears/audio/he/page-01.mp3.b64",
     );
   });
+
+  it("listStories returns metadata only, no page text", async () => {
+    const list = await provider.listStories();
+    for (const summary of list) {
+      expect(summary).not.toHaveProperty("pages");
+      expect(summary).not.toHaveProperty("sentences");
+      expect(summary).not.toHaveProperty("questions");
+      expect(summary.availableLanguages).toEqual(["he", "en", "es", "fr"]);
+    }
+  });
+
+  it("getStory(slug, lang) returns only that language plus availableLanguages", async () => {
+    const slug = (await provider.listSlugs())[0];
+    const english = await provider.getStory(slug, "en");
+    expect(english).not.toBeNull();
+    expect(Object.keys(english!.titles)).toEqual(["en"]);
+    expect(english!.availableLanguages).toEqual(["he", "en", "es", "fr"]);
+    for (const page of english!.pages) {
+      expect(Object.keys(page.text)).toEqual(["en"]);
+      expect(page.textNikud).toBeUndefined();
+    }
+    for (const question of english!.questions) {
+      expect(Object.keys(question.prompt)).toEqual(["en"]);
+      expect(Object.keys(question.options)).toEqual(["en"]);
+    }
+    // Without lang: all languages (today's instant-switch reader).
+    const full = await provider.getStory(slug);
+    expect(Object.keys(full!.titles).sort()).toEqual(["en", "es", "fr", "he"]);
+  });
 });

@@ -5,8 +5,14 @@
   "slug": "little-star-goes-to-sleep",
   "status": "approved",
   "publishedAt": "2026-12-29",
-  "updatedAt": "2026-12-31T11:49:38.134Z",
+  "updatedAt": "2026-12-31T11:53:08.583Z",
   "featured": false,
+  "availableLanguages": [
+    "he",
+    "en",
+    "es",
+    "fr"
+  ],
   "level": "A1",
   "audience": "kids",
   "ageGroup": "0-2",
@@ -698,11 +704,11 @@
   "mixed": {
     "topic": "night+greetings",
     "titles": {
-      "he": "הכוכב הקטן הולך לישון",
+      "ar": "النجمة الصغيرة تذهب إلى النوم",
       "en": "The Little Star Goes to Sleep",
       "es": "La estrellita se va a dormir",
       "fr": "La petite étoile va dormir",
-      "ar": "النجمة الصغيرة تذهب إلى النوم"
+      "he": "הכוכב הקטן הולך לישון"
     },
     "concepts": [
       "hello",
@@ -723,11 +729,11 @@
           "sleep"
         ],
         "text": {
-          "he": "{star} מפהק. הגיע הזמן לישון.",
+          "ar": "تتثاءب {star}. حان وقت النوم.",
           "en": "{star} yawns. It is time to sleep.",
           "es": "{star} bosteza. Es hora de dormir.",
           "fr": "{star} bâille. Il est temps de dormir.",
-          "ar": "تتثاءب {star}. حان وقت النوم."
+          "he": "{star} מפהק. הגיע הזמן לישון."
         },
         "audio": {
           "he": {
@@ -785,18 +791,18 @@
           "hello"
         ],
         "text": {
-          "he": "שלום!",
+          "ar": "مرحبا!",
           "en": "Hello!",
           "es": "¡Hola!",
           "fr": "Bonjour !",
-          "ar": "مرحبا!"
+          "he": "שלום!"
         },
         "short": {
-          "he": "שלום!",
+          "ar": "مرحبا!",
           "en": "Hello!",
           "es": "¡Hola!",
           "fr": "Bonjour !",
-          "ar": "مرحبا!"
+          "he": "שלום!"
         },
         "audio": {
           "he": {
@@ -838,11 +844,11 @@
           "star"
         ],
         "text": {
-          "he": "הכוכב אומר לך שלום.",
+          "ar": "النجمة تقول لك مرحبا.",
           "en": "The star is saying hello to you.",
           "es": "La estrella te dice hola.",
           "fr": "L'étoile te dit bonjour.",
-          "ar": "النجمة تقول لك مرحبا."
+          "he": "הכוכב אומר לך שלום."
         },
         "audio": {
           "he": {
@@ -896,11 +902,11 @@
           "cloud"
         ],
         "text": {
-          "he": "{star} מסתכל על {cloud}.",
+          "ar": "تنظر {star} إلى {cloud}.",
           "en": "{star} looks at {cloud}.",
           "es": "{star} mira {cloud}.",
           "fr": "{star} regarde {cloud}.",
-          "ar": "تنظر {star} إلى {cloud}."
+          "he": "{star} מסתכל על {cloud}."
         },
         "audio": {
           "he": {
@@ -958,18 +964,18 @@
           "cloud"
         ],
         "text": {
-          "he": "לילה טוב, {cloud!}!",
+          "ar": "ليلة سعيدة، {cloud!}!",
           "en": "Good night, {cloud!}!",
           "es": "¡Buenas noches, {cloud!}!",
           "fr": "Bonne nuit, {cloud!} !",
-          "ar": "ليلة سعيدة، {cloud!}!"
+          "he": "לילה טוב, {cloud!}!"
         },
         "short": {
-          "he": "לילה טוב!",
+          "ar": "ليلة سعيدة!",
           "en": "Good night!",
           "es": "¡Buenas noches!",
           "fr": "Bonne nuit !",
-          "ar": "ليلة سعيدة!"
+          "he": "לילה טוב!"
         },
         "audio": {
           "he": {
@@ -1021,11 +1027,11 @@
           "cloud"
         ],
         "text": {
-          "he": "הכוכב אומר לילה טוב לענן הרך.",
+          "ar": "النجمة تقول ليلة سعيدة للغيمة الناعمة.",
           "en": "The star says good night to the soft cloud.",
           "es": "La estrella dice buenas noches a la nube suave.",
           "fr": "L'étoile dit bonne nuit au nuage doux.",
-          "ar": "النجمة تقول ليلة سعيدة للغيمة الناعمة."
+          "he": "הכוכב אומר לילה טוב לענן הרך."
         },
         "audio": {
           "he": {
@@ -1085,11 +1091,11 @@
           "moon"
         ],
         "text": {
-          "he": "{star} מסתכל על {moon}.",
+          "ar": "تنظر {star} إلى {moon}.",
           "en": "{star} looks at {moon}.",
           "es": "{star} mira {moon}.",
           "fr": "{star} regarde {moon}.",
-          "ar": "تنظر {star} إلى {moon}."
+          "he": "{star} מסתכל על {moon}."
         },
         "audio": {
           "he": {
@@ -1147,18 +1153,18 @@
           "moon"
         ],
         "text": {
-          "he": "לילה טוב, {moon!}!",
+          "ar": "ليلة سعيدة، {moon!}!",
           "en": "Good night, {moon!}!",
           "es": "¡Buenas noches, {moon!}!",
           "fr": "Bonne nuit, {moon!} !",
-          "ar": "ليلة سعيدة، {moon!}!"
+          "he": "לילה טוב, {moon!}!"
         },
         "short": {
-          "he": "לילה טוב!",
+          "ar": "ليلة سعيدة!",
           "en": "Good night!",
           "es": "¡Buenas noches!",
           "fr": "Bonne nuit !",
-          "ar": "ليلة سعيدة!"
+          "he": "לילה טוב!"
         },
         "audio": {
           "he": {
@@ -1210,11 +1216,11 @@
           "moon"
         ],
         "text": {
-          "he": "הכוכב אומר לילה טוב לירח העגול.",
+          "ar": "النجمة تقول ليلة سعيدة للقمر المستدير.",
           "en": "The star says good night to the round moon.",
           "es": "La estrella dice buenas noches a la luna redonda.",
           "fr": "L'étoile dit bonne nuit à la lune ronde.",
-          "ar": "النجمة تقول ليلة سعيدة للقمر المستدير."
+          "he": "הכוכב אומר לילה טוב לירח העגול."
         },
         "audio": {
           "he": {
@@ -1273,11 +1279,11 @@
           "star"
         ],
         "text": {
-          "he": "{star} מסתכל על {owl}.",
+          "ar": "تنظر {star} إلى {owl}.",
           "en": "{star} looks at {owl}.",
           "es": "{star} mira {owl}.",
           "fr": "{star} regarde {owl}.",
-          "ar": "تنظر {star} إلى {owl}."
+          "he": "{star} מסתכל על {owl}."
         },
         "audio": {
           "he": {
@@ -1334,18 +1340,18 @@
           "good-night"
         ],
         "text": {
-          "he": "לילה טוב, {owl!}!",
+          "ar": "ليلة سعيدة، {owl!}!",
           "en": "Good night, {owl!}!",
           "es": "¡Buenas noches, {owl!}!",
           "fr": "Bonne nuit, {owl!} !",
-          "ar": "ليلة سعيدة، {owl!}!"
+          "he": "לילה טוב, {owl!}!"
         },
         "short": {
-          "he": "לילה טוב!",
+          "ar": "ليلة سعيدة!",
           "en": "Good night!",
           "es": "¡Buenas noches!",
           "fr": "Bonne nuit !",
-          "ar": "ليلة سعيدة!"
+          "he": "לילה טוב!"
         },
         "audio": {
           "he": {
@@ -1396,11 +1402,11 @@
           "good-night"
         ],
         "text": {
-          "he": "הכוכב אומר לילה טוב לינשוף הער.",
+          "ar": "النجمة تقول ليلة سعيدة للبومة المستيقظة.",
           "en": "The star says good night to the awake owl.",
           "es": "La estrella dice buenas noches al búho despierto.",
           "fr": "L'étoile dit bonne nuit au hibou éveillé.",
-          "ar": "النجمة تقول ليلة سعيدة للبومة المستيقظة."
+          "he": "הכוכב אומר לילה טוב לינשוף הער."
         },
         "audio": {
           "he": {
@@ -1459,11 +1465,11 @@
           "star"
         ],
         "text": {
-          "he": "{star} מסתכל על הים השקט.",
+          "ar": "تنظر {star} إلى البحر الهادئ.",
           "en": "{star} looks at the quiet sea.",
           "es": "{star} mira el mar tranquilo.",
           "fr": "{star} regarde la mer calme.",
-          "ar": "تنظر {star} إلى البحر الهادئ."
+          "he": "{star} מסתכל על הים השקט."
         },
         "audio": {
           "he": {
@@ -1520,18 +1526,18 @@
           "good-night"
         ],
         "text": {
-          "he": "לילה טוב, ים שקט!",
+          "ar": "ليلة سعيدة، أيها البحر الهادئ!",
           "en": "Good night, quiet sea!",
           "es": "¡Buenas noches, mar tranquilo!",
           "fr": "Bonne nuit, mer calme !",
-          "ar": "ليلة سعيدة، أيها البحر الهادئ!"
+          "he": "לילה טוב, ים שקט!"
         },
         "short": {
-          "he": "לילה טוב!",
+          "ar": "ليلة سعيدة!",
           "en": "Good night!",
           "es": "¡Buenas noches!",
           "fr": "Bonne nuit !",
-          "ar": "ليلة سعيدة!"
+          "he": "לילה טוב!"
         },
         "audio": {
           "he": {
@@ -1582,11 +1588,11 @@
           "good-night"
         ],
         "text": {
-          "he": "הכוכב אומר לילה טוב לים השקט.",
+          "ar": "النجمة تقول ليلة سعيدة للبحر الهادئ.",
           "en": "The star says good night to the quiet sea.",
           "es": "La estrella dice buenas noches al mar tranquilo.",
           "fr": "L'étoile dit bonne nuit à la mer calme.",
-          "ar": "النجمة تقول ليلة سعيدة للبحر الهادئ."
+          "he": "הכוכב אומר לילה טוב לים השקט."
         },
         "audio": {
           "he": {
@@ -1645,11 +1651,11 @@
           "star"
         ],
         "text": {
-          "he": "{star} מסתכל על בית קטן עם חלון מואר.",
+          "ar": "تنظر {star} إلى بيت صغير ذي نافذة مضيئة.",
           "en": "{star} looks at a little house with a lit window.",
           "es": "{star} mira una casita con una ventana iluminada.",
           "fr": "{star} regarde une petite maison à la fenêtre éclairée.",
-          "ar": "تنظر {star} إلى بيت صغير ذي نافذة مضيئة."
+          "he": "{star} מסתכל על בית קטן עם חלון מואר."
         },
         "audio": {
           "he": {
@@ -1716,18 +1722,18 @@
           "good-night"
         ],
         "text": {
-          "he": "לילה טוב, בית קטן עם חלון מואר!",
+          "ar": "ليلة سعيدة، أيها البيت الصغير ذو النافذة المضيئة!",
           "en": "Good night, little house with a lit window!",
           "es": "¡Buenas noches, casita con una ventana iluminada!",
           "fr": "Bonne nuit, petite maison à la fenêtre éclairée !",
-          "ar": "ليلة سعيدة، أيها البيت الصغير ذو النافذة المضيئة!"
+          "he": "לילה טוב, בית קטן עם חלון מואר!"
         },
         "short": {
-          "he": "לילה טוב!",
+          "ar": "ليلة سعيدة!",
           "en": "Good night!",
           "es": "¡Buenas noches!",
           "fr": "Bonne nuit !",
-          "ar": "ليلة سعيدة!"
+          "he": "לילה טוב!"
         },
         "audio": {
           "he": {
@@ -1788,11 +1794,11 @@
           "good-night"
         ],
         "text": {
-          "he": "הכוכב אומר לילה טוב לבית הקטן.",
+          "ar": "النجمة تقول ليلة سعيدة للبيت الصغير.",
           "en": "The star says good night to the little house.",
           "es": "La estrella dice buenas noches a la casita.",
           "fr": "L'étoile dit bonne nuit à la petite maison.",
-          "ar": "النجمة تقول ليلة سعيدة للبيت الصغير."
+          "he": "הכוכב אומר לילה טוב לבית הקטן."
         },
         "audio": {
           "he": {
@@ -1851,11 +1857,11 @@
           "star"
         ],
         "text": {
-          "he": "{star} עוצם עיניים. ששש...",
+          "ar": "تغمض {star} عينيها. ششش...",
           "en": "{star} closes its eyes. Shhh...",
           "es": "{star} cierra los ojos. Shhh...",
           "fr": "{star} ferme les yeux. Chut...",
-          "ar": "تغمض {star} عينيها. ششش..."
+          "he": "{star} עוצם עיניים. ששש..."
         },
         "audio": {
           "he": {
@@ -1909,18 +1915,18 @@
           "good-night"
         ],
         "text": {
-          "he": "לילה טוב!",
+          "ar": "ليلة سعيدة!",
           "en": "Good night!",
           "es": "¡Buenas noches!",
           "fr": "Bonne nuit !",
-          "ar": "ليلة سعيدة!"
+          "he": "לילה טוב!"
         },
         "short": {
-          "he": "לילה טוב!",
+          "ar": "ليلة سعيدة!",
           "en": "Good night!",
           "es": "¡Buenas noches!",
           "fr": "Bonne nuit !",
-          "ar": "ليلة سعيدة!"
+          "he": "לילה טוב!"
         },
         "audio": {
           "he": {
@@ -1965,11 +1971,11 @@
           "good-night"
         ],
         "text": {
-          "he": "עכשיו זמן לישון גם בשבילך. לילה טוב.",
+          "ar": "الآن حان وقت نومك أيضا. ليلة سعيدة.",
           "en": "Now it is time for you to sleep too. Good night.",
           "es": "Ahora también es hora de que duermas. Buenas noches.",
           "fr": "Maintenant, c'est aussi l'heure de dormir pour toi. Bonne nuit.",
-          "ar": "الآن حان وقت نومك أيضا. ليلة سعيدة."
+          "he": "עכשיו זמן לישון גם בשבילך. לילה טוב."
         },
         "audio": {
           "he": {

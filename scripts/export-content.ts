@@ -109,6 +109,7 @@ writeJson("index.json", {
     tags: doc.tags,
     titles: doc.titles,
     cover: doc.cover,
+    availableLanguages: doc.availableLanguages,
     hasMixed: Boolean(doc.mixed),
   })),
 });

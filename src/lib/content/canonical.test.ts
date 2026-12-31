@@ -11,6 +11,7 @@ import {
   CharactersDictionarySchema,
   ConceptsDictionarySchema,
   collectMediaKeys,
+  availableLanguagesOf,
   mediaKeyFromLocalPath,
   toCanonicalStory,
 } from "./canonical";
@@ -77,7 +78,7 @@ describe("canonical story documents", () => {
       expect(doc.mixed!.lines.length).toBeGreaterThan(0);
       expect(doc.mixed!.lines.some((line) => line.audio)).toBe(true);
       for (const line of doc.mixed!.lines) {
-        expect(line.text.ar.length).toBeGreaterThan(0);
+        expect(line.text.ar?.length).toBeGreaterThan(0);
       }
     }
   });
@@ -117,6 +118,73 @@ describe("canonical story documents", () => {
       );
       // updatedAt differs per export run; everything else must match.
       expect({ ...exported, updatedAt: UPDATED_AT }).toEqual(doc);
+    }
+  });
+
+  it("supports a bilingual story, and adding a language is values-only", () => {
+    const bilingual = {
+      schemaVersion: 1,
+      contentVersion: 1,
+      id: "bilingual-sample",
+      slug: "bilingual-sample",
+      status: "approved",
+      updatedAt: UPDATED_AT,
+      featured: false,
+      availableLanguages: ["he", "en"],
+      level: "A1",
+      audience: "kids",
+      ageGroup: "3-5",
+      minutes: 2,
+      topics: [],
+      values: [],
+      tags: [],
+      titles: { he: "סיפור דו־לשוני", en: "A Bilingual Story" },
+      credits: {},
+      pages: [
+        {
+          id: "p1",
+          image: {
+            key: "bilingual-sample/page-01.svg",
+            mime: "image/svg+xml",
+          },
+          text: { he: "שלום עולם", en: "Hello world" },
+          glosses: [],
+        },
+      ],
+      sentences: [],
+      questions: [
+        {
+          id: "q1",
+          prompt: { he: "מה אמרנו?", en: "What did we say?" },
+          options: {
+            he: ["שלום", "להתראות"],
+            en: ["Hello", "Goodbye"],
+          },
+          correctIndex: 0,
+        },
+      ],
+    };
+    const parsed = CanonicalStorySchema.parse(bilingual);
+    expect(parsed.availableLanguages).toEqual(["he", "en"]);
+    expect(availableLanguagesOf(parsed)).toEqual(["he", "en"]);
+
+    // Adding Spanish later = adding values to the same maps, no schema change.
+    const withSpanish = CanonicalStorySchema.parse({
+      ...bilingual,
+      availableLanguages: ["he", "en", "es"],
+      titles: { ...bilingual.titles, es: "Un cuento bilingüe" },
+      pages: bilingual.pages.map((page) => ({
+        ...page,
+        text: { ...page.text, es: "Hola mundo" },
+      })),
+    });
+    expect(availableLanguagesOf(withSpanish)).toEqual(["he", "en", "es"]);
+  });
+
+  it("derives availableLanguages for every bundled story", () => {
+    for (const { doc } of documents) {
+      expect(doc.availableLanguages).toEqual(availableLanguagesOf(doc));
+      expect(doc.availableLanguages).toEqual(["he", "en", "es", "fr"]);
     }
   });
 });

@@ -4,8 +4,6 @@ import {
   AudienceSchema,
   LangSchema,
   LevelSchema,
-  QuestionSchema,
-  WordGlossSchema,
   type Story,
 } from "../types.ts";
 
@@ -18,8 +16,51 @@ import {
 
 export const STORY_LANGS_CANONICAL = ["he", "en", "es", "fr", "ar"] as const;
 const StoryLangSchema = z.enum(STORY_LANGS_CANONICAL);
-const LocalizedStoryText = z.record(StoryLangSchema, z.string().min(1));
-const LocalizedText = z.record(LangSchema, z.string().min(1));
+/**
+ * Language maps are open/partial: a story may exist in only two languages
+ * (e.g. he+en) and gain another later by adding values only — no schema
+ * change. At least one language must be present.
+ */
+const LocalizedStoryText = z
+  .partialRecord(StoryLangSchema, z.string().min(1))
+  .refine((map) => Object.keys(map).length > 0, {
+    message: "at least one language is required",
+  });
+const LocalizedText = z
+  .partialRecord(LangSchema, z.string().min(1))
+  .refine((map) => Object.keys(map).length > 0, {
+    message: "at least one language is required",
+  });
+
+const CanonicalGlossSchema = z.object({
+  forms: LocalizedText,
+  meaning: LocalizedText,
+});
+
+const CanonicalQuestionSchema = z
+  .object({
+    id: z.string().min(1),
+    prompt: LocalizedText,
+    options: z.partialRecord(
+      LangSchema,
+      z.array(z.string().min(1)).min(2),
+    ),
+    correctIndex: z.number().int().min(0),
+  })
+  .refine(
+    (q) =>
+      Object.values(q.options).every(
+        (options) => options && q.correctIndex < options.length,
+      ),
+    { message: "correctIndex must point at an option in every present language" },
+  )
+  .refine(
+    (q) => {
+      const lengths = Object.values(q.options).map((o) => o?.length);
+      return lengths.length > 0 && lengths.every((n) => n === lengths[0]);
+    },
+    { message: "every present language must have the same number of options" },
+  );
 
 export const MediaRefSchema = z.object({
   /** Logical key "<slug>/<path>", stable across providers. */
@@ -45,14 +86,14 @@ const CanonicalPageSchema = z.object({
   image: MediaRefSchema,
   text: LocalizedText,
   textNikud: z.string().min(1).optional(),
-  glosses: z.array(WordGlossSchema).default([]),
+  glosses: z.array(CanonicalGlossSchema).default([]),
   narration: NarrationSchema.optional(),
 });
 
 const CanonicalSentenceSchema = z.object({
   id: z.string().min(1),
   text: LocalizedText,
-  glosses: z.array(WordGlossSchema).default([]),
+  glosses: z.array(CanonicalGlossSchema).default([]),
   narration: NarrationSchema.optional(),
 });
 
@@ -88,6 +129,8 @@ export const CanonicalStorySchema = z
       .optional(),
     updatedAt: z.string().min(1),
     featured: z.boolean().default(false),
+    /** Derived from the content (titles/pages), never authored by hand. */
+    availableLanguages: z.array(LangSchema).min(1),
     level: LevelSchema,
     audience: AudienceSchema,
     ageGroup: AgeGroupSchema,
@@ -109,7 +152,7 @@ export const CanonicalStorySchema = z
     cover: MediaRefSchema.optional(),
     pages: z.array(CanonicalPageSchema).default([]),
     sentences: z.array(CanonicalSentenceSchema).default([]),
-    questions: z.array(QuestionSchema).default([]),
+    questions: z.array(CanonicalQuestionSchema).default([]),
     mixed: z
       .object({
         topic: z.string().min(1),
@@ -134,7 +177,7 @@ export const ConceptsDictionarySchema = z.array(
     id: z.string().min(1),
     topic: z.string().min(1),
     forms: LocalizedStoryText,
-    variants: z.record(StoryLangSchema, z.array(z.string())),
+    variants: z.partialRecord(StoryLangSchema, z.array(z.string())),
   }),
 );
 
@@ -257,8 +300,20 @@ export function toCanonicalStory(
       }
     : undefined;
 
+  const availableLanguages = (
+    ["he", "en", "es", "fr"] as const
+  ).filter(
+    (lang) =>
+      story.titles[lang] &&
+      (story.pages.length === 0 ||
+        story.pages.every((page) => page.text[lang])) &&
+      (story.sentences.length === 0 ||
+        story.sentences.every((sentence) => sentence.text[lang])),
+  );
+
   return CanonicalStorySchema.parse({
     schemaVersion: 1,
+    availableLanguages,
     contentVersion: 1,
     id: story.id,
     slug: story.slug,
@@ -319,4 +374,17 @@ export function collectMediaKeys(story: CanonicalStory): string[] {
     }
   }
   return [...keys].sort();
+}
+
+/** Languages a canonical document actually has content in, derived from titles+pages. */
+export function availableLanguagesOf(
+  doc: Pick<CanonicalStory, "titles" | "pages" | "sentences">,
+): string[] {
+  return (["he", "en", "es", "fr"] as const).filter(
+    (lang) =>
+      doc.titles[lang] &&
+      (doc.pages.length === 0 || doc.pages.every((page) => page.text[lang])) &&
+      (doc.sentences.length === 0 ||
+        doc.sentences.every((sentence) => sentence.text[lang])),
+  );
 }
