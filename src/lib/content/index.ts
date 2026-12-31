@@ -1,8 +1,10 @@
+import { GitHubContentProvider } from "./github";
 import { LocalContentProvider } from "./local";
 import type { ContentProvider } from "./provider";
 
 export type { ContentProvider, StoryFilter, StorySummary } from "./provider";
 export { matchesStoryFilter } from "./filter";
+export { GitHubContentProvider } from "./github";
 export { LocalContentProvider } from "./local";
 
 let provider: ContentProvider | undefined;
@@ -15,12 +17,16 @@ let provider: ContentProvider | undefined;
 export function getContentProvider(): ContentProvider {
   if (!provider) {
     const name = process.env.CONTENT_PROVIDER ?? "local";
-    if (name !== "local") {
-      console.warn(
-        `CONTENT_PROVIDER=${name} is not implemented yet; falling back to local`,
-      );
+    if (name === "github") {
+      provider = new GitHubContentProvider();
+    } else {
+      if (name !== "local") {
+        console.warn(
+          `CONTENT_PROVIDER=${name} is not implemented yet; falling back to local`,
+        );
+      }
+      provider = new LocalContentProvider();
     }
-    provider = new LocalContentProvider();
   }
   return provider;
 }

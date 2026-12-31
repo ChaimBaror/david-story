@@ -49,6 +49,16 @@ export const SentenceSchema = z.object({
   id: z.string().min(1),
   text: LocalizedText,
   audio: z.partialRecord(LangSchema, z.string().min(1)).optional(),
+  /** Recorded narration embedded by external content providers. */
+  narration: z
+    .partialRecord(
+      LangSchema,
+      z.object({
+        audio: z.string().min(1),
+        starts: z.array(z.number().min(0)),
+      }),
+    )
+    .optional(),
   glosses: z.array(WordGlossSchema).default([]),
 });
 export type Sentence = z.infer<typeof SentenceSchema>;
@@ -59,7 +69,7 @@ export type Sentence = z.infer<typeof SentenceSchema>;
  * `textNikud` is the same text with vowel points, shown for Hebrew.
  */
 export const PageSchema = SentenceSchema.extend({
-  image: z.string().regex(/^\/stories\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/),
+  image: z.string().min(1),
   textNikud: z.string().min(1).optional(),
 });
 export type Page = z.infer<typeof PageSchema>;
@@ -110,10 +120,7 @@ export const StorySchema = z.object({
   values: z.array(z.string().min(1)).default([]),
   titles: LocalizedText,
   /** Cover illustration under public/, for picture-book stories. */
-  coverImage: z
-    .string()
-    .regex(/^\/stories\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/)
-    .optional(),
+  coverImage: z.string().min(1).optional(),
   /** Illustrated pages; when present the reader is a picture book. */
   pages: z.array(PageSchema).default([]),
   /** Text-only sentences, for stories without illustrations. */
