@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   MIXED_STORIES,
   composePage,
+  conceptById,
+  conceptForToken,
   needsTransliteration,
   substituteNames,
   transliterationFor,
+  type CharacterNames,
+  type Concept,
   type Dosage,
+  type MixedPage,
   type StoryLang,
 } from "./core";
 
@@ -143,5 +148,96 @@ describe("transliteration rules", () => {
   it("same-script pairs and unknown words get no transliteration", () => {
     expect(transliterationFor("hola", "en", "es")).toBeUndefined();
     expect(transliterationFor("xyzzy", "he", "en")).toBeUndefined();
+  });
+});
+
+describe("provider-supplied dictionaries (content repo stories)", () => {
+  const characters: Record<string, CharacterNames> = {
+    layla: {
+      names: {
+        he: "דודה לילה",
+        en: "Aunt Layla",
+        es: "tía Layla",
+        fr: "tante Layla",
+        ar: "العمة ليلى",
+      },
+      vocative: {
+        he: "דודה לילה",
+        en: "Aunt Layla",
+        es: "tía Layla",
+        fr: "tante Layla",
+        ar: "يا عمة ليلى",
+      },
+    },
+  };
+  const concepts: Concept[] = [
+    {
+      id: "welcome-home",
+      topic: "welcome",
+      forms: {
+        he: "ברוכים הבאים",
+        en: "welcome",
+        es: "bienvenidos",
+        fr: "bienvenue",
+        ar: "أهلا وسهلا",
+      },
+      variants: {
+        he: ["ברוכים"],
+        en: ["welcome"],
+        es: ["bienvenidos"],
+        fr: ["bienvenue"],
+        ar: ["أهلا"],
+      },
+    },
+  ];
+  const page: MixedPage = {
+    image: "/cover.svg",
+    lines: [
+      {
+        id: "p1-guest",
+        speaker: "layla",
+        minDosage: 2,
+        concepts: ["welcome-home"],
+        text: {
+          he: "{layla} אומרת ברוכים הבאים",
+          en: "{layla} says welcome",
+          es: "{layla} dice bienvenidos",
+          fr: "{layla} dit bienvenue",
+          ar: "{layla} تقول أهلا وسهلا",
+        },
+        short: {
+          he: "ברוכים הבאים!",
+          en: "Welcome!",
+          es: "¡Bienvenidos!",
+          fr: "Bienvenue !",
+          ar: "أهلا!",
+        },
+      },
+    ],
+  };
+
+  it("composes with a character that does not exist locally", () => {
+    const [dosage1] = composePage(page, "he", "ar", 1, characters);
+    expect(dosage1.isShort).toBe(true);
+    expect(dosage1.text).toBe("أهلا!");
+    const [dosage2] = composePage(page, "he", "ar", 2, characters);
+    expect(dosage2.lang).toBe("ar");
+    expect(dosage2.text).toBe("العمة ليلى تقول أهلا وسهلا");
+    expect(substituteNames("{layla!}", "en", characters)).toBe("Aunt Layla");
+  });
+
+  it("highlights concepts from the supplied dictionary", () => {
+    expect(conceptForToken("أهلا", "ar", ["welcome-home"], concepts)).toBe(
+      "welcome-home",
+    );
+    expect(conceptById("welcome-home", concepts)?.forms.he).toBe("ברוכים הבאים");
+    // Without the supplied dictionary the new concept is unknown.
+    expect(conceptById("welcome-home")).toBeUndefined();
+  });
+
+  it("transliteration entries from the provider win, local table falls back", () => {
+    const extra = { "أهلا": { he: "אהלן" } };
+    expect(transliterationFor("أهلا", "he", "ar", extra)).toBe("אהלן");
+    expect(transliterationFor("مرحبا", "he", "ar", extra)).toBe("מרחבא");
   });
 });

@@ -1,4 +1,11 @@
 import { z } from "zod";
+import type {
+  CharacterNames,
+  Concept,
+  Dosage,
+  MixedBundle,
+  StoryLang,
+} from "../mixed/core.ts";
 import {
   AgeGroupSchema,
   AudienceSchema,
@@ -114,6 +121,13 @@ const MixedLineSchema = z.object({
       z.object({ audio: MediaRefSchema, wordStarts: z.array(z.number().min(0)) }),
     )
     .optional(),
+  /** Recording of the `short` greeting version, when it differs. */
+  shortAudio: z
+    .partialRecord(
+      StoryLangSchema,
+      z.object({ audio: MediaRefSchema, wordStarts: z.array(z.number().min(0)) }),
+    )
+    .optional(),
 });
 
 export const CanonicalStorySchema = z
@@ -159,6 +173,20 @@ export const CanonicalStorySchema = z
         titles: LocalizedStoryText,
         concepts: z.array(z.string()).default([]),
         lines: z.array(MixedLineSchema),
+        /**
+         * Optional per-story transliteration entries (token -> how it
+         * is read in Hebrew / Latin letters), merged over the bundled
+         * table by the reader.
+         */
+        transliteration: z
+          .record(
+            z.string(),
+            z.object({
+              he: z.string().optional(),
+              latin: z.string().optional(),
+            }),
+          )
+          .optional(),
       })
       .optional(),
   })
@@ -180,6 +208,145 @@ export const ConceptsDictionarySchema = z.array(
     variants: z.partialRecord(StoryLangSchema, z.array(z.string())),
   }),
 );
+export type CharactersDictionary = z.infer<typeof CharactersDictionarySchema>;
+export type ConceptsDictionary = z.infer<typeof ConceptsDictionarySchema>;
+
+/**
+ * The mixed reader expects every story language present; a document may
+ * carry only some. Fill gaps with the first available language, the
+ * same approach the GitHub provider uses for story text.
+ */
+function fillStoryLanguages(
+  map: Partial<Record<StoryLang, string>>,
+): Record<StoryLang, string> {
+  const first = STORY_LANGS_CANONICAL.map((lang) => map[lang]).find(
+    (v) => v !== undefined,
+  );
+  return Object.fromEntries(
+    STORY_LANGS_CANONICAL.map((lang) => [lang, map[lang] ?? first]),
+  ) as Record<StoryLang, string>;
+}
+
+/**
+ * Canonical mixed block -> the MixedBundle the reader consumes, with
+ * media keys resolved through the provider's mediaUrl and only the
+ * character/concept dictionary entries this story references (speakers,
+ * {character} placeholders, taught concepts). Returns undefined when
+ * the document has no mixed lines. Missing dictionary entries are not
+ * an error: the reader merges the bundle over its bundled local maps.
+ */
+export function mixedBundleFromCanonical(
+  doc: CanonicalStory,
+  options: {
+    mediaUrl: (key: string) => string;
+    characters?: CharactersDictionary;
+    concepts?: ConceptsDictionary;
+  },
+): MixedBundle | undefined {
+  const mixed = doc.mixed;
+  if (!mixed || mixed.lines.length === 0) return undefined;
+  const { mediaUrl } = options;
+
+  const pageCount = Math.max(...mixed.lines.map((line) => line.pageIndex)) + 1;
+  const pages = Array.from({ length: pageCount }, (_, pageIndex) => ({
+    // The mixed page shows the story's own illustration for that page;
+    // lines past the illustrated pages fall back to the cover.
+    image: doc.pages[pageIndex]
+      ? mediaUrl(doc.pages[pageIndex].image.key)
+      : doc.cover
+        ? mediaUrl(doc.cover.key)
+        : "",
+    lines: mixed.lines
+      .filter((line) => line.pageIndex === pageIndex)
+      .map((line) => ({
+        id: line.id,
+        speaker: line.speaker,
+        minDosage: line.minDosage as Dosage,
+        concepts: line.concepts,
+        text: fillStoryLanguages(line.text),
+        ...(line.short ? { short: fillStoryLanguages(line.short) } : {}),
+      })),
+  }));
+
+  const segments: MixedBundle["segments"] = {};
+  for (const line of mixed.lines) {
+    for (const [key, audio] of [
+      [line.id, line.audio],
+      [`${line.id}-short`, line.shortAudio],
+    ] as const) {
+      if (!audio) continue;
+      const byLang = Object.fromEntries(
+        Object.entries(audio).flatMap(([lang, unit]) =>
+          unit
+            ? [
+                [
+                  lang,
+                  { audio: mediaUrl(unit.audio.key), starts: unit.wordStarts },
+                ] as const,
+              ]
+            : [],
+        ),
+      );
+      if (Object.keys(byLang).length > 0) segments[key] = byLang;
+    }
+  }
+
+  const referencedCharacters = new Set<string>();
+  for (const line of mixed.lines) {
+    if (line.speaker !== "narrator") referencedCharacters.add(line.speaker);
+    for (const text of [
+      ...Object.values(line.text),
+      ...Object.values(line.short ?? {}),
+    ]) {
+      for (const match of text.matchAll(/\{(\w+)!?\}/g)) {
+        referencedCharacters.add(match[1]);
+      }
+    }
+  }
+  const characters: Record<string, CharacterNames> = {};
+  for (const id of referencedCharacters) {
+    const entry = options.characters?.[id];
+    if (entry) {
+      characters[id] = {
+        names: fillStoryLanguages(entry.names),
+        vocative: fillStoryLanguages(entry.vocative),
+      };
+    }
+  }
+
+  const referencedConcepts = new Set([
+    ...mixed.concepts,
+    ...mixed.lines.flatMap((line) => line.concepts),
+  ]);
+  const concepts: Concept[] = (options.concepts ?? [])
+    .filter((concept) => referencedConcepts.has(concept.id))
+    .map((concept) => ({
+      id: concept.id,
+      topic: concept.topic,
+      forms: fillStoryLanguages(concept.forms),
+      variants: Object.fromEntries(
+        STORY_LANGS_CANONICAL.map((lang) => [
+          lang,
+          concept.variants[lang] ?? [],
+        ]),
+      ) as Record<StoryLang, string[]>,
+    }));
+
+  return {
+    story: {
+      topic: mixed.topic,
+      titles: fillStoryLanguages(mixed.titles),
+      concepts: mixed.concepts,
+      pages,
+    },
+    segments,
+    characters,
+    concepts,
+    ...(mixed.transliteration
+      ? { transliteration: mixed.transliteration }
+      : {}),
+  };
+}
 
 /** "/stories/<slug>/audio/he/page-01.mp3.b64" -> "<slug>/audio/he/page-01.mp3" */
 export function mediaKeyFromLocalPath(path: string): string {
@@ -370,6 +537,9 @@ export function collectMediaKeys(story: CanonicalStory): string[] {
   }
   for (const line of story.mixed?.lines ?? []) {
     for (const unit of Object.values(line.audio ?? {})) {
+      if (unit) keys.add(unit.audio.key);
+    }
+    for (const unit of Object.values(line.shortAudio ?? {})) {
       if (unit) keys.add(unit.audio.key);
     }
   }

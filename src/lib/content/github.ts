@@ -3,7 +3,12 @@ import type { ModerationState, ModerationStatus } from "@/lib/moderation";
 import { LANGS, type Lang, type Story } from "@/lib/types";
 import {
   CanonicalStorySchema,
+  CharactersDictionarySchema,
+  ConceptsDictionarySchema,
+  mixedBundleFromCanonical,
   type CanonicalStory,
+  type CharactersDictionary,
+  type ConceptsDictionary,
 } from "./canonical";
 import { matchesStoryFilter, type StoryFilter } from "./filter";
 import { LocalContentProvider, projectLanguage } from "./local";
@@ -56,6 +61,13 @@ export class GitHubContentProvider implements ContentProvider {
   private readonly fetchFn: FetchFn;
   private readonly fallback: ContentProvider;
   private indexCache: { at: number; entries: IndexEntry[] } | undefined;
+  private dictionariesCache:
+    | {
+        at: number;
+        characters: CharactersDictionary;
+        concepts: ConceptsDictionary;
+      }
+    | undefined;
 
   constructor(
     options: {
@@ -138,6 +150,52 @@ export class GitHubContentProvider implements ContentProvider {
     }
   }
 
+  /**
+   * Shared mixed-mode dictionaries (characters.json / concepts.json at
+   * the content-repo root). A missing or broken dictionary never fails
+   * the story: the reader merges whatever arrives over its bundled
+   * local maps, so known characters/concepts keep working.
+   */
+  private async dictionaries(): Promise<{
+    characters: CharactersDictionary;
+    concepts: ConceptsDictionary;
+  }> {
+    const now = Date.now();
+    if (
+      this.dictionariesCache &&
+      now - this.dictionariesCache.at < REVALIDATE_SECONDS * 1000
+    ) {
+      return this.dictionariesCache;
+    }
+    const load = async <T>(
+      path: string,
+      parse: (raw: unknown) => T,
+      empty: T,
+    ): Promise<T> => {
+      try {
+        const raw = await this.fetchJson(path);
+        return raw === null ? empty : parse(raw);
+      } catch (error) {
+        console.warn(`github content provider: ${path} unavailable`, error);
+        return empty;
+      }
+    };
+    const [characters, concepts] = await Promise.all([
+      load(
+        "characters.json",
+        (raw) => CharactersDictionarySchema.parse(raw),
+        {} as CharactersDictionary,
+      ),
+      load(
+        "concepts.json",
+        (raw) => ConceptsDictionarySchema.parse(raw),
+        [] as ConceptsDictionary,
+      ),
+    ]);
+    this.dictionariesCache = { at: now, characters, concepts };
+    return this.dictionariesCache;
+  }
+
   async getStory(slug: string, lang?: Lang): Promise<Story | null> {
     if (!/^[a-z0-9-]+$/.test(slug)) return null;
     try {
@@ -146,6 +204,17 @@ export class GitHubContentProvider implements ContentProvider {
       const doc = CanonicalStorySchema.parse(raw);
       if (doc.status !== "approved") return null;
       const story = this.toStory(doc);
+      // Mixed mode travels with the story: when the document carries a
+      // mixed block, attach it (with the shared dictionaries) so a
+      // story that exists only in the content repo gets mixed mode
+      // without any bundled local content.
+      if (doc.mixed) {
+        const mixed = mixedBundleFromCanonical(doc, {
+          mediaUrl: (key) => this.mediaUrl(key),
+          ...(await this.dictionaries()),
+        });
+        if (mixed) story.mixed = mixed;
+      }
       return lang ? projectLanguage(story, lang) : story;
     } catch (error) {
       console.warn("github content provider: getStory fallback", error);

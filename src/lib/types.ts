@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { MixedBundle } from "./mixed/core";
 
 export const LANGS = ["en", "es", "fr", "he"] as const;
 export const LangSchema = z.enum(LANGS);
@@ -138,6 +139,13 @@ export const StorySchema = z.object({
 }).refine((story) => story.pages.length > 0 || story.sentences.length > 0, {
   message: "a story needs illustrated pages or text sentences",
 });
-export type Story = z.infer<typeof StorySchema>;
+/**
+ * A story as the reader consumes it. `mixed` is not part of the authored
+ * schema: an external content provider attaches it at runtime when the
+ * story document carries a mixed block (see MixedBundle). Bundled
+ * stories leave it undefined and the reader falls back to the local
+ * mixed maps.
+ */
+export type Story = z.infer<typeof StorySchema> & { mixed?: MixedBundle };
 /** Story as authored in data files, before schema defaults are applied. */
 export type StoryInput = z.input<typeof StorySchema>;

@@ -29,6 +29,7 @@ import { PageFlip } from "@/components/reader/PageFlip";
 import { CONCEPT_AUDIO, MIXED_SEGMENTS, type MixedSegment } from "@/lib/mixed/audio";
 import {
   CHARACTERS,
+  CONCEPTS,
   MIXED_STORIES,
   STORY_LANG_LABELS,
   STORY_SPEECH_LANG,
@@ -154,7 +155,23 @@ export function MixedReader({
   initialTarget,
   onExit,
 }: MixedReaderProps) {
-  const mixed = MIXED_STORIES[story.slug];
+  // Provider-supplied mixed content (content repo) merged over the
+  // bundled local maps: a story that exists only in the content repo
+  // gets mixed mode, and bundled stories keep their local segments /
+  // dictionaries as fallback (e.g. dosage-1 short recordings).
+  const bundle = story.mixed;
+  const mixed = bundle?.story ?? MIXED_STORIES[story.slug];
+  const characters = bundle
+    ? { ...CHARACTERS, ...bundle.characters }
+    : CHARACTERS;
+  const concepts = bundle
+    ? [
+        ...CONCEPTS.filter(
+          (concept) => !bundle.concepts.some((c) => c.id === concept.id),
+        ),
+        ...bundle.concepts,
+      ]
+    : CONCEPTS;
   const { uiLang, t } = useUiLang();
   const isRead = useReadStatus(story.slug);
   const [prefs, updatePrefs] = useMixedPrefs(initialBase, initialTarget);
@@ -219,6 +236,8 @@ export function MixedReader({
   function segmentFor(line: RenderedLine): MixedSegment | undefined {
     const key = line.isShort ? `${line.lineId}-short` : line.lineId;
     return (
+      bundle?.segments[key]?.[line.lang] ??
+      bundle?.segments[line.lineId]?.[line.lang] ??
       MIXED_SEGMENTS[story.slug]?.[key]?.[line.lang] ??
       MIXED_SEGMENTS[story.slug]?.[line.lineId]?.[line.lang]
     );
@@ -294,7 +313,7 @@ export function MixedReader({
     let index = startIndex;
     for (;;) {
       setPlayingPage(index);
-      const pageLines = composePage(mixed.pages[index], base, target, dosage);
+      const pageLines = composePage(mixed.pages[index], base, target, dosage, characters);
       for (let i = 0; i < pageLines.length; i++) {
         if (tokenRef.current !== token) return;
         setCurrentWord(-1);
@@ -353,7 +372,7 @@ export function MixedReader({
     narrationGuard.claim();
     const token = tokenRef.current;
     const segment = CONCEPT_AUDIO[conceptId]?.[target];
-    const concept = conceptById(conceptId);
+    const concept = conceptById(conceptId, concepts);
     if (!concept) return;
     setSpeaking(true);
     await playSegment(
@@ -421,7 +440,7 @@ export function MixedReader({
     const speakerName =
       line.speaker === "narrator"
         ? t.narrator
-        : (CHARACTERS[line.speaker]?.names[line.lang] ?? line.speaker);
+        : (characters[line.speaker]?.names[line.lang] ?? line.speaker);
     return (
       <div key={line.lineId} className="space-y-1">
         <p className="text-xs font-semibold tracking-wide text-stone-400">
@@ -440,11 +459,11 @@ export function MixedReader({
               playingLine === lineIndex &&
               i === currentWord;
             const conceptId = line.isTarget
-              ? conceptForToken(token, line.lang, line.concepts)
+              ? conceptForToken(token, line.lang, line.concepts, concepts)
               : undefined;
             const translitText =
               line.isTarget && showTranslit
-                ? transliterationFor(token, base, target)
+                ? transliterationFor(token, base, target, bundle?.transliteration)
                 : undefined;
             const word = (
               <span
@@ -574,7 +593,7 @@ export function MixedReader({
       <h2 className="text-2xl font-bold text-stone-800">{t.wordsLearned}</h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {mixed.concepts.map((conceptId) => {
-          const concept = conceptById(conceptId);
+          const concept = conceptById(conceptId, concepts);
           if (!concept) return null;
           const firstPage = mixed.pages.find((p) =>
             p.lines.some((l) => l.concepts.includes(conceptId)),
@@ -583,7 +602,7 @@ export function MixedReader({
           const translitText = showTranslit
             ? form
                 .split(/\s+/)
-                .map((tok) => transliterationFor(tok, base, target))
+                .map((tok) => transliterationFor(tok, base, target, bundle?.transliteration))
                 .filter(Boolean)
                 .join(" ")
             : "";
@@ -741,7 +760,7 @@ export function MixedReader({
   function renderPage(index: number, part: PagePart) {
     const compact = part === "illustration";
     const pg = index >= 0 ? mixed.pages[index] : undefined;
-    const pageLines = pg ? composePage(pg, base, target, dosage) : [];
+    const pageLines = pg ? composePage(pg, base, target, dosage, characters) : [];
     const isPlayingThis = speaking && playingPage === index;
     const illustration = (
         <div

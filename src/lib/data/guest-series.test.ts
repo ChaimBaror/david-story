@@ -111,7 +111,7 @@ describe("guest series mixed stories", () => {
 });
 
 describe("guest series episode shelf metadata", () => {
-  it("lists 10 episodes, the first 3 matching the books", () => {
+  it("lists 10 episodes, the first 3 matching the books and episode 4 published from the content repo", () => {
     expect(GUEST_SERIES_EPISODES).toHaveLength(10);
     GUEST_SERIES_EPISODES.forEach((episode, i) => {
       expect(episode.number).toBe(i + 1);
@@ -121,6 +121,8 @@ describe("guest series episode shelf metadata", () => {
       }
       if (i < 3) {
         expect(episode.slug).toBe(GUEST_SERIES_BOOKS[i].slug);
+      } else if (i === 3) {
+        expect(episode.slug).toBe("davids-guest-4-family");
       } else {
         expect(episode.slug).toBeNull();
       }

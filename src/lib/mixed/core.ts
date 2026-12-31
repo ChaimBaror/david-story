@@ -67,9 +67,38 @@ export interface Concept {
   variants: Record<StoryLang, string[]>;
 }
 
-interface CharacterNames {
+export interface CharacterNames {
   names: LocalizedStoryText;
   vocative: LocalizedStoryText;
+}
+
+/** One recorded narration segment for a mixed line, with word timings. */
+export interface MixedSegment {
+  audio: string;
+  starts: number[];
+}
+
+export type TransliterationTable = Record<
+  string,
+  { he?: string; latin?: string }
+>;
+
+/**
+ * Mixed-mode payload attached to a story by an external content
+ * provider (e.g. the GitHub content repo): the mixed story itself, its
+ * per-line narration segments (keyed by line id, plus `<lineId>-short`
+ * for the dosage-1 greeting version), and the character/concept
+ * dictionary entries this story references. Media URLs are already
+ * resolved by the provider. The reader merges this over the bundled
+ * local maps, so bundled stories keep working unchanged and a story
+ * that exists only in the content repo still gets mixed mode.
+ */
+export interface MixedBundle {
+  story: MixedStory;
+  segments: Record<string, Partial<Record<StoryLang, MixedSegment>>>;
+  characters: Record<string, CharacterNames>;
+  concepts: Concept[];
+  transliteration?: TransliterationTable;
 }
 
 export const CHARACTERS = content.characters as unknown as Record<
@@ -88,9 +117,13 @@ const TRANSLITERATION = content.transliteration as unknown as Record<
 >;
 
 /** Replace {character} and {character!} (vocative) placeholders. */
-export function substituteNames(text: string, lang: StoryLang): string {
+export function substituteNames(
+  text: string,
+  lang: StoryLang,
+  characters: Record<string, CharacterNames> = CHARACTERS,
+): string {
   return text.replace(/\{(\w+)(!)?\}/g, (match, key: string, voc: string) => {
-    const character = CHARACTERS[key];
+    const character = characters[key];
     if (!character) return match;
     return voc ? character.vocative[lang] : character.names[lang];
   });
@@ -122,6 +155,7 @@ export function composePage(
   base: StoryLang,
   target: StoryLang,
   dosage: Dosage,
+  characters: Record<string, CharacterNames> = CHARACTERS,
 ): RenderedLine[] {
   return page.lines.map((line) => {
     let lang: StoryLang = base;
@@ -140,8 +174,8 @@ export function composePage(
       lang,
       isTarget: lang === target && base !== target,
       isShort,
-      text: substituteNames(raw, lang),
-      audioText: substituteNames(rawAudio, lang),
+      text: substituteNames(raw, lang, characters),
+      audioText: substituteNames(rawAudio, lang, characters),
       concepts: line.concepts,
     };
   });
@@ -178,9 +212,12 @@ export function transliterationFor(
   token: string,
   base: StoryLang,
   target: StoryLang,
+  extra?: TransliterationTable,
 ): string | undefined {
   if (!needsTransliteration(base, target)) return undefined;
-  const entry = TRANSLITERATION[stripPunct(token).toLowerCase()];
+  const key = stripPunct(token).toLowerCase();
+  // A provider-supplied entry wins; the bundled table is the fallback.
+  const entry = extra?.[key] ?? TRANSLITERATION[key];
   if (!entry) return undefined;
   return scriptOf(base) === "hebrew" ? entry.he : entry.latin;
 }
@@ -190,12 +227,13 @@ export function conceptForToken(
   token: string,
   lang: StoryLang,
   conceptIds: string[],
+  concepts: Concept[] = CONCEPTS,
 ): string | undefined {
   const clean = stripPunct(token).toLowerCase();
-  for (const concept of CONCEPTS) {
+  for (const concept of concepts) {
     if (!conceptIds.includes(concept.id)) continue;
     if (
-      concept.variants[lang].some((v) => v.toLowerCase() === clean)
+      (concept.variants[lang] ?? []).some((v) => v.toLowerCase() === clean)
     ) {
       return concept.id;
     }
@@ -203,6 +241,9 @@ export function conceptForToken(
   return undefined;
 }
 
-export function conceptById(id: string): Concept | undefined {
-  return CONCEPTS.find((c) => c.id === id);
+export function conceptById(
+  id: string,
+  concepts: Concept[] = CONCEPTS,
+): Concept | undefined {
+  return concepts.find((c) => c.id === id);
 }
