@@ -16,7 +16,7 @@ import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { isVisible, ownKey, partnerKey } from "@/lib/moderation";
 import { normalizeSearch, searchPartnerBooks } from "@/lib/partner-ranking";
-import { matchesStoryFilter } from "@/lib/repo";
+import { matchesStoryFilter } from "@/lib/content/filter";
 import {
   countActiveFilters,
   filterPartnerForSearch,

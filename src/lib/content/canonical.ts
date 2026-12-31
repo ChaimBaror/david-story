@@ -1,0 +1,322 @@
+import { z } from "zod";
+import {
+  AgeGroupSchema,
+  AudienceSchema,
+  LangSchema,
+  LevelSchema,
+  QuestionSchema,
+  WordGlossSchema,
+  type Story,
+} from "../types.ts";
+
+/**
+ * Canonical story document (docs/generic-content-architecture.md §4.2).
+ * One provider-independent JSON document per story: every external provider
+ * (GitHub repo / Supabase / MongoDB) stores exactly this shape, media is a
+ * logical key only, and the provider builds the public URL from the key.
+ */
+
+export const STORY_LANGS_CANONICAL = ["he", "en", "es", "fr", "ar"] as const;
+const StoryLangSchema = z.enum(STORY_LANGS_CANONICAL);
+const LocalizedStoryText = z.record(StoryLangSchema, z.string().min(1));
+const LocalizedText = z.record(LangSchema, z.string().min(1));
+
+export const MediaRefSchema = z.object({
+  /** Logical key "<slug>/<path>", stable across providers. */
+  key: z.string().regex(/^[a-z0-9-]+\/[a-z0-9./-]+$/),
+  mime: z.string().min(1),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  durationSec: z.number().positive().optional(),
+});
+export type MediaRef = z.infer<typeof MediaRefSchema>;
+
+const NarrationSchema = z.partialRecord(
+  LangSchema,
+  z.object({
+    audio: MediaRefSchema,
+    /** Word start times in seconds, for highlighting. */
+    wordStarts: z.array(z.number().min(0)),
+  }),
+);
+
+const CanonicalPageSchema = z.object({
+  id: z.string().min(1),
+  image: MediaRefSchema,
+  text: LocalizedText,
+  textNikud: z.string().min(1).optional(),
+  glosses: z.array(WordGlossSchema).default([]),
+  narration: NarrationSchema.optional(),
+});
+
+const CanonicalSentenceSchema = z.object({
+  id: z.string().min(1),
+  text: LocalizedText,
+  glosses: z.array(WordGlossSchema).default([]),
+  narration: NarrationSchema.optional(),
+});
+
+const MixedLineSchema = z.object({
+  id: z.string().min(1),
+  /** 0-based page index this line belongs to. */
+  pageIndex: z.number().int().min(0),
+  /** "narrator" or a character id from the shared characters dictionary. */
+  speaker: z.string().min(1),
+  /** Dosage (1-4) from which this line flips to the target language. */
+  minDosage: z.number().int().min(1).max(4),
+  concepts: z.array(z.string()).default([]),
+  text: LocalizedStoryText,
+  short: LocalizedStoryText.optional(),
+  audio: z
+    .partialRecord(
+      StoryLangSchema,
+      z.object({ audio: MediaRefSchema, wordStarts: z.array(z.number().min(0)) }),
+    )
+    .optional(),
+});
+
+export const CanonicalStorySchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    contentVersion: z.number().int().positive(),
+    id: z.string().min(1),
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    status: z.enum(["draft", "pending", "approved", "hidden", "deleted"]),
+    publishedAt: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+    updatedAt: z.string().min(1),
+    featured: z.boolean().default(false),
+    level: LevelSchema,
+    audience: AudienceSchema,
+    ageGroup: AgeGroupSchema,
+    minutes: z.number().int().positive(),
+    topics: z.array(z.string().min(1)).default([]),
+    values: z.array(z.string().min(1)).default([]),
+    tags: z.array(z.string().min(1)).default([]),
+    titles: LocalizedText,
+    summaries: LocalizedText.optional(),
+    credits: z
+      .object({
+        author: z.string().optional(),
+        illustrator: z.string().optional(),
+        translator: z.string().optional(),
+        license: z.string().optional(),
+        source: z.string().optional(),
+      })
+      .default({}),
+    cover: MediaRefSchema.optional(),
+    pages: z.array(CanonicalPageSchema).default([]),
+    sentences: z.array(CanonicalSentenceSchema).default([]),
+    questions: z.array(QuestionSchema).default([]),
+    mixed: z
+      .object({
+        topic: z.string().min(1),
+        titles: LocalizedStoryText,
+        concepts: z.array(z.string()).default([]),
+        lines: z.array(MixedLineSchema),
+      })
+      .optional(),
+  })
+  .refine((story) => story.pages.length > 0 || story.sentences.length > 0, {
+    message: "a story needs illustrated pages or text sentences",
+  });
+export type CanonicalStory = z.infer<typeof CanonicalStorySchema>;
+
+/** Shared dictionaries, stored once next to the story documents. */
+export const CharactersDictionarySchema = z.record(
+  z.string(),
+  z.object({ names: LocalizedStoryText, vocative: LocalizedStoryText }),
+);
+export const ConceptsDictionarySchema = z.array(
+  z.object({
+    id: z.string().min(1),
+    topic: z.string().min(1),
+    forms: LocalizedStoryText,
+    variants: z.record(StoryLangSchema, z.array(z.string())),
+  }),
+);
+
+/** "/stories/<slug>/audio/he/page-01.mp3.b64" -> "<slug>/audio/he/page-01.mp3" */
+export function mediaKeyFromLocalPath(path: string): string {
+  const key = path.replace(/^\/stories\//, "").replace(/\.mp3\.b64$/, ".mp3");
+  if (key === path || key.startsWith("/")) {
+    throw new Error(`not a local story media path: ${path}`);
+  }
+  return key;
+}
+
+function mimeFor(key: string): string {
+  if (key.endsWith(".svg")) return "image/svg+xml";
+  if (key.endsWith(".mp3")) return "audio/mpeg";
+  if (key.endsWith(".webp")) return "image/webp";
+  if (key.endsWith(".png")) return "image/png";
+  throw new Error(`unknown media type for key: ${key}`);
+}
+
+export function mediaRefFromLocalPath(path: string): MediaRef {
+  const key = mediaKeyFromLocalPath(path);
+  return { key, mime: mimeFor(key) };
+}
+
+interface NarrationUnitLike {
+  audio: string;
+  starts: number[];
+}
+interface MixedStoryLike {
+  topic: string;
+  titles: Record<string, string>;
+  concepts: string[];
+  pages: {
+    image: string;
+    lines: {
+      id: string;
+      speaker: string;
+      minDosage: number;
+      concepts: string[];
+      text: Record<string, string>;
+      short?: Record<string, string>;
+    }[];
+  }[];
+}
+
+/**
+ * Build the canonical document for one bundled story, folding in narration
+ * (src/lib/data/narration.ts) and mixed-mode content (src/lib/mixed) that
+ * today live in separate maps keyed by slug.
+ */
+export function toCanonicalStory(
+  story: Story,
+  extras: {
+    narration?: Partial<Record<string, NarrationUnitLike[]>>;
+    mixed?: MixedStoryLike;
+    mixedSegments?: Record<
+      string,
+      Partial<Record<string, NarrationUnitLike>>
+    >;
+    updatedAt: string;
+  },
+): CanonicalStory {
+  const narrationFor = (index: number) => {
+    if (!extras.narration) return undefined;
+    const entries = Object.entries(extras.narration).flatMap(([lang, units]) => {
+      const unit = units?.[index];
+      return unit
+        ? [
+            [
+              lang,
+              {
+                audio: mediaRefFromLocalPath(unit.audio),
+                wordStarts: unit.starts,
+              },
+            ] as const,
+          ]
+        : [];
+    });
+    return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+  };
+
+  const mixed = extras.mixed
+    ? {
+        topic: extras.mixed.topic,
+        titles: extras.mixed.titles,
+        concepts: extras.mixed.concepts,
+        lines: extras.mixed.pages.flatMap((page, pageIndex) =>
+          page.lines.map((line) => {
+            const segments = extras.mixedSegments?.[line.id];
+            const audio = segments
+              ? Object.fromEntries(
+                  Object.entries(segments).flatMap(([lang, unit]) =>
+                    unit
+                      ? [
+                          [
+                            lang,
+                            {
+                              audio: mediaRefFromLocalPath(unit.audio),
+                              wordStarts: unit.starts,
+                            },
+                          ] as const,
+                        ]
+                      : [],
+                  ),
+                )
+              : undefined;
+            return {
+              id: line.id,
+              pageIndex,
+              speaker: line.speaker,
+              minDosage: line.minDosage,
+              concepts: line.concepts,
+              text: line.text,
+              ...(line.short ? { short: line.short } : {}),
+              ...(audio && Object.keys(audio).length > 0 ? { audio } : {}),
+            };
+          }),
+        ),
+      }
+    : undefined;
+
+  return CanonicalStorySchema.parse({
+    schemaVersion: 1,
+    contentVersion: 1,
+    id: story.id,
+    slug: story.slug,
+    status: "approved",
+    publishedAt: story.publishedAt,
+    updatedAt: extras.updatedAt,
+    featured: story.featured,
+    level: story.level,
+    audience: story.audience,
+    ageGroup: story.ageGroup,
+    minutes: story.minutes,
+    topics: story.topics,
+    values: story.values,
+    tags: story.tags,
+    titles: story.titles,
+    summaries: story.summaries,
+    credits: story.credits,
+    cover: story.coverImage
+      ? mediaRefFromLocalPath(story.coverImage)
+      : undefined,
+    pages: story.pages.map((page, index) => ({
+      id: page.id,
+      image: mediaRefFromLocalPath(page.image),
+      text: page.text,
+      textNikud: page.textNikud,
+      glosses: page.glosses,
+      narration: narrationFor(index),
+    })),
+    sentences: story.sentences.map((sentence, index) => ({
+      id: sentence.id,
+      text: sentence.text,
+      glosses: sentence.glosses,
+      narration: narrationFor(index),
+    })),
+    questions: story.questions,
+    mixed,
+  });
+}
+
+/** Every media key referenced by a canonical document. */
+export function collectMediaKeys(story: CanonicalStory): string[] {
+  const keys = new Set<string>();
+  if (story.cover) keys.add(story.cover.key);
+  for (const page of story.pages) {
+    keys.add(page.image.key);
+    for (const unit of Object.values(page.narration ?? {})) {
+      if (unit) keys.add(unit.audio.key);
+    }
+  }
+  for (const sentence of story.sentences) {
+    for (const unit of Object.values(sentence.narration ?? {})) {
+      if (unit) keys.add(unit.audio.key);
+    }
+  }
+  for (const line of story.mixed?.lines ?? []) {
+    for (const unit of Object.values(line.audio ?? {})) {
+      if (unit) keys.add(unit.audio.key);
+    }
+  }
+  return [...keys].sort();
+}

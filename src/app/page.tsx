@@ -1,7 +1,7 @@
 import { HomeClient } from "@/components/HomeClient";
 import type { HomePrefs } from "@/components/useHomePrefs";
 import { parseLang } from "@/lib/lang-params";
-import { getRepo } from "@/lib/repo";
+import { getContentProvider } from "@/lib/content";
 import {
   AGE_GROUPS,
   LEVELS,
@@ -46,11 +46,15 @@ export default async function HomePage({
     value: one(params, "value"),
   };
 
-  const repo = getRepo();
+  const provider = getContentProvider();
+  const [stories, featured] = await Promise.all([
+    provider.listStories(),
+    provider.featured(),
+  ]);
   return (
     <HomeClient
-      stories={repo.list()}
-      featured={repo.featured()}
+      stories={stories}
+      featured={featured ?? undefined}
       initialPrefs={initialPrefs}
     />
   );

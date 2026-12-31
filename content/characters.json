@@ -1,0 +1,130 @@
+{
+  "cloud": {
+    "names": {
+      "he": "הענן הרך",
+      "en": "the soft cloud",
+      "es": "la nube suave",
+      "fr": "le nuage doux",
+      "ar": "الغيمة الناعمة"
+    },
+    "vocative": {
+      "he": "ענן רך",
+      "en": "soft cloud",
+      "es": "nube suave",
+      "fr": "nuage doux",
+      "ar": "أيتها الغيمة الناعمة"
+    }
+  },
+  "david": {
+    "names": {
+      "he": "דוד",
+      "en": "David",
+      "es": "David",
+      "fr": "David",
+      "ar": "داود"
+    },
+    "vocative": {
+      "he": "דוד",
+      "en": "David",
+      "es": "David",
+      "fr": "David",
+      "ar": "داود"
+    }
+  },
+  "moon": {
+    "names": {
+      "he": "הירח העגול",
+      "en": "the round moon",
+      "es": "la luna redonda",
+      "fr": "la lune ronde",
+      "ar": "القمر المستدير"
+    },
+    "vocative": {
+      "he": "ירח עגול",
+      "en": "round moon",
+      "es": "luna redonda",
+      "fr": "lune ronde",
+      "ar": "أيها القمر المستدير"
+    }
+  },
+  "omar": {
+    "names": {
+      "he": "בן דוד עומר",
+      "en": "Cousin Omar",
+      "es": "primo Omar",
+      "fr": "cousin Omar",
+      "ar": "ابن العم عمر"
+    },
+    "vocative": {
+      "he": "בן דוד עומר",
+      "en": "Cousin Omar",
+      "es": "primo Omar",
+      "fr": "cousin Omar",
+      "ar": "يا ابن العم عمر"
+    }
+  },
+  "owl": {
+    "names": {
+      "he": "הינשוף הער",
+      "en": "the awake owl",
+      "es": "el búho despierto",
+      "fr": "le hibou éveillé",
+      "ar": "البومة المستيقظة"
+    },
+    "vocative": {
+      "he": "ינשוף ער",
+      "en": "awake owl",
+      "es": "búho despierto",
+      "fr": "hibou éveillé",
+      "ar": "أيتها البومة المستيقظة"
+    }
+  },
+  "salma": {
+    "names": {
+      "he": "דודה סלמה",
+      "en": "Aunt Salma",
+      "es": "tía Salma",
+      "fr": "tante Salma",
+      "ar": "العمة سلمى"
+    },
+    "vocative": {
+      "he": "דודה סלמה",
+      "en": "Aunt Salma",
+      "es": "tía Salma",
+      "fr": "tante Salma",
+      "ar": "يا عمة سلمى"
+    }
+  },
+  "sam": {
+    "names": {
+      "he": "בן דוד סאם",
+      "en": "Cousin Sam",
+      "es": "primo Sam",
+      "fr": "cousin Sam",
+      "ar": "ابن العم سام"
+    },
+    "vocative": {
+      "he": "בן דוד סאם",
+      "en": "Cousin Sam",
+      "es": "primo Sam",
+      "fr": "cousin Sam",
+      "ar": "يا ابن العم سام"
+    }
+  },
+  "star": {
+    "names": {
+      "he": "הכוכב הקטן",
+      "en": "Little Star",
+      "es": "La Estrellita",
+      "fr": "La Petite Étoile",
+      "ar": "النجمة الصغيرة"
+    },
+    "vocative": {
+      "he": "כוכב קטן",
+      "en": "little star",
+      "es": "estrellita",
+      "fr": "petite étoile",
+      "ar": "أيتها النجمة الصغيرة"
+    }
+  }
+}
