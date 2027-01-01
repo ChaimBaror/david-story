@@ -1,23 +1,53 @@
 import type { PartnerBook } from "./partner-ranking";
+import type { Lang } from "./types";
+
+export interface PartnerDisplayTitle {
+  primary: string;
+  primaryLang: string;
+  secondary?: string;
+  secondaryLang?: string;
+}
+
+function titleIn(
+  book: Pick<PartnerBook, "title" | "titleTranslations" | "originalTitle">,
+  lang: string,
+): string | undefined {
+  if (lang === "he") return book.title;
+  return (
+    book.titleTranslations?.[lang] ??
+    (lang === "en" ? book.originalTitle : undefined)
+  );
+}
 
 /**
- * Display title for a partner book in the interface language.
- * Partner titles are Hebrew at the source; when the API provides a
- * translated title (or an English original title for imported books)
- * and the interface is not Hebrew, that becomes the primary title and
- * the Hebrew original stays as a secondary line.
+ * Display title for a partner book under Chaim's rule: only the
+ * interface language plus the language being learned, no extra
+ * languages. English interface learning French shows English (and
+ * French when the API has it) — never the Hebrew original as a
+ * secondary line. The Hebrew original appears only when neither
+ * display language has a title, because a card must show some title.
  */
 export function partnerDisplayTitle(
   book: Pick<PartnerBook, "title" | "titleTranslations" | "originalTitle">,
-  uiLang: string,
-): { primary: string; secondary?: string; primaryLang: string } {
-  if (uiLang !== "he") {
-    const translated =
-      book.titleTranslations?.[uiLang] ??
-      (uiLang === "en" ? book.originalTitle : undefined);
-    if (translated && translated !== book.title) {
-      return { primary: translated, secondary: book.title, primaryLang: uiLang };
-    }
+  uiLang: Lang,
+  target: Lang = uiLang,
+): PartnerDisplayTitle {
+  const langs = uiLang === target ? [uiLang] : [uiLang, target];
+  const available = langs
+    .map((lang) => ({ lang, title: titleIn(book, lang) }))
+    .filter(
+      (entry): entry is { lang: Lang; title: string } =>
+        entry.title !== undefined,
+    );
+  if (available.length === 0) {
+    return { primary: book.title, primaryLang: "he" };
   }
-  return { primary: book.title, primaryLang: "he" };
+  const [primary, secondary] = available;
+  return {
+    primary: primary.title,
+    primaryLang: primary.lang,
+    ...(secondary && secondary.title !== primary.title
+      ? { secondary: secondary.title, secondaryLang: secondary.lang }
+      : {}),
+  };
 }

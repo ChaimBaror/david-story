@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useReadStatus } from "@/components/useReadStatus";
-import { fill, term } from "@/lib/i18n/dict";
+import { fill } from "@/lib/i18n/dict";
+import { termLabel } from "@/lib/display-languages";
 import { PublishDateChip } from "@/components/PublishDateChip";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
@@ -20,7 +21,7 @@ interface StoryCardProps {
 
 export function StoryCard({ story, native, target, learnedReason }: StoryCardProps) {
   const isRead = useReadStatus(story.slug);
-  const { t } = useUiLang();
+  const { t, uiLang } = useUiLang();
   return (
     <Link
       href={`/story/${story.slug}?${langQuery(native, target)}`}
@@ -51,13 +52,13 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
           </span>
         )}
       </div>
-      {native !== target && (
+      {uiLang !== target && story.titles[uiLang] && (
         <p
-          dir={isRtl(native) ? "rtl" : "ltr"}
-          lang={SPEECH_LANG[native]}
+          dir={isRtl(uiLang) ? "rtl" : "ltr"}
+          lang={SPEECH_LANG[uiLang]}
           className="mt-1 text-sm break-words text-stone-500"
         >
-          {story.titles[native]}
+          {story.titles[uiLang]}
         </p>
       )}
       <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-medium">
@@ -84,14 +85,14 @@ export function StoryCard({ story, native, target, learnedReason }: StoryCardPro
             key={topic}
             className="max-w-full rounded-full bg-sky-50 px-2 py-0.5 text-sky-800 [overflow-wrap:anywhere]"
           >
-            {term(t, topic)}
+            {termLabel(topic, uiLang, target)}
           </span>
         ))}
       </div>
       {story.values.length > 0 && (
         <p className="mt-auto pt-2 text-sm break-words text-stone-500">
           {fill(t.talkAfter, {
-            values: story.values.map((v) => term(t, v)).join(" · "),
+            values: story.values.map((v) => termLabel(v, uiLang, target)).join(" · "),
           })}
         </p>
       )}

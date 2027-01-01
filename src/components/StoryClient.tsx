@@ -5,7 +5,8 @@ import { ModerationGuard } from "@/components/ModerationGuard";
 import { Reader } from "@/components/reader/Reader";
 import { useStoryLang } from "@/components/useStoryLang";
 import { useHomePrefs } from "@/components/useHomePrefs";
-import { fill, term } from "@/lib/i18n/dict";
+import { fill } from "@/lib/i18n/dict";
+import { termLabel } from "@/lib/display-languages";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { langQuery } from "@/lib/lang-params";
 import { ownKey } from "@/lib/moderation";
@@ -53,13 +54,13 @@ export function StoryClient({ story, native: urlNative, target: urlTarget }: Sto
         >
           {story.titles[storyLang]}
         </h1>
-        {native !== storyLang && (
+        {uiLang !== storyLang && story.titles[uiLang] && (
           <p
-            dir={isRtl(native) ? "rtl" : "ltr"}
-            lang={SPEECH_LANG[native]}
+            dir={isRtl(uiLang) ? "rtl" : "ltr"}
+            lang={SPEECH_LANG[uiLang]}
             className="text-lg text-stone-500"
           >
-            {story.titles[native]}
+            {story.titles[uiLang]}
           </p>
         )}
         <p className="text-sm text-stone-500">
@@ -70,7 +71,7 @@ export function StoryClient({ story, native: urlNative, target: urlTarget }: Sto
             minutes: story.minutes,
           })}
           {story.values.length > 0 &&
-            ` · 💬 ${story.values.map((v) => term(t, v)).join(" · ")}`}
+            ` · 💬 ${story.values.map((v) => termLabel(v, uiLang, target)).join(" · ")}`}
         </p>
         <p className="text-sm text-stone-500">{t.switchHint}</p>
       </header>

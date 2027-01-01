@@ -16,7 +16,8 @@ import {
   useLearnedPrefs,
 } from "@/components/useLearnedPrefs";
 import { useUiLang } from "@/lib/i18n/UiLang";
-import { term } from "@/lib/i18n/dict";
+import { topicLabel } from "@/lib/display-languages";
+import { useHomePrefs } from "@/components/useHomePrefs";
 import { topLearnedTopics } from "@/lib/preference-learning";
 import { parseAutoAdvance } from "@/lib/playback";
 import { parseBookView } from "@/lib/book-view";
@@ -143,7 +144,8 @@ export function SettingsSection({ children }: { children: ReactNode }) {
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [sheetEl, setSheetEl] = useState<HTMLElement | null>(null);
-  const { t } = useUiLang();
+  const { t, uiLang } = useUiLang();
+  const [homePrefs] = useHomePrefs();
   const [autoAdvance, setAutoAdvance] = useAutoAdvance();
   const [bookView, setBookView] = useBookView();
   const [learned, setLearned] = useLearnedPrefs();
@@ -247,7 +249,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                         key={topic}
                         className="rounded-full bg-rose-50 px-2.5 py-0.5 font-medium text-rose-800 ring-1 ring-rose-100"
                       >
-                        {t.partnerCats[topic] ?? term(t, topic)}
+                        {topicLabel(topic, uiLang, homePrefs.target)}
                       </span>
                     ))}
                   </div>

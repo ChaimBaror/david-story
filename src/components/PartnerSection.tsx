@@ -14,6 +14,11 @@ import {
 } from "@/components/usePartnerPrefs";
 import { fill } from "@/lib/i18n/dict";
 import { partnerDisplayTitle } from "@/lib/partner-title";
+import {
+  isVisibleInDisplayLanguages,
+  partnerAvailableLanguages,
+  partnerCategoryLabel,
+} from "@/lib/display-languages";
 import { PublishDateChip } from "@/components/PublishDateChip";
 import { publishDateInfo } from "@/lib/relative-date";
 import { isVisible, partnerKey } from "@/lib/moderation";
@@ -85,8 +90,16 @@ export function PartnerSection() {
   const moderation = useModeration();
   const books = useMemo(
     () =>
-      allBooks.filter((book) => isVisible(moderation, partnerKey(book.slug))),
-    [allBooks, moderation],
+      allBooks.filter(
+        (book) =>
+          isVisible(moderation, partnerKey(book.slug)) &&
+          isVisibleInDisplayLanguages(
+            partnerAvailableLanguages(book),
+            uiLang,
+            homePrefs.target,
+          ),
+      ),
+    [allBooks, moderation, uiLang, homePrefs.target],
   );
 
   const [now] = useState(() => Date.now());
@@ -130,14 +143,14 @@ export function PartnerSection() {
       case "minutes":
         return fill(t.minutes, { minutes: reason.minutes });
       case "topic":
-        return t.partnerCats[reason.topic] ?? reason.topic;
+        return partnerCategoryLabel(reason.topic, uiLang, homePrefs.target);
       case "bedtime":
         return t.partnerBedtime;
       case "favorite":
         return `❤️ ${t.partnerFavorite}`;
       case "learned":
         return fill(t.reasonLearned, {
-          topic: t.partnerCats[reason.topic] ?? reason.topic,
+          topic: partnerCategoryLabel(reason.topic, uiLang, homePrefs.target),
         });
     }
   }
@@ -146,7 +159,7 @@ export function PartnerSection() {
     const isFavorite = feedback.favorites.includes(book.slug);
     const isRead = feedback.read.includes(book.slug);
     const hasDate = publishDateInfo(book.publishedAt, uiLang, now) !== undefined;
-    const displayTitle = partnerDisplayTitle(book, uiLang);
+    const displayTitle = partnerDisplayTitle(book, uiLang, homePrefs.target);
     return (
       <article
         key={book.slug}
@@ -204,7 +217,7 @@ export function PartnerSection() {
               {displayTitle.primary}
             </Link>
             {displayTitle.secondary && (
-              <span dir="rtl" lang="he-IL" className="block text-sm font-medium text-stone-500">
+              <span dir={displayTitle.secondaryLang === "he" || displayTitle.secondaryLang === "ar" ? "rtl" : "ltr"} lang={displayTitle.secondaryLang} className="block text-sm font-medium text-stone-500">
                 {displayTitle.secondary}
               </span>
             )}

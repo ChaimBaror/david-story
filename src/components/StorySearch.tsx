@@ -13,6 +13,11 @@ import {
 import { trackActivity } from "@/components/useLearnedPrefs";
 import { STORIES } from "@/lib/data/stories";
 import { partnerDisplayTitle } from "@/lib/partner-title";
+import {
+  isVisibleInDisplayLanguages,
+  partnerAvailableLanguages,
+  partnerCategoryLabel,
+} from "@/lib/display-languages";
 import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { isVisible, ownKey, partnerKey } from "@/lib/moderation";
@@ -52,11 +57,17 @@ export function StorySearch() {
   );
 
   const books = useMemo(() => {
-    const visible = allBooks.filter((book) =>
-      isVisible(moderation, partnerKey(book.slug)),
+    const visible = allBooks.filter(
+      (book) =>
+        isVisible(moderation, partnerKey(book.slug)) &&
+        isVisibleInDisplayLanguages(
+          partnerAvailableLanguages(book),
+          uiLang,
+          homePrefs.target,
+        ),
     );
     return filterPartnerForSearch(visible, homePrefs, partnerProfile, feedback);
-  }, [allBooks, moderation, homePrefs, partnerProfile, feedback]);
+  }, [allBooks, moderation, homePrefs, partnerProfile, feedback, uiLang]);
 
   const partnerResults = useMemo(
     () => searchPartnerBooks(books, query, 6),
@@ -68,12 +79,17 @@ export function StorySearch() {
     return STORIES.filter(
       (story) =>
         isVisible(moderation, ownKey(story.slug)) &&
+        isVisibleInDisplayLanguages(
+          story.availableLanguages ?? Object.keys(story.titles),
+          uiLang,
+          homePrefs.target,
+        ) &&
         matchesStoryFilter(story, homePrefs) &&
         Object.values(story.titles).some((title) =>
           normalizeSearch(title).includes(q),
         ),
     ).slice(0, 4);
-  }, [query, moderation, homePrefs]);
+  }, [query, moderation, homePrefs, uiLang]);
   const searching = normalizeSearch(query).length >= 2;
 
   useEffect(() => {
@@ -218,7 +234,12 @@ export function StorySearch() {
                       className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
                     >
                       <span aria-hidden="true">📚</span>
-                      <span className="min-w-0 truncate">{story.titles[uiLang]}</span>
+                      <span className="min-w-0 truncate">
+                        {story.titles[uiLang]}
+                        {homePrefs.target !== uiLang && story.titles[homePrefs.target] && (
+                          <span className="text-stone-500"> · {story.titles[homePrefs.target]}</span>
+                        )}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -240,7 +261,17 @@ export function StorySearch() {
                     >
                       <span aria-hidden="true">🤝</span>
                       <span className="min-w-0 truncate">
-                        {partnerDisplayTitle(book, uiLang).primary}
+                        {(() => {
+                          const display = partnerDisplayTitle(book, uiLang, homePrefs.target);
+                          return (
+                            <>
+                              {display.primary}
+                              {display.secondary && (
+                                <span className="text-stone-500"> · {display.secondary}</span>
+                              )}
+                            </>
+                          );
+                        })()}
                       </span>
                     </Link>
                   </li>
@@ -276,7 +307,7 @@ export function StorySearch() {
               onClick={() => selectCategory(cat)}
               className={chipClass(active)}
             >
-              {t.partnerCats[cat] ?? cat}
+              {partnerCategoryLabel(cat, uiLang, homePrefs.target)}
             </button>
           );
         })}
