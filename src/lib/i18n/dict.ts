@@ -377,7 +377,7 @@ const he: Dict = {
     "home-education": "🏠 חינוך ביתי", parasha: "📜 פרשת השבוע", transitions: "🌱 מעברים",
     overcoming: "💪 התגברות", sharing: "🤲 שיתוף", gratitude: "🙏 הכרת תודה",
     perseverance: "🐜 התמדה", imagination: "💭 דמיון", honesty: "🪞 כנות",
-    empathy: "🫂 אמפתיה", responsibility: "🎒 אחריות", curiosity: "🔍 סקרנות",
+    empathy: "🫂 אמפתיה", responsibility: "🎒 אחריות", curiosity: "🔍 סקרנות", feelings: "💭 רגשות", "self-confidence": "🌟 ביטחון עצמי", independence: "🦋 עצמאות",
   },
   terms: {
     שינה: "שינה",
@@ -606,7 +606,7 @@ const en: Dict = {
     "home-education": "🏠 Home & routine", parasha: "📜 Weekly portion", transitions: "🌱 Transitions",
     overcoming: "💪 Overcoming", sharing: "🤲 Sharing", gratitude: "🙏 Gratitude",
     perseverance: "🐜 Perseverance", imagination: "💭 Imagination", honesty: "🪞 Honesty",
-    empathy: "🫂 Empathy", responsibility: "🎒 Responsibility", curiosity: "🔍 Curiosity",
+    empathy: "🫂 Empathy", responsibility: "🎒 Responsibility", curiosity: "🔍 Curiosity", feelings: "💭 Feelings", "self-confidence": "🌟 Self-confidence", independence: "🦋 Independence",
   },
   terms: {
     שינה: "Sleep",
@@ -835,7 +835,7 @@ const es: Dict = {
     "home-education": "🏠 Hogar y rutina", parasha: "📜 Porción semanal", transitions: "🌱 Transiciones",
     overcoming: "💪 Superación", sharing: "🤲 Compartir", gratitude: "🙏 Gratitud",
     perseverance: "🐜 Perseverancia", imagination: "💭 Imaginación", honesty: "🪞 Honestidad",
-    empathy: "🫂 Empatía", responsibility: "🎒 Responsabilidad", curiosity: "🔍 Curiosidad",
+    empathy: "🫂 Empatía", responsibility: "🎒 Responsabilidad", curiosity: "🔍 Curiosidad", feelings: "💭 Sentimientos", "self-confidence": "🌟 Confianza", independence: "🦋 Independencia",
   },
   terms: {
     שינה: "Sueño",
@@ -1065,7 +1065,7 @@ const fr: Dict = {
     "home-education": "🏠 Maison et routine", parasha: "📜 Paracha", transitions: "🌱 Transitions",
     overcoming: "💪 Dépassement", sharing: "🤲 Partage", gratitude: "🙏 Gratitude",
     perseverance: "🐜 Persévérance", imagination: "💭 Imagination", honesty: "🪞 Honnêteté",
-    empathy: "🫂 Empathie", responsibility: "🎒 Responsabilité", curiosity: "🔍 Curiosité",
+    empathy: "🫂 Empathie", responsibility: "🎒 Responsabilité", curiosity: "🔍 Curiosité", feelings: "💭 Émotions", "self-confidence": "🌟 Confiance en soi", independence: "🦋 Autonomie",
   },
   terms: {
     שינה: "Sommeil",

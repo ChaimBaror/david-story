@@ -12,6 +12,7 @@ import {
 } from "@/components/usePartnerPrefs";
 import { trackActivity } from "@/components/useLearnedPrefs";
 import { STORIES } from "@/lib/data/stories";
+import { partnerDisplayTitle } from "@/lib/partner-title";
 import { fill } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { isVisible, ownKey, partnerKey } from "@/lib/moderation";
@@ -238,8 +239,8 @@ export function StorySearch() {
                       className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
                     >
                       <span aria-hidden="true">🤝</span>
-                      <span dir="rtl" lang="he-IL" className="min-w-0 truncate">
-                        {book.title}
+                      <span className="min-w-0 truncate">
+                        {partnerDisplayTitle(book, uiLang).primary}
                       </span>
                     </Link>
                   </li>
