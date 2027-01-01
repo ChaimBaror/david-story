@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { MobileNav, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { SettingsProvider } from "@/components/Settings";
+import { PwaRegister } from "@/components/Pwa";
 import { DICT } from "@/lib/i18n/dict";
 import { UiLangProvider } from "@/lib/i18n/UiLang";
 import "./globals.css";
@@ -42,6 +43,18 @@ export const metadata: Metadata = {
       },
     ],
   },
+  appleWebApp: {
+    capable: true,
+    title: "David Stories",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/192", sizes: "192x192", type: "image/png" },
+      { url: "/icons/512", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/180", sizes: "180x180", type: "image/png" }],
+  },
   twitter: {
     card: "summary_large_image",
     title: `${DICT.en.siteName} — ${DICT.en.tagline}`,
@@ -64,6 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-dvh bg-amber-50 text-stone-800 antialiased">
         <UiLangProvider>
           <SettingsProvider>
+            <PwaRegister />
             <SiteHeader />
             {/* Bottom padding keeps content clear of the mobile navbar. */}
             <main className="mx-auto max-w-5xl px-4 pt-8 pb-24 md:pb-8">
