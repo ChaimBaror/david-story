@@ -23,6 +23,7 @@ import {
   partnerAgeFor,
 } from "@/lib/search-filters";
 import { AGE_GROUPS, type AgeGroup } from "@/lib/types";
+import { langQuery } from "@/lib/lang-params";
 
 /**
  * Search at the top of the home page, Google/YouTube style: a search
@@ -212,7 +213,7 @@ export function StorySearch() {
                 {ownResults.map((story) => (
                   <li key={story.slug}>
                     <Link
-                      href={`/story/${story.slug}`}
+                      href={`/story/${story.slug}?${langQuery(homePrefs.native, homePrefs.target)}`}
                       className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-amber-50"
                     >
                       <span aria-hidden="true">📚</span>

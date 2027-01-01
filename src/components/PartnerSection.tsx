@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { trackActivity, useLearnedPrefs } from "@/components/useLearnedPrefs";
 import { useModeration } from "@/components/useModeration";
 import { usePartnerBooks } from "@/components/usePartnerBooks";
+import { useHomePrefs } from "@/components/useHomePrefs";
 import {
   usePartnerFeedback,
   usePartnerProfile,
@@ -76,6 +77,7 @@ function PartnerCover({ book }: { book: PartnerBook }) {
 export function PartnerSection() {
   const { t, uiLang } = useUiLang();
   const [profile] = usePartnerProfile();
+  const [homePrefs] = useHomePrefs();
   const [feedback, setFeedback] = usePartnerFeedback();
   const [learned] = useLearnedPrefs();
   const allBooks = usePartnerBooks();
@@ -89,14 +91,22 @@ export function PartnerSection() {
   const [now] = useState(() => Date.now());
   // Scroll pagination: each page appends 6 more cards per rail.
   // Keyed by profile so changing filters restarts from page 1.
-  const profileKey = JSON.stringify(profile);
+  const profileKey = JSON.stringify({
+    profile,
+    ageGroup: homePrefs.ageGroup,
+    maxMinutes: homePrefs.maxMinutes,
+  });
   const [pageState, setPageState] = useState({ key: profileKey, pages: 1 });
   const pages = pageState.key === profileKey ? pageState.pages : 1;
   const loadMore = () =>
     setPageState({ key: profileKey, pages: pages + 1 });
   const rails = useMemo(
-    () => rankPartnerBooksPaged(books, profile, feedback, now, pages, learned),
-    [books, profile, feedback, now, pages, learned],
+    () =>
+      rankPartnerBooksPaged(books, profile, feedback, now, pages, learned, 6, {
+        ageGroup: homePrefs.ageGroup,
+        maxMinutes: homePrefs.maxMinutes,
+      }),
+    [books, profile, feedback, now, pages, learned, homePrefs],
   );
 
   function track(book: PartnerBook, kind: "open" | "favorite" | "notInterested") {

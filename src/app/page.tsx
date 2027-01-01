@@ -1,6 +1,7 @@
 import { HomeClient } from "@/components/HomeClient";
 import type { HomePrefs } from "@/components/useHomePrefs";
 import { parseLang } from "@/lib/lang-params";
+import { normalizeLanguagePair } from "@/lib/language-prefs";
 import { getContentProvider } from "@/lib/content";
 import {
   AGE_GROUPS,
@@ -30,8 +31,10 @@ export default async function HomePage({
   const ageGroup = one(params, "ageGroup");
   const maxMinutes = one(params, "maxMinutes");
   const initialPrefs: HomePrefs = {
-    native: parseLang(params.native, "en"),
-    target: parseLang(params.target, "he"),
+    ...normalizeLanguagePair(
+      parseLang(params.native, "en"),
+      parseLang(params.target, "he"),
+    ),
     level: (LEVELS as readonly string[]).includes(level ?? "")
       ? (level as Level)
       : undefined,

@@ -6,7 +6,6 @@
  */
 
 import {
-  ageFit,
   filterPartnerBooks,
   type AgePref,
   type Feedback,
@@ -72,16 +71,8 @@ export function filterPartnerForSearch(
   partner: PreferenceProfile,
   feedback: Feedback,
 ): PartnerBook[] {
-  const age = partnerAgeFor(home.ageGroup);
-  return filterPartnerBooks(books, partner, feedback).filter((book) => {
-    if (age && ageFit(book, age).hard) return false;
-    if (
-      home.maxMinutes &&
-      book.minutes !== undefined &&
-      book.minutes > home.maxMinutes
-    ) {
-      return false;
-    }
-    return true;
+  return filterPartnerBooks(books, partner, feedback, {
+    ageGroup: home.ageGroup,
+    maxMinutes: home.maxMinutes,
   });
 }

@@ -85,3 +85,37 @@ describe("filterPartnerForSearch", () => {
     expect(result.map((b) => b.slug)).toEqual(["kids"]);
   });
 });
+
+describe("explicit partner filters (my1story)", () => {
+  const books = [
+    book({ slug: "toddler", ages: ["0-2"], minutes: 2, categories: ["animals"], themes: ["kindness"], hasAudio: true }),
+    book({ slug: "kids", ages: ["6-8"], minutes: 12, categories: ["judaism"], themes: ["family"] }),
+    book({ slug: "any", ages: [], minutes: undefined }),
+  ];
+
+  it("age 6-10 overlaps 6-8 but not 0-2; 18+ matches none known", () => {
+    expect(
+      filterPartnerForSearch(books, { ageGroup: "6-10" }, DEFAULT_PROFILE, EMPTY_FEEDBACK)
+        .map((b) => b.slug),
+    ).toEqual(["kids", "any"]);
+    expect(
+      filterPartnerForSearch(books, { ageGroup: "18+" }, DEFAULT_PROFILE, EMPTY_FEEDBACK)
+        .map((b) => b.slug),
+    ).toEqual(["any"]);
+  });
+
+  it("explicit minutes and themes are hard filters", () => {
+    expect(
+      filterPartnerForSearch(books, { maxMinutes: 5 }, DEFAULT_PROFILE, EMPTY_FEEDBACK)
+        .map((b) => b.slug),
+    ).toEqual(["toddler", "any"]);
+    expect(
+      filterPartnerForSearch(
+        books,
+        {},
+        { ...DEFAULT_PROFILE, themes: ["kindness"] },
+        EMPTY_FEEDBACK,
+      ).map((b) => b.slug),
+    ).toEqual(["toddler"]);
+  });
+});

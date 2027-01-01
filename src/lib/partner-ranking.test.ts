@@ -198,9 +198,9 @@ describe("expanded filters", () => {
     expect(filterPartnerBooks(books, { ...profile, hideRead: true }, fb).map((b) => b.slug)).toEqual(["b", "c"]);
   });
 
-  it("themes are a soft boost, not exclusion", () => {
+  it("selected themes filter partner books like categories", () => {
     const rails = rankPartnerBooks(books, { ...profile, themes: ["kindness"] }, EMPTY_FEEDBACK, NOW);
-    expect(rails.allNewest).toHaveLength(3);
+    expect(rails.allNewest).toHaveLength(1);
     expect(rails.recommended.concat(rails.newestForYou).map((r) => r.book.slug)).toContain("a");
   });
 

@@ -1,20 +1,17 @@
-import { LANGS, type Lang } from "@/lib/types";
+import { LANGS, type Lang } from "./types";
 
 /**
- * Which language a story opens in.
- *
- * An explicit in-reader switch is persisted and wins over the URL's
- * ?target= on later visits — otherwise links without language params
- * (search, continue-reading, admin) fell back to the server default
- * (English) and the reader felt "stuck on English" no matter how
- * often the language was switched. With nothing stored yet, the
- * URL/home learning language seeds the first open.
+ * Which language a story opens in: the learning target. The card title
+ * is in the target language with the native title under it, so opening
+ * in the native language contradicted the card ("Learning Hebrew" over
+ * an English story). A one-off in-reader switch is a session override
+ * only — it never rewrites the stored "I'm learning" choice.
  */
 export function resolveStoryLang(
-  stored: string | null,
-  fallback: Lang,
+  override: string | null,
+  target: Lang,
 ): Lang {
-  return stored !== null && (LANGS as readonly string[]).includes(stored)
-    ? (stored as Lang)
-    : fallback;
+  return override !== null && (LANGS as readonly string[]).includes(override)
+    ? (override as Lang)
+    : target;
 }

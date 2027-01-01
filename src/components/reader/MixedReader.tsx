@@ -75,10 +75,14 @@ function readPrefs(defaults: MixedPrefs): MixedPrefs {
     // Reader-name personalization was removed; drop legacy fields.
     delete stored.name;
     delete stored.forms;
-    const parsed = { ...defaults, ...stored };
-    if (!PAIR_LANGS.includes(parsed.base)) parsed.base = defaults.base;
-    if (!PAIR_LANGS.includes(parsed.target)) parsed.target = defaults.target;
-    if (parsed.base === parsed.target) parsed.target = defaults.target;
+    // Base/target are NOT restored from storage: they come from the
+    // native/learning settings (props), so mixed mode and settings
+    // can never disagree. Only dosage/translit persist here.
+    const parsed = {
+      ...defaults,
+      dosage: stored.dosage ?? defaults.dosage,
+      translit: stored.translit ?? defaults.translit,
+    };
     prefsCache.set(raw, parsed);
     return parsed;
   } catch {
@@ -99,6 +103,7 @@ function subscribePrefs(onChange: () => void): () => void {
 function useMixedPrefs(
   initialBase: StoryLang,
   initialTarget: StoryLang,
+  onPairChange?: (base: StoryLang, target: StoryLang) => void,
 ): [MixedPrefs, (patch: Partial<MixedPrefs>) => void] {
   const defaults = useMemo<MixedPrefs>(
     () => ({
@@ -109,15 +114,42 @@ function useMixedPrefs(
     }),
     [initialBase, initialTarget],
   );
-  const prefs = useSyncExternalStore(
+  const stored = useSyncExternalStore(
     subscribePrefs,
     () => readPrefs(defaults),
     () => defaults,
   );
+  // Pair follows the settings props; a change inside mixed mode is a
+  // local override reported back so settings update too. When the
+  // props change (settings edited), the override clears.
+  const pairKey = `${initialBase}>${initialTarget}`;
+  const [override, setOverride] = useState<{
+    key: string;
+    base: StoryLang;
+    target: StoryLang;
+  } | null>(null);
+  const pair =
+    override?.key === pairKey
+      ? override
+      : { base: initialBase, target: initialTarget };
+  const prefs: MixedPrefs = { ...stored, base: pair.base, target: pair.target };
   function update(patch: Partial<MixedPrefs>) {
-    const next = { ...readPrefs(defaults), ...patch };
-    window.localStorage.setItem(PREFS_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(PREFS_EVENT));
+    if (patch.base !== undefined || patch.target !== undefined) {
+      const nextPair = {
+        base: patch.base ?? pair.base,
+        target: patch.target ?? pair.target,
+      };
+      setOverride({ key: pairKey, ...nextPair });
+      onPairChange?.(nextPair.base, nextPair.target);
+    }
+    if (patch.dosage !== undefined || patch.translit !== undefined) {
+      const next = {
+        dosage: patch.dosage ?? stored.dosage,
+        translit: patch.translit ?? stored.translit,
+      };
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event(PREFS_EVENT));
+    }
   }
   return [prefs, update];
 }
@@ -146,6 +178,7 @@ interface MixedReaderProps {
   story: Story;
   initialBase: StoryLang;
   initialTarget: StoryLang;
+  onPairChange?: (base: StoryLang, target: StoryLang) => void;
   onExit: () => void;
 }
 
@@ -153,6 +186,7 @@ export function MixedReader({
   story,
   initialBase,
   initialTarget,
+  onPairChange,
   onExit,
 }: MixedReaderProps) {
   // Provider-supplied mixed content (content repo) merged over the
@@ -174,7 +208,7 @@ export function MixedReader({
     : CONCEPTS;
   const { uiLang, t } = useUiLang();
   const isRead = useReadStatus(story.slug);
-  const [prefs, updatePrefs] = useMixedPrefs(initialBase, initialTarget);
+  const [prefs, updatePrefs] = useMixedPrefs(initialBase, initialTarget, onPairChange);
   const { base, target, dosage } = prefs;
   const translit = prefs.translit ?? dosage <= 2;
   const [pageIndex, setPageIndex] = useState(-1);

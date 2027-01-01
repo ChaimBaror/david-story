@@ -5,35 +5,38 @@ import { resolveStoryLang } from "@/lib/story-lang";
 import type { Lang } from "@/lib/types";
 
 /**
- * The reader's story language, persisted across stories and visits.
- * Shared by the reader (chips), the story header (title/meta) and the
- * settings sheet (learning-language select) so all three always agree
- * — see resolveStoryLang for why the stored choice wins over ?target=.
+ * Story language for the current read. Seeded by the learning target
+ * (so title, "Learning X" and the story agree); switching inside the
+ * reader is a session-only override keyed to the native→target pair.
+ * It is NOT persisted and never writes back to "I'm learning" — when
+ * the pair changes in settings, the override clears and the story
+ * follows the new target.
  */
-const KEY = "sipurei-dod:story-lang";
 const EVENT = "sipurei-dod:story-lang";
+let override: { pair: string; lang: Lang } | null = null;
 
 function subscribe(onChange: () => void): () => void {
-  window.addEventListener("storage", onChange);
   window.addEventListener(EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(EVENT, onChange);
-  };
-}
-
-export function setStoryLang(lang: Lang): void {
-  window.localStorage.setItem(KEY, lang);
-  window.dispatchEvent(new Event(EVENT));
+  return () => window.removeEventListener(EVENT, onChange);
 }
 
 export function useStoryLang(
-  fallback: Lang,
+  native: Lang,
+  target: Lang,
 ): [Lang, (lang: Lang) => void] {
+  const pair = `${native}>${target}`;
   const lang = useSyncExternalStore(
     subscribe,
-    () => resolveStoryLang(window.localStorage.getItem(KEY), fallback),
-    () => fallback,
+    () =>
+      resolveStoryLang(
+        override?.pair === pair ? override.lang : null,
+        target,
+      ),
+    () => target,
   );
-  return [lang, setStoryLang];
+  const setLang = (next: Lang) => {
+    override = { pair, lang: next };
+    window.dispatchEvent(new Event(EVENT));
+  };
+  return [lang, setLang];
 }
