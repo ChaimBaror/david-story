@@ -79,10 +79,10 @@ function loadAudioUrl(url: string): Promise<string> {
 
 export function Reader({ story, native, target }: ReaderProps) {
   const [mixedMode, setMixedMode] = useState(false);
-  // Persisted story language: an explicit switch sticks across
-  // stories/visits. A new visitor starts in their known language
-  // (English by default); the learning language is the mixed-mode pair.
-  const [lang, setStoryLang] = useStoryLang(native);
+  // Story opens in the learning target (matching the card title and
+  // "Learning X"); an in-reader switch is a session override only and
+  // never rewrites the stored native/target choice.
+  const [lang, setStoryLang] = useStoryLang(native, target);
   const [homePrefs, setHomePrefs] = useHomePrefs();
   // -1 is the cover; 0..pages.length-1 are the illustrated pages.
   const [pageIndex, setPageIndex] = useState(-1);
@@ -181,10 +181,6 @@ export function Reader({ story, native, target }: ReaderProps) {
   function setLang(next: Lang) {
     stopAudio();
     setStoryLang(next);
-    // Keep the settings sheet's learning language in sync.
-    if (homePrefs.target !== next) {
-      setHomePrefs({ ...homePrefs, target: next });
-    }
   }
 
   const totalUnits = isPictureBook ? story.pages.length : story.sentences.length;
@@ -493,6 +489,21 @@ export function Reader({ story, native, target }: ReaderProps) {
         story={story}
         initialBase={initialBase}
         initialTarget={initialTarget}
+        onPairChange={(base, mixedTarget) => {
+          // Keep settings in sync for pairs the settings can represent
+          // (Arabic target stays mixed-only; settings have no Arabic).
+          const langs: Lang[] = ["he", "en", "es", "fr"];
+          if (
+            langs.includes(base as Lang) &&
+            langs.includes(mixedTarget as Lang)
+          ) {
+            setHomePrefs({
+              ...homePrefs,
+              native: base as Lang,
+              target: mixedTarget as Lang,
+            });
+          }
+        }}
         onExit={() => setMixedMode(false)}
       />
     );

@@ -7,8 +7,8 @@ import {
   resetPartnerPrefs,
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
-import { setStoryLang } from "@/components/useStoryLang";
 import { STORIES } from "@/lib/data/stories";
+import { adjustLanguagePair } from "@/lib/language-prefs";
 import { fill, term } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import type { AgePref, LanguagePref, SortPref } from "@/lib/partner-ranking";
@@ -80,7 +80,12 @@ export function FilterControls({ active }: { active: boolean }) {
             aria-label={t.nativeLanguage}
             value={homePrefs.native}
             onChange={(event) =>
-              setHomePrefs({ ...homePrefs, native: event.target.value as Lang })
+              setHomePrefs({
+                ...homePrefs,
+                ...adjustLanguagePair(homePrefs, {
+                  native: event.target.value as Lang,
+                }),
+              })
             }
           >
             {LANGS.map((lang) => (
@@ -93,13 +98,14 @@ export function FilterControls({ active }: { active: boolean }) {
           <BookSelect
             aria-label={t.learning}
             value={homePrefs.target}
-            onChange={(event) => {
-              const next = event.target.value as Lang;
-              setHomePrefs({ ...homePrefs, target: next });
-              // The reader's story language follows, so the
-              // sheet and the reader never disagree.
-              setStoryLang(next);
-            }}
+            onChange={(event) =>
+              setHomePrefs({
+                ...homePrefs,
+                ...adjustLanguagePair(homePrefs, {
+                  target: event.target.value as Lang,
+                }),
+              })
+            }
           >
             {LANGS.map((lang) => (
               <option key={lang} value={lang}>{LANG_LABELS[lang]}</option>

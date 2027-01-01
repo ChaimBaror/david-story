@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StoryClient } from "@/components/StoryClient";
 import { parseLang } from "@/lib/lang-params";
+import { normalizeLanguagePair } from "@/lib/language-prefs";
 import { getContentProvider } from "@/lib/content";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -55,8 +56,10 @@ export default async function StoryPage({
 }) {
   const { slug } = await params;
   const query = await searchParams;
-  const native = parseLang(query.native, "en");
-  const target = parseLang(query.target, "he");
+  const { native, target } = normalizeLanguagePair(
+    parseLang(query.native, "en"),
+    parseLang(query.target, "he"),
+  );
 
   const story = await getContentProvider().getStory(slug);
   if (!story) notFound();

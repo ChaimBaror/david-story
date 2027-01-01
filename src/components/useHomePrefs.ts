@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { normalizeLanguagePair } from "@/lib/language-prefs";
 import type { AgeGroup, Audience, Lang, Level } from "@/lib/types";
 
 /**
@@ -42,7 +43,13 @@ function getStored(): HomePrefs | null {
   if (!cache || cache.raw !== raw) {
     let value: HomePrefs | null = null;
     try {
-      if (raw) value = { ...DEFAULT_HOME_PREFS, ...JSON.parse(raw) };
+      if (raw) {
+        const parsed = { ...DEFAULT_HOME_PREFS, ...JSON.parse(raw) };
+        value = {
+          ...parsed,
+          ...normalizeLanguagePair(parsed.native, parsed.target),
+        };
+      }
     } catch {
       value = null;
     }
@@ -52,7 +59,11 @@ function getStored(): HomePrefs | null {
 }
 
 export function setHomePrefs(next: HomePrefs) {
-  window.localStorage.setItem(KEY, JSON.stringify(next));
+  const normalized = {
+    ...next,
+    ...normalizeLanguagePair(next.native, next.target),
+  };
+  window.localStorage.setItem(KEY, JSON.stringify(normalized));
   window.dispatchEvent(new Event(EVENT));
 }
 

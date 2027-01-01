@@ -6,7 +6,6 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { SettingsButton, useSettings } from "@/components/Settings";
 import { setHomePrefs } from "@/components/useHomePrefs";
 import { lastReadHref, useLastRead } from "@/components/useLastRead";
-import { setStoryLang } from "@/components/useStoryLang";
 import { DICT } from "@/lib/i18n/dict";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import {
@@ -60,7 +59,7 @@ export function SiteHeader() {
 /**
  * Gentle language offer for a new visitor whose browser prefers a
  * supported non-English language: "שלום! להמשיך בעברית?" Accepting
- * switches interface + story language and remembers it; dismissing
+ * switches interface + native language and remembers it; dismissing
  * hides it for good. Never a forced switch — the header selector is
  * always there either way.
  */
@@ -84,7 +83,6 @@ function LanguageBanner() {
   function accept() {
     if (!suggestion) return;
     setUiLang(suggestion);
-    setStoryLang(suggestion);
     setHomePrefs({
       native: suggestion,
       target: suggestion === "he" ? "en" : "he",

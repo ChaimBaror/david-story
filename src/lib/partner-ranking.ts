@@ -268,16 +268,49 @@ export interface PartnerRails {
   allNewest: RankedBook[];
 }
 
+/** Filters the user explicitly set (home age/time), applied hard. */
+export interface ExplicitPartnerFilter {
+  /** Own-library age group, e.g. "6-10", "11-17", "18+". */
+  ageGroup?: string;
+  maxMinutes?: number;
+}
+
+/** Explicit age: book age ranges must overlap; unknown ages pass. */
+export function matchesExplicitAge(
+  book: PartnerBook,
+  ageGroup: string | undefined,
+): boolean {
+  if (!ageGroup) return true;
+  const want = ageRange(ageGroup);
+  if (!want) return true;
+  const ranges = book.ages
+    .map(ageRange)
+    .filter((r): r is [number, number] => r !== null);
+  if (ranges.length === 0) return true;
+  return ranges.some(([lo, hi]) => lo <= want[1] && want[0] <= hi);
+}
+
 /**
- * Hard filters from the expanded settings. Age stays a ranking gate
- * (see ageFit); categories/audio/new/language/hide-read exclude outright.
+ * Hard filters from the expanded settings: categories, themes,
+ * audio/new/language/hide-read exclude outright, and so do an
+ * explicitly chosen age group and reading time. (The profile's
+ * cold-start age/time defaults stay soft ranking signals.)
  */
 export function filterPartnerBooks(
   books: PartnerBook[],
   profile: PreferenceProfile,
   feedback: Feedback,
+  explicit?: ExplicitPartnerFilter,
 ): PartnerBook[] {
   return books.filter((b) => {
+    if (!matchesExplicitAge(b, explicit?.ageGroup)) return false;
+    if (
+      explicit?.maxMinutes &&
+      b.minutes !== undefined &&
+      b.minutes > explicit.maxMinutes
+    ) {
+      return false;
+    }
     if (feedback.notInterested.includes(b.slug)) return false;
     if (profile.hideRead && feedback.read.includes(b.slug)) return false;
     if (profile.onlyAudio && !b.hasAudio) return false;
@@ -293,6 +326,14 @@ export function filterPartnerBooks(
     if (
       profile.categories?.length > 0 &&
       !profile.categories.some((c) => b.categories.includes(c))
+    ) {
+      return false;
+    }
+    if (
+      profile.themes?.length > 0 &&
+      !profile.themes.some(
+        (theme) => b.themes.includes(theme) || b.categories.includes(theme),
+      )
     ) {
       return false;
     }
@@ -315,7 +356,14 @@ export function searchPartnerBooks(
   if (q.length < 2) return [];
   return books
     .filter((b) =>
-      [b.title, b.author ?? "", ...(b.tags ?? [])].some((field) =>
+      [
+        b.title,
+        b.author ?? "",
+        ...(b.tags ?? []),
+        ...b.categories,
+        ...b.themes,
+        ...b.collections,
+      ].some((field) =>
         normalizeSearch(field).includes(q),
       ),
     )
@@ -385,8 +433,9 @@ export function rankPartnerBooksPaged(
   pages = 1,
   learned?: LearnedPrefs,
   pageSize = 6,
+  explicit?: ExplicitPartnerFilter,
 ): PagedPartnerRails {
-  const visible = filterPartnerBooks(books, profile, feedback);
+  const visible = filterPartnerBooks(books, profile, feedback, explicit);
   const scored = visible.map((b) => scoreBook(b, profile, feedback, now, learned));
   const inGate = scored.filter((r) => !ageFit(r.book, profile.age).hard);
 
