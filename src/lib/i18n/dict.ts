@@ -150,6 +150,10 @@ export interface Dict {
   learnedHint: string;
   learnedPause: string;
   learnedReset: string;
+  installApp: string;
+  installHint: string;
+  installIosHint: string;
+  installedApp: string;
   learnedTop: string;
   reasonLearned: string;
   adminTitle: string;
@@ -335,6 +339,10 @@ const he: Dict = {
   learnedHint: "האפליקציה לומדת מהסיפורים שאתם פותחים ומסיימים כדי להמליץ טוב יותר. הכול נשמר רק במכשיר הזה.",
   learnedPause: "השהה למידה מהקריאה",
   learnedReset: "אפס העדפות שנלמדו",
+  installApp: "התקן כאפליקציה",
+  installHint: "אייקון במסך הבית, מסך מלא, וקריאה גם עם רשת חלשה.",
+  installIosHint: "באייפון: לחץ שיתוף ⬆ ואז ״הוסף למסך הבית״.",
+  installedApp: "האפליקציה מותקנת ✓",
   learnedTop: "למדנו שאתם אוהבים:",
   reasonLearned: "💛 כי קראתם {topic}",
   adminTitle: "🔐 ניהול סיפורים",
@@ -562,6 +570,10 @@ const en: Dict = {
   learnedHint: "The app learns from the stories you open and finish to recommend better. Everything stays on this device only.",
   learnedPause: "Pause learning from reading",
   learnedReset: "Reset learned preferences",
+  installApp: "Install as an app",
+  installHint: "Home-screen icon, full screen, and reading even on a weak connection.",
+  installIosHint: "On iPhone: tap Share ⬆, then \"Add to Home Screen\".",
+  installedApp: "App installed ✓",
   learnedTop: "We learned you like:",
   reasonLearned: "💛 Because you read {topic}",
   adminTitle: "🔐 Story admin",
@@ -789,6 +801,10 @@ const es: Dict = {
   learnedHint: "La app aprende de los cuentos que abres y terminas para recomendar mejor. Todo se guarda solo en este dispositivo.",
   learnedPause: "Pausar el aprendizaje de la lectura",
   learnedReset: "Restablecer preferencias aprendidas",
+  installApp: "Instalar como app",
+  installHint: "Icono en la pantalla de inicio, pantalla completa y lectura incluso con mala conexión.",
+  installIosHint: "En iPhone: toca Compartir ⬆ y luego \"Añadir a pantalla de inicio\".",
+  installedApp: "App instalada ✓",
   learnedTop: "Aprendimos que te gusta:",
   reasonLearned: "💛 Porque leíste {topic}",
   adminTitle: "🔐 Administración de cuentos",
@@ -1017,6 +1033,10 @@ const fr: Dict = {
   learnedHint: "L'app apprend des histoires que vous ouvrez et terminez pour mieux recommander. Tout reste sur cet appareil uniquement.",
   learnedPause: "Mettre l'apprentissage en pause",
   learnedReset: "Réinitialiser les préférences apprises",
+  installApp: "Installer comme application",
+  installHint: "Icône sur l’écran d’accueil, plein écran et lecture même avec une faible connexion.",
+  installIosHint: "Sur iPhone : touchez Partager ⬆, puis « Sur l’écran d’accueil ».",
+  installedApp: "Application installée ✓",
   learnedTop: "Nous avons appris que vous aimez :",
   reasonLearned: "💛 Parce que vous avez lu {topic}",
   adminTitle: "🔐 Administration des histoires",

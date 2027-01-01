@@ -11,6 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { FilterControls } from "@/components/FilterControls";
+import { InstallApp } from "@/components/Pwa";
 import {
   resetLearnedPrefs,
   useLearnedPrefs,
@@ -231,6 +232,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
                   </label>
                   <p className="text-sm text-stone-500">{t.bookViewHint}</p>
                 </div>
+                <InstallApp />
               </section>
 
 
