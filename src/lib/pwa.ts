@@ -6,6 +6,16 @@ export function isIosDevice(userAgent: string, maxTouchPoints = 0): boolean {
   return /Macintosh/.test(userAgent) && maxTouchPoints > 1;
 }
 
+export type InstallBrowser = "ios" | "firefox" | "chrome" | "other";
+
+/** Which manual install instructions to show when no native prompt fired. */
+export function detectInstallBrowser(userAgent: string, maxTouchPoints = 0): InstallBrowser {
+  if (isIosDevice(userAgent, maxTouchPoints)) return "ios";
+  if (/Firefox|FxiOS/i.test(userAgent)) return "firefox";
+  if (/Chrome|Chromium|Edg|SamsungBrowser|OPR/i.test(userAgent)) return "chrome";
+  return "other";
+}
+
 export function isStandaloneDisplay(
   displayModeStandalone: boolean,
   navigatorStandalone: boolean | undefined,

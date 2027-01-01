@@ -153,6 +153,9 @@ export interface Dict {
   installApp: string;
   installHint: string;
   installIosHint: string;
+  installChromeHint: string;
+  installFirefoxHint: string;
+  installOtherHint: string;
   installedApp: string;
   learnedTop: string;
   reasonLearned: string;
@@ -342,6 +345,9 @@ const he: Dict = {
   installApp: "התקן כאפליקציה",
   installHint: "אייקון במסך הבית, מסך מלא, וקריאה גם עם רשת חלשה.",
   installIosHint: "באייפון: לחץ שיתוף ⬆ ואז ״הוסף למסך הבית״.",
+  installChromeHint: "בכרום: לחץ ⋮ בתפריט הדפדפן ואז ״התקן אפליקציה״ / ״הוסף למסך הבית״.",
+  installFirefoxHint: "בפיירפוקס: לחץ ⋮ בתפריט הדפדפן ואז ״הוסף למסך הבית״ / ״התקן״.",
+  installOtherHint: "בדפדפן שלך: פתח את תפריט הדפדפן ובחר ״הוסף למסך הבית״ / ״התקן אפליקציה״.",
   installedApp: "האפליקציה מותקנת ✓",
   learnedTop: "למדנו שאתם אוהבים:",
   reasonLearned: "💛 כי קראתם {topic}",
@@ -573,6 +579,9 @@ const en: Dict = {
   installApp: "Install as an app",
   installHint: "Home-screen icon, full screen, and reading even on a weak connection.",
   installIosHint: "On iPhone: tap Share ⬆, then \"Add to Home Screen\".",
+  installChromeHint: "In Chrome: tap ⋮ in the browser menu, then \"Install app\" / \"Add to Home screen\".",
+  installFirefoxHint: "In Firefox: tap ⋮ in the browser menu, then \"Add to Home screen\" / \"Install\".",
+  installOtherHint: "In your browser: open the browser menu and choose \"Add to Home screen\" / \"Install app\".",
   installedApp: "App installed ✓",
   learnedTop: "We learned you like:",
   reasonLearned: "💛 Because you read {topic}",
@@ -804,6 +813,9 @@ const es: Dict = {
   installApp: "Instalar como app",
   installHint: "Icono en la pantalla de inicio, pantalla completa y lectura incluso con mala conexión.",
   installIosHint: "En iPhone: toca Compartir ⬆ y luego \"Añadir a pantalla de inicio\".",
+  installChromeHint: "En Chrome: toca ⋮ en el menú y luego \"Instalar aplicación\" / \"Añadir a pantalla de inicio\".",
+  installFirefoxHint: "En Firefox: toca ⋮ en el menú y luego \"Añadir a pantalla de inicio\" / \"Instalar\".",
+  installOtherHint: "En tu navegador: abre el menú y elige \"Añadir a pantalla de inicio\" / \"Instalar aplicación\".",
   installedApp: "App instalada ✓",
   learnedTop: "Aprendimos que te gusta:",
   reasonLearned: "💛 Porque leíste {topic}",
@@ -1036,6 +1048,9 @@ const fr: Dict = {
   installApp: "Installer comme application",
   installHint: "Icône sur l’écran d’accueil, plein écran et lecture même avec une faible connexion.",
   installIosHint: "Sur iPhone : touchez Partager ⬆, puis « Sur l’écran d’accueil ».",
+  installChromeHint: "Dans Chrome : touchez ⋮ dans le menu, puis « Installer l’application » / « Ajouter à l’écran d’accueil ».",
+  installFirefoxHint: "Dans Firefox : touchez ⋮ dans le menu, puis « Ajouter à l’écran d’accueil » / « Installer ».",
+  installOtherHint: "Dans votre navigateur : ouvrez le menu et choisissez « Ajouter à l’écran d’accueil » / « Installer l’application ».",
   installedApp: "Application installée ✓",
   learnedTop: "Nous avons appris que vous aimez :",
   reasonLearned: "💛 Parce que vous avez lu {topic}",
