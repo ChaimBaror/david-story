@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import manifest from "@/app/manifest";
-import { cacheStrategyFor, isIosDevice, isStandaloneDisplay } from "@/lib/pwa";
+import { cacheStrategyFor, detectInstallBrowser, isIosDevice, isStandaloneDisplay } from "@/lib/pwa";
 
 const ORIGIN = "https://david-story.vercel.app";
 const url = (path: string) => new URL(path, ORIGIN);
@@ -48,6 +48,12 @@ describe("device detection", () => {
     expect(isIosDevice("Mozilla/5.0 (Macintosh; Intel Mac OS X)", 5)).toBe(true);
     expect(isIosDevice("Mozilla/5.0 (Macintosh; Intel Mac OS X)", 0)).toBe(false);
     expect(isIosDevice("Mozilla/5.0 (Linux; Android 14)")).toBe(false);
+  });
+  it("detects browser for manual install steps", () => {
+    expect(detectInstallBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)")).toBe("ios");
+    expect(detectInstallBrowser("Mozilla/5.0 (Android 14; Mobile; rv:128.0) Gecko/128.0 Firefox/128.0")).toBe("firefox");
+    expect(detectInstallBrowser("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36")).toBe("chrome");
+    expect(detectInstallBrowser("Mozilla/5.0 (X11; Linux x86_64) Safari/605.1")).toBe("other");
   });
   it("standalone via display-mode or iOS navigator flag", () => {
     expect(isStandaloneDisplay(true, undefined)).toBe(true);

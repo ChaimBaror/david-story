@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useUiLang } from "@/lib/i18n/UiLang";
-import { isIosDevice, isStandaloneDisplay } from "@/lib/pwa";
+import { detectInstallBrowser, isStandaloneDisplay } from "@/lib/pwa";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -22,13 +22,15 @@ export function PwaRegister() {
 }
 
 /**
- * Install entry, shown in the one settings sheet.
- * Android/Chrome: native prompt. iOS: Share → Add to Home Screen hint.
- * Already installed (standalone): a quiet confirmation.
+ * Install entry, always shown in the one settings sheet — even when the
+ * browser never fires beforeinstallprompt (Firefox, iOS, criteria pending).
+ * With a native prompt the button installs directly; without one it reveals
+ * the manual steps for the detected browser. Already installed: quiet note.
  */
 export function InstallApp() {
   const { t } = useUiLang();
   const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [showSteps, setShowSteps] = useState(false);
   const [installed, setInstalled] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -37,10 +39,10 @@ export function InstallApp() {
         (window.navigator as Navigator & { standalone?: boolean }).standalone,
       ),
   );
-  const [ios] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      isIosDevice(window.navigator.userAgent, window.navigator.maxTouchPoints),
+  const [browser] = useState(() =>
+    typeof window === "undefined"
+      ? "other"
+      : detectInstallBrowser(window.navigator.userAgent, window.navigator.maxTouchPoints),
   );
 
   useEffect(() => {
@@ -63,28 +65,38 @@ export function InstallApp() {
   if (installed) {
     return <p className="text-sm font-semibold text-emerald-700">{t.installedApp}</p>;
   }
-  if (!promptEvent && !ios) return null;
+
+  const steps =
+    browser === "ios"
+      ? t.installIosHint
+      : browser === "firefox"
+        ? t.installFirefoxHint
+        : browser === "chrome"
+          ? t.installChromeHint
+          : t.installOtherHint;
 
   return (
     <div className="space-y-1">
-      {promptEvent ? (
-        <button
-          type="button"
-          onClick={async () => {
-            await promptEvent.prompt();
-            const choice = await promptEvent.userChoice;
-            if (choice.outcome === "accepted") setInstalled(true);
-            setPromptEvent(null);
-          }}
-          className="rounded-full bg-amber-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-amber-600"
-        >
-          📲 {t.installApp}
-        </button>
-      ) : (
-        <p className="text-sm font-semibold text-stone-700">📲 {t.installApp}</p>
-      )}
+      <button
+        type="button"
+        aria-expanded={promptEvent ? undefined : showSteps}
+        onClick={async () => {
+          if (!promptEvent) {
+            setShowSteps((v) => !v);
+            return;
+          }
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice.outcome === "accepted") setInstalled(true);
+          else setShowSteps(true);
+          setPromptEvent(null);
+        }}
+        className="rounded-full bg-amber-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-amber-600"
+      >
+        📲 {t.installApp}
+      </button>
       <p className="text-sm text-stone-500">{t.installHint}</p>
-      {ios && !promptEvent && <p className="text-sm text-stone-500">{t.installIosHint}</p>}
+      {(showSteps || !promptEvent) && <p className="text-sm text-stone-500">{steps}</p>}
     </div>
   );
 }
