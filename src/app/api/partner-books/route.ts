@@ -37,6 +37,8 @@ interface ApiBook {
   tags?: unknown;
   translation?: unknown;
   extraTranslations?: unknown;
+  credits?: unknown;
+  originalLanguage?: unknown;
 }
 
 function translationLanguages(raw: ApiBook): string[] {
@@ -49,6 +51,19 @@ function translationLanguages(raw: ApiBook): string[] {
     }
   }
   return [...new Set(langs)];
+}
+
+function titleTranslations(raw: ApiBook): Record<string, string> {
+  const titles: Record<string, string> = {};
+  const add = (t: unknown) => {
+    const entry = t as { language?: unknown; title?: unknown } | undefined;
+    if (entry && typeof entry.language === "string" && typeof entry.title === "string" && entry.title.trim()) {
+      titles[entry.language] = entry.title.trim();
+    }
+  };
+  add(raw.translation);
+  if (Array.isArray(raw.extraTranslations)) raw.extraTranslations.forEach(add);
+  return titles;
 }
 
 function str(value: unknown): string | undefined {
@@ -86,6 +101,11 @@ function toPartnerBook(raw: ApiBook, isNew: boolean): PartnerBook | null {
     hasAudio: raw.hasAudio === true,
     language: str(raw.language),
     translationLanguages: translationLanguages(raw),
+    titleTranslations: titleTranslations(raw),
+    originalTitle:
+      str(raw.originalLanguage) === "ar"
+        ? undefined
+        : str((raw.credits as { originalTitle?: unknown } | undefined)?.originalTitle),
     tags: strList(raw.tags),
   };
 }

@@ -9,7 +9,8 @@ import {
 } from "@/components/usePartnerPrefs";
 import { STORIES } from "@/lib/data/stories";
 import { adjustLanguagePair } from "@/lib/language-prefs";
-import { fill, term } from "@/lib/i18n/dict";
+import { fill } from "@/lib/i18n/dict";
+import { partnerCategoryLabel, termLabel } from "@/lib/display-languages";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import type { AgePref, LanguagePref, SortPref } from "@/lib/partner-ranking";
 import {
@@ -30,7 +31,7 @@ import {
  * `active` gates loading the partner catalog for facet options.
  */
 export function FilterControls({ active }: { active: boolean }) {
-  const { t } = useUiLang();
+  const { t, uiLang } = useUiLang();
   const [partnerProfile, setPartnerProfile] = usePartnerProfile();
   const [homePrefs, setHomePrefs] = useHomePrefs();
   const ownTopics = [...new Set(STORIES.flatMap((story) => story.topics ?? []))];
@@ -202,7 +203,7 @@ export function FilterControls({ active }: { active: boolean }) {
                 }
                 className={chipClass(homePrefs.topic === topic)}
               >
-                {term(t, topic)}
+                {termLabel(topic, uiLang, homePrefs.target)}
               </button>
             ))}
             {ownValues.map((value) => (
@@ -218,7 +219,7 @@ export function FilterControls({ active }: { active: boolean }) {
                 }
                 className={chipClass(homePrefs.value === value)}
               >
-                💬 {term(t, value)}
+                💬 {termLabel(value, uiLang, homePrefs.target)}
               </button>
             ))}
           </div>
@@ -260,7 +261,7 @@ export function FilterControls({ active }: { active: boolean }) {
                   }
                   className={chipClass(active)}
                 >
-                  {t.partnerCats[cat] ?? cat}
+                  {partnerCategoryLabel(cat, uiLang, homePrefs.target)}
                 </button>
               );
             })}
@@ -288,7 +289,7 @@ export function FilterControls({ active }: { active: boolean }) {
                   }
                   className={chipClass(active)}
                 >
-                  {t.partnerCats[theme] ?? theme}
+                  {partnerCategoryLabel(theme, uiLang, homePrefs.target)}
                 </button>
               );
             })}

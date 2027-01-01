@@ -34,6 +34,10 @@ export interface PartnerBook {
   language?: string;
   /** Languages with a translation version at the source, e.g. ["ar"]. */
   translationLanguages?: string[];
+  /** Translated titles from the source by language, e.g. { en: "..." }. */
+  titleTranslations?: Record<string, string>;
+  /** Original (usually English) title of imported books, from credits. */
+  originalTitle?: string;
   /** Hebrew tags from the source, used for search. */
   tags?: string[];
 }

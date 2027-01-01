@@ -13,6 +13,12 @@ import {
   usePartnerProfile,
 } from "@/components/usePartnerPrefs";
 import { fill } from "@/lib/i18n/dict";
+import { partnerDisplayTitle } from "@/lib/partner-title";
+import {
+  isVisibleInDisplayLanguages,
+  partnerAvailableLanguages,
+  partnerCategoryLabel,
+} from "@/lib/display-languages";
 import { PublishDateChip } from "@/components/PublishDateChip";
 import { publishDateInfo } from "@/lib/relative-date";
 import { isVisible, partnerKey } from "@/lib/moderation";
@@ -84,8 +90,16 @@ export function PartnerSection() {
   const moderation = useModeration();
   const books = useMemo(
     () =>
-      allBooks.filter((book) => isVisible(moderation, partnerKey(book.slug))),
-    [allBooks, moderation],
+      allBooks.filter(
+        (book) =>
+          isVisible(moderation, partnerKey(book.slug)) &&
+          isVisibleInDisplayLanguages(
+            partnerAvailableLanguages(book),
+            uiLang,
+            homePrefs.target,
+          ),
+      ),
+    [allBooks, moderation, uiLang, homePrefs.target],
   );
 
   const [now] = useState(() => Date.now());
@@ -129,14 +143,14 @@ export function PartnerSection() {
       case "minutes":
         return fill(t.minutes, { minutes: reason.minutes });
       case "topic":
-        return t.partnerCats[reason.topic] ?? reason.topic;
+        return partnerCategoryLabel(reason.topic, uiLang, homePrefs.target);
       case "bedtime":
         return t.partnerBedtime;
       case "favorite":
         return `❤️ ${t.partnerFavorite}`;
       case "learned":
         return fill(t.reasonLearned, {
-          topic: t.partnerCats[reason.topic] ?? reason.topic,
+          topic: partnerCategoryLabel(reason.topic, uiLang, homePrefs.target),
         });
     }
   }
@@ -145,6 +159,7 @@ export function PartnerSection() {
     const isFavorite = feedback.favorites.includes(book.slug);
     const isRead = feedback.read.includes(book.slug);
     const hasDate = publishDateInfo(book.publishedAt, uiLang, now) !== undefined;
+    const displayTitle = partnerDisplayTitle(book, uiLang, homePrefs.target);
     return (
       <article
         key={book.slug}
@@ -188,7 +203,7 @@ export function PartnerSection() {
               wrapper keeps UI direction so padding lands on its side
               even though the Hebrew title itself is RTL. */}
           <div className="pe-12 sm:pe-11">
-          <h4 dir="rtl" lang="he-IL" className="text-base leading-snug font-bold break-words sm:text-lg text-stone-800">
+          <h4 dir={displayTitle.primaryLang === "he" || displayTitle.primaryLang === "ar" ? "rtl" : "ltr"} lang={displayTitle.primaryLang} className="text-base leading-snug font-bold break-words sm:text-lg text-stone-800">
             {/* Stretched link: the whole card opens the story.
                 Favorite/✕/source link sit above it (z-10). */}
             <Link
@@ -199,8 +214,13 @@ export function PartnerSection() {
               }}
               className="after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus:outline-none"
             >
-              {book.title}
+              {displayTitle.primary}
             </Link>
+            {displayTitle.secondary && (
+              <span dir={displayTitle.secondaryLang === "he" || displayTitle.secondaryLang === "ar" ? "rtl" : "ltr"} lang={displayTitle.secondaryLang} className="block text-sm font-medium text-stone-500">
+                {displayTitle.secondary}
+              </span>
+            )}
           </h4>
           {book.author && (
             <p

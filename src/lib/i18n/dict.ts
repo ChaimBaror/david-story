@@ -12,8 +12,6 @@ export interface Dict {
   metaDescription: string;
   uiLanguage: string;
   privacy: string;
-  langSuggestion: string;
-  langSuggestionAccept: string;
   dismiss: string;
   welcome: string;
   heroText: string;
@@ -186,8 +184,6 @@ const he: Dict = {
     "סיפורים באנגלית, ספרדית, צרפתית ועברית — אותו סיפור מאויר בכל שפה, לילדים ולמבוגרים לפי רמה.",
   uiLanguage: "שפת הממשק",
   privacy: "פרטיות",
-  langSuggestion: "שלום! להמשיך בעברית?",
-  langSuggestionAccept: "כן, בעברית",
   dismiss: "סגירה",
   welcome: "שלום וברוכים הבאים 👋",
   heroText:
@@ -377,7 +373,7 @@ const he: Dict = {
     "home-education": "🏠 חינוך ביתי", parasha: "📜 פרשת השבוע", transitions: "🌱 מעברים",
     overcoming: "💪 התגברות", sharing: "🤲 שיתוף", gratitude: "🙏 הכרת תודה",
     perseverance: "🐜 התמדה", imagination: "💭 דמיון", honesty: "🪞 כנות",
-    empathy: "🫂 אמפתיה", responsibility: "🎒 אחריות", curiosity: "🔍 סקרנות",
+    empathy: "🫂 אמפתיה", responsibility: "🎒 אחריות", curiosity: "🔍 סקרנות", feelings: "💭 רגשות", "self-confidence": "🌟 ביטחון עצמי", independence: "🦋 עצמאות",
   },
   terms: {
     שינה: "שינה",
@@ -415,8 +411,6 @@ const en: Dict = {
     "Stories in English, Spanish, French and Hebrew — the same illustrated story in every language, for children and adults, by level.",
   uiLanguage: "Interface language",
   privacy: "Privacy",
-  langSuggestion: "Hello! Continue in English?",
-  langSuggestionAccept: "Yes, in English",
   dismiss: "Dismiss",
   welcome: "Hello and welcome 👋",
   heroText:
@@ -606,7 +600,7 @@ const en: Dict = {
     "home-education": "🏠 Home & routine", parasha: "📜 Weekly portion", transitions: "🌱 Transitions",
     overcoming: "💪 Overcoming", sharing: "🤲 Sharing", gratitude: "🙏 Gratitude",
     perseverance: "🐜 Perseverance", imagination: "💭 Imagination", honesty: "🪞 Honesty",
-    empathy: "🫂 Empathy", responsibility: "🎒 Responsibility", curiosity: "🔍 Curiosity",
+    empathy: "🫂 Empathy", responsibility: "🎒 Responsibility", curiosity: "🔍 Curiosity", feelings: "💭 Feelings", "self-confidence": "🌟 Self-confidence", independence: "🦋 Independence",
   },
   terms: {
     שינה: "Sleep",
@@ -644,8 +638,6 @@ const es: Dict = {
     "Cuentos en inglés, español, francés y hebreo — el mismo cuento ilustrado en cada idioma, para niños y adultos, por nivel.",
   uiLanguage: "Idioma de la interfaz",
   privacy: "Privacidad",
-  langSuggestion: "¡Hola! ¿Continuar en español?",
-  langSuggestionAccept: "Sí, en español",
   dismiss: "Cerrar",
   welcome: "Hola y bienvenidos 👋",
   heroText:
@@ -835,7 +827,7 @@ const es: Dict = {
     "home-education": "🏠 Hogar y rutina", parasha: "📜 Porción semanal", transitions: "🌱 Transiciones",
     overcoming: "💪 Superación", sharing: "🤲 Compartir", gratitude: "🙏 Gratitud",
     perseverance: "🐜 Perseverancia", imagination: "💭 Imaginación", honesty: "🪞 Honestidad",
-    empathy: "🫂 Empatía", responsibility: "🎒 Responsabilidad", curiosity: "🔍 Curiosidad",
+    empathy: "🫂 Empatía", responsibility: "🎒 Responsabilidad", curiosity: "🔍 Curiosidad", feelings: "💭 Sentimientos", "self-confidence": "🌟 Confianza", independence: "🦋 Independencia",
   },
   terms: {
     שינה: "Sueño",
@@ -873,8 +865,6 @@ const fr: Dict = {
     "Des histoires en anglais, espagnol, français et hébreu — la même histoire illustrée dans chaque langue, pour enfants et adultes, par niveau.",
   uiLanguage: "Langue de l'interface",
   privacy: "Confidentialité",
-  langSuggestion: "Bonjour ! Continuer en français ?",
-  langSuggestionAccept: "Oui, en français",
   dismiss: "Fermer",
   welcome: "Bonjour et bienvenue 👋",
   heroText:
@@ -1065,7 +1055,7 @@ const fr: Dict = {
     "home-education": "🏠 Maison et routine", parasha: "📜 Paracha", transitions: "🌱 Transitions",
     overcoming: "💪 Dépassement", sharing: "🤲 Partage", gratitude: "🙏 Gratitude",
     perseverance: "🐜 Persévérance", imagination: "💭 Imagination", honesty: "🪞 Honnêteté",
-    empathy: "🫂 Empathie", responsibility: "🎒 Responsabilité", curiosity: "🔍 Curiosité",
+    empathy: "🫂 Empathie", responsibility: "🎒 Responsabilité", curiosity: "🔍 Curiosité", feelings: "💭 Émotions", "self-confidence": "🌟 Confiance en soi", independence: "🦋 Autonomie",
   },
   terms: {
     שינה: "Sommeil",

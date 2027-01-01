@@ -9,7 +9,8 @@ import { SeriesShelf } from "@/components/SeriesShelf";
 import { useHomePrefs, type HomePrefs } from "@/components/useHomePrefs";
 import { useLearnedPrefs } from "@/components/useLearnedPrefs";
 import { useModeration } from "@/components/useModeration";
-import { fill, term } from "@/lib/i18n/dict";
+import { fill } from "@/lib/i18n/dict";
+import { isVisibleInDisplayLanguages, termLabel } from "@/lib/display-languages";
 import { useUiLang } from "@/lib/i18n/UiLang";
 import { learnedBoost } from "@/lib/preference-learning";
 import { isVisible, ownKey } from "@/lib/moderation";
@@ -21,7 +22,7 @@ export interface HomeClientProps {
   stories: StorySummary[];
   featured: StorySummary | undefined;
   /** URL-param seed for first visit / shared links. */
-  initialPrefs: HomePrefs;
+  initialPrefs: Partial<HomePrefs>;
 }
 
 /**
@@ -31,17 +32,27 @@ export interface HomeClientProps {
  * what the reader actually reads (local only).
  */
 export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps) {
-  const { t } = useUiLang();
+  const { t, uiLang } = useUiLang();
   const [prefs] = useHomePrefs(initialPrefs);
   const [learned] = useLearnedPrefs();
   const moderation = useModeration();
   const approvedStories = useMemo(
     () =>
-      stories.filter((story) => isVisible(moderation, ownKey(story.slug))),
-    [stories, moderation],
+      stories.filter(
+        (story) =>
+          isVisible(moderation, ownKey(story.slug)) &&
+          isVisibleInDisplayLanguages(
+            story.availableLanguages,
+            uiLang,
+            prefs.target,
+          ),
+      ),
+    [stories, moderation, uiLang, prefs.target],
   );
   const visibleFeatured =
-    featured && isVisible(moderation, ownKey(featured.slug))
+    featured &&
+    isVisible(moderation, ownKey(featured.slug)) &&
+    isVisibleInDisplayLanguages(featured.availableLanguages, uiLang, prefs.target)
       ? featured
       : undefined;
 
@@ -125,7 +136,7 @@ export function HomeClient({ stories, featured, initialPrefs }: HomeClientProps)
                 learnedReason={
                   boost.reasonTopic
                     ? fill(t.reasonLearned, {
-                        topic: term(t, boost.reasonTopic),
+                        topic: termLabel(boost.reasonTopic, uiLang, prefs.target),
                       })
                     : undefined
                 }
