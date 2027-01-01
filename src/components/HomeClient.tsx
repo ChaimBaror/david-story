@@ -22,7 +22,7 @@ export interface HomeClientProps {
   stories: StorySummary[];
   featured: StorySummary | undefined;
   /** URL-param seed for first visit / shared links. */
-  initialPrefs: HomePrefs;
+  initialPrefs: Partial<HomePrefs>;
 }
 
 /**

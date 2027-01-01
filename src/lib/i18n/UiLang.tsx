@@ -19,12 +19,14 @@ const STORAGE_KEY = UI_LANG_STORAGE_KEY;
 const EVENT = "sipurei-dod:ui-lang";
 
 /**
- * English-first: a stored manual choice wins; a new visitor starts in
- * English whatever the browser says. The browser language only feeds
- * the suggestion banner (LanguageBanner) — it never forces a switch.
+ * A stored manual choice wins; a first visit opens in the browser's
+ * configured language (interface + native), no banner.
  */
 function detectUiLang(): Lang {
-  return resolveUiLang(window.localStorage.getItem(STORAGE_KEY));
+  return resolveUiLang(
+    window.localStorage.getItem(STORAGE_KEY),
+    window.navigator.languages ?? [window.navigator.language],
+  );
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -49,8 +51,8 @@ const UiLangContext = createContext<UiLangValue>({
 });
 
 export function UiLangProvider({ children }: { children: ReactNode }) {
-  // Server snapshot is English (matches the static HTML); on the client a
-  // stored manual choice takes over right after hydration.
+  // Server snapshot is English (matches the static HTML); on the client
+  // the stored choice, or the browser language, takes over after hydration.
   const uiLang = useSyncExternalStore(
     subscribe,
     detectUiLang,

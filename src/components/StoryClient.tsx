@@ -20,8 +20,8 @@ import {
 
 interface StoryClientProps {
   story: Story;
-  native: Lang;
-  target: Lang;
+  native?: Lang;
+  target?: Lang;
 }
 
 export function StoryClient({ story, native: urlNative, target: urlTarget }: StoryClientProps) {

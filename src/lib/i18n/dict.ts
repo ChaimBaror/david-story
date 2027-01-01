@@ -12,8 +12,6 @@ export interface Dict {
   metaDescription: string;
   uiLanguage: string;
   privacy: string;
-  langSuggestion: string;
-  langSuggestionAccept: string;
   dismiss: string;
   welcome: string;
   heroText: string;
@@ -186,8 +184,6 @@ const he: Dict = {
     "סיפורים באנגלית, ספרדית, צרפתית ועברית — אותו סיפור מאויר בכל שפה, לילדים ולמבוגרים לפי רמה.",
   uiLanguage: "שפת הממשק",
   privacy: "פרטיות",
-  langSuggestion: "שלום! להמשיך בעברית?",
-  langSuggestionAccept: "כן, בעברית",
   dismiss: "סגירה",
   welcome: "שלום וברוכים הבאים 👋",
   heroText:
@@ -415,8 +411,6 @@ const en: Dict = {
     "Stories in English, Spanish, French and Hebrew — the same illustrated story in every language, for children and adults, by level.",
   uiLanguage: "Interface language",
   privacy: "Privacy",
-  langSuggestion: "Hello! Continue in English?",
-  langSuggestionAccept: "Yes, in English",
   dismiss: "Dismiss",
   welcome: "Hello and welcome 👋",
   heroText:
@@ -644,8 +638,6 @@ const es: Dict = {
     "Cuentos en inglés, español, francés y hebreo — el mismo cuento ilustrado en cada idioma, para niños y adultos, por nivel.",
   uiLanguage: "Idioma de la interfaz",
   privacy: "Privacidad",
-  langSuggestion: "¡Hola! ¿Continuar en español?",
-  langSuggestionAccept: "Sí, en español",
   dismiss: "Cerrar",
   welcome: "Hola y bienvenidos 👋",
   heroText:
@@ -873,8 +865,6 @@ const fr: Dict = {
     "Des histoires en anglais, espagnol, français et hébreu — la même histoire illustrée dans chaque langue, pour enfants et adultes, par niveau.",
   uiLanguage: "Langue de l'interface",
   privacy: "Confidentialité",
-  langSuggestion: "Bonjour ! Continuer en français ?",
-  langSuggestionAccept: "Oui, en français",
   dismiss: "Fermer",
   welcome: "Bonjour et bienvenue 👋",
   heroText:

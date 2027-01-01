@@ -1,7 +1,6 @@
 import { HomeClient } from "@/components/HomeClient";
 import type { HomePrefs } from "@/components/useHomePrefs";
 import { parseLang } from "@/lib/lang-params";
-import { normalizeLanguagePair } from "@/lib/language-prefs";
 import { getContentProvider } from "@/lib/content";
 import {
   AGE_GROUPS,
@@ -30,11 +29,11 @@ export default async function HomePage({
   const audience = one(params, "audience");
   const ageGroup = one(params, "ageGroup");
   const maxMinutes = one(params, "maxMinutes");
-  const initialPrefs: HomePrefs = {
-    ...normalizeLanguagePair(
-      parseLang(params.native, "en"),
-      parseLang(params.target, "he"),
-    ),
+  // Only languages actually present in the link seed the visit;
+  // otherwise the client opens by the browser's configured language.
+  const initialPrefs: Partial<HomePrefs> = {
+    ...(params.native ? { native: parseLang(params.native, "en") } : {}),
+    ...(params.target ? { target: parseLang(params.target, "he") } : {}),
     level: (LEVELS as readonly string[]).includes(level ?? "")
       ? (level as Level)
       : undefined,

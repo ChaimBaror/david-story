@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { normalizeLanguagePair } from "@/lib/language-prefs";
+import { firstVisitPair, normalizeLanguagePair } from "@/lib/language-prefs";
 import type { AgeGroup, Audience, Lang, Level } from "@/lib/types";
 
 /**
@@ -67,13 +67,37 @@ export function setHomePrefs(next: HomePrefs) {
   window.dispatchEvent(new Event(EVENT));
 }
 
+let firstVisitCache: { key: string; value: HomePrefs } | null = null;
+
+/** Cached so useSyncExternalStore sees a stable snapshot. */
+function getFirstVisit(): HomePrefs {
+  const languages = window.navigator.languages ?? [window.navigator.language];
+  const key = languages.join(",");
+  if (!firstVisitCache || firstVisitCache.key !== key) {
+    firstVisitCache = { key, value: firstVisitPair(languages) };
+  }
+  return firstVisitCache.value;
+}
+
 /**
- * Stored prefs win; otherwise the URL-seeded initial values; otherwise
- * defaults. `initial` must be a stable object from the server page.
+ * Stored prefs win; otherwise an explicit URL seed (shared link);
+ * otherwise the first visit follows the browser's configured language
+ * (native = browser language, usual default target). `initial` must
+ * be a stable object from the server page; only fields actually
+ * present in the URL are seeded, the rest come from the browser.
  */
 export function useHomePrefs(
-  initial: HomePrefs = DEFAULT_HOME_PREFS,
+  initial: Partial<HomePrefs> = {},
 ): [HomePrefs, (next: HomePrefs) => void] {
   const stored = useSyncExternalStore(subscribe, getStored, () => null);
-  return [stored ?? initial, setHomePrefs];
+  const firstVisit = useSyncExternalStore(
+    () => () => {},
+    getFirstVisit,
+    () => DEFAULT_HOME_PREFS,
+  );
+  if (stored) return [stored, setHomePrefs];
+  const seeded = Object.fromEntries(
+    Object.entries(initial).filter(([, value]) => value !== undefined),
+  );
+  return [{ ...firstVisit, ...seeded }, setHomePrefs];
 }
